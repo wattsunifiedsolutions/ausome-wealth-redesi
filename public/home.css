@@ -624,20 +624,19 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  min-height: 56px;
 }
 .value-item {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: clamp(7px, 1vw, 14px);
-  padding: 4px clamp(4px, 1.1vw, 16px);
+  padding: 6px clamp(4px, 1.1vw, 16px);
   text-align: center;
 }
 .value-item + .value-item { border-inline-start: 1px solid #d6b783; }
 .value-icon {
   flex: none;
-  font: 24px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font: 22px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
 .value-item h2 {
   margin: 0;
@@ -651,8 +650,8 @@
     width: 100%;
     max-width: none;
   }
-  .value-item { flex-direction: column; gap: 3px; }
-  .value-icon { font-size: 21px; }
+  .value-item { flex-direction: column; gap: 2px; padding-block: 4px; }
+  .value-icon { font-size: 19px; }
   .value-item h2 { font-size: 13px; }
   .value-label-full { display: none; }
   .value-label-short { display: inline; }
