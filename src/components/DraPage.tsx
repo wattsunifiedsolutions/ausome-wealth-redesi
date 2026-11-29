@@ -271,10 +271,15 @@ export function DraPage({ name }: { name: string }) {
     <div
       ref={pageRef}
       className="dra-motion-page"
-      onSubmit={(event) => {
+      onSubmit={async (event) => {
         event.preventDefault();
         const form = event.target as HTMLFormElement;
         const formDataObj = new FormData(form);
+        const submittedForm = form as HTMLElement;
+        const formIdAttr = (submittedForm.getAttribute("data-form-id") || "").trim();
+        const formNameAttr = (submittedForm.getAttribute("data-form-name") || "").trim();
+        const formId = formIdAttr || "contact-form";
+        const formName = formNameAttr || "Contact Form";
 
         const getTrackingSessionId = () => {
           try {
@@ -303,11 +308,11 @@ export function DraPage({ name }: { name: string }) {
           }
           const body = new FormData();
           body.append("event", JSON.stringify(eventPayload));
-          fetch("https://backend.leadconnectorhq.com/external-tracking/events", {
+          return fetch("https://backend.leadconnectorhq.com/external-tracking/events", {
             method: "POST",
             headers: { version: "2021-07-28" },
             body,
-          }).catch(() => {});
+          });
         };
 
         const first_name = (
@@ -315,6 +320,7 @@ export function DraPage({ name }: { name: string }) {
           formDataObj.get("name") ||
           ""
         ).toString();
+        const last_name = (formDataObj.get("last_name") || "").toString();
         const email = (formDataObj.get("email") || "").toString();
         const phone = (formDataObj.get("phone") || "").toString();
         const calendar_notes = (
@@ -323,8 +329,8 @@ export function DraPage({ name }: { name: string }) {
           ""
         ).toString();
 
-        // Custom waitlist fields (registered CRM field ids) — only present on
-        // the VIP waitlist form; standard fields stay in formData above.
+        // Custom fields (registered CRM field ids) — only present on specific
+        // forms; standard fields stay in formData above.
         const val = (name: string) => formDataObj.get(name)?.toString() ?? "";
         const contactMethod = val("contact_method");
         const taxNeeds = val("tax_needs");
@@ -333,11 +339,10 @@ export function DraPage({ name }: { name: string }) {
         const householdIncome = val("household_income");
         const consent = val("consent");
         const acknowledgment = val("acknowledgment");
-        const submittedForm0 = form as HTMLElement;
-        const formIdAttr0 = (submittedForm0.getAttribute("data-form-id") || "").trim();
-        const isWaitlist = formIdAttr0 === "vip-waitlist";
         const customFields: Record<string, { value: string; label: string }> = {};
-        if (isWaitlist) {
+
+        // VIP waitlist custom fields
+        if (formIdAttr === "vip-waitlist") {
           if (contactMethod)
             customFields["WiKfmUYaTvoefBfafxBv"] = {
               value: contactMethod,
@@ -366,28 +371,41 @@ export function DraPage({ name }: { name: string }) {
             };
         }
 
-        if (email || phone || first_name) {
-          // Detect which form was submitted via data-form-id / data-form-name.
-          const submittedForm = form as HTMLElement;
-          const formIdAttr = (submittedForm.getAttribute("data-form-id") || "").trim();
-          const formNameAttr = (submittedForm.getAttribute("data-form-name") || "").trim();
-          const formId = formIdAttr || "contact-form";
-          const formName = formNameAttr || "Contact Form";
-          void formIdAttr;
-          void formNameAttr;
+        // DIY callback acknowledgment custom field
+        if (formIdAttr === "diy-callback" && acknowledgment) {
+          customFields["JMhfhNRHzw6MqqtEQSng"] = {
+            value: acknowledgment,
+            label: "Callback Acknowledgment",
+          };
+        }
 
+        // DIY callback form — await CRM response and show confirmation/error
+        const cbStatus = form.querySelector<HTMLElement>("#diy-cb-status");
+        const cbBtn = form.querySelector<HTMLButtonElement>("#diy-cb-submit");
+        if (formIdAttr === "diy-callback") {
+          if (cbBtn) cbBtn.disabled = true;
+          if (cbStatus) {
+            cbStatus.hidden = false;
+            cbStatus.textContent = "Sending your request\u2026";
+            cbStatus.className = "diy-cb-status";
+          }
+        }
+
+        if (email || phone || first_name) {
           const trackingPayload = {
             type: "external_form_submission",
             timestamp: Date.now(),
             formId,
             formData: {
               ...(first_name && { first_name }),
+              ...(last_name && { last_name }),
               ...(email && { email }),
               ...(phone && { phone }),
               ...(calendar_notes && { calendar_notes }),
             },
             formLabels: {
-              ...(first_name && { first_name: "Name" }),
+              ...(first_name && { first_name: "First Name" }),
+              ...(last_name && { last_name: "Last Name" }),
               ...(email && { email: "Email" }),
               ...(phone && { phone: "Phone" }),
               ...(calendar_notes && { calendar_notes: "Message" }),
@@ -407,17 +425,37 @@ export function DraPage({ name }: { name: string }) {
               formName,
             },
           };
-          postTrackingEvent(
-            trackingPayload,
-            customFields as Record<string, { value?: unknown; label: string }>,
-          );
+          try {
+            await postTrackingEvent(
+              trackingPayload,
+              customFields as Record<string, { value?: unknown; label: string }>,
+            );
+            if (formIdAttr === "diy-callback") {
+              if (cbStatus) {
+                cbStatus.hidden = false;
+                cbStatus.textContent =
+                  "Thank you! Your callback request has been received. We\u2019ll contact you about your DIY Credit Repair Kit.";
+                cbStatus.className = "diy-cb-status diy-cb-success";
+              }
+              form.reset();
+            }
+            // Generic notice for other forms
+            const notice = event.currentTarget.querySelector<HTMLElement>("#preview-notice");
+            if (notice && formIdAttr !== "diy-callback") {
+              notice.style.display = "block";
+              notice.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          } catch {
+            if (formIdAttr === "diy-callback" && cbStatus) {
+              cbStatus.hidden = false;
+              cbStatus.textContent =
+                "Something went wrong sending your request. Please try again or call us at 470-516-1141.";
+              cbStatus.className = "diy-cb-status diy-cb-error";
+            }
+          } finally {
+            if (formIdAttr === "diy-callback" && cbBtn) cbBtn.disabled = false;
+          }
           void customFields;
-        }
-
-        const notice = event.currentTarget.querySelector<HTMLElement>("#preview-notice");
-        if (notice) {
-          notice.style.display = "block";
-          notice.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       }}
     >
