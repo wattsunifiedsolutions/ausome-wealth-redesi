@@ -1043,3 +1043,40 @@
     overflow: visible;
   }
 }
+
+/* Keep the founder portrait out of the reading area on smaller screens. */
+@media (max-width: 900px) {
+  .story {
+    background: #242426;
+  }
+  .story .story-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-height: 0;
+  }
+  .story .story-copy {
+    width: 100%;
+    padding: 30px 0 24px;
+  }
+  .story .story-copy p:not(.story-note) {
+    color: #f8f6f1;
+    font-size: 15px;
+  }
+  .story .story-scene {
+    position: static;
+    display: block;
+    width: 100%;
+  }
+  .story .story-photo {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 72vw, 460px);
+    max-height: none;
+    margin: 0;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-view-box: none;
+    object-position: center 38%;
+  }
+}
