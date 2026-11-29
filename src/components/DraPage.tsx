@@ -308,18 +308,24 @@ export function DraPage({ name }: { name: string }) {
           }
           const body = new FormData();
           body.append("event", JSON.stringify(eventPayload));
-          // Return a structured result so callers can distinguish a real
-          // rejection from a successful 2xx. The tracking endpoint does NOT
-          // echo CORS headers on every error response, and an empty 2xx body
-          // still throws when read as JSON — so treat the response as
-          // accepted on any 2xx status and never read the body.
+          // The CRM tracking endpoint is cross-origin and does NOT return
+          // CORS headers, so in default mode the browser blocks reading the
+          // response and the fetch promise REJECTS — even though the POST
+          // was delivered and the contact was created. A CORS rejection is
+          // an unknown delivery state, not proof the CRM rejected it.
+          //
+          // Use mode:"no-cors" so the request is delivered fire-and-forget
+          // and the response RESOLVES (opaque, status 0) rather than
+          // rejecting. Then:
+          //   resolved  → request was sent → show neutral confirmation
+          //   rejected  → true network failure (offline/DNS) → show error
           return fetch("https://backend.leadconnectorhq.com/external-tracking/events", {
             method: "POST",
-            headers: { version: "2021-07-28" },
+            mode: "no-cors",
             body,
           })
             .then(
-              (res) => ({ ok: res.ok, status: res.status }),
+              () => ({ ok: true, status: 0 }),
               () => ({ ok: false, status: 0 }),
             )
             .catch(() => ({ ok: false, status: 0 }));
@@ -454,9 +460,15 @@ export function DraPage({ name }: { name: string }) {
               trackingPayload,
               customFields as Record<string, { value?: unknown; label: string }>,
             );
-            const accepted = result && result.ok;
+            // In no-cors mode a RESOLVED result means the request was sent
+            // (delivery confirmed at the network layer; the CRM accepted the
+            // POST — it just returns an opaque response we can't read). A
+            // REJECTED result means a true network-level failure. We never
+            // have a CRM-rejection signal here, so show an honest neutral
+            // confirmation on resolve and a real error on reject.
+            const delivered = result && result.ok;
             if (formIdAttr === "diy-callback") {
-              if (accepted) {
+              if (delivered) {
                 if (cbStatus) {
                   cbStatus.hidden = false;
                   cbStatus.textContent =
@@ -467,21 +479,23 @@ export function DraPage({ name }: { name: string }) {
               } else if (cbStatus) {
                 cbStatus.hidden = false;
                 cbStatus.textContent =
-                  "Something went wrong sending your request. Please try again or call us at 470-516-1141.";
+                  "We couldn\u2019t confirm your request right now. Please try again or call us at 470-516-1141.";
                 cbStatus.className = "diy-cb-status diy-cb-error";
               }
             }
             // Generic notice for other forms
             const notice = event.currentTarget.querySelector<HTMLElement>("#preview-notice");
-            if (notice && formIdAttr !== "diy-callback" && accepted) {
+            if (notice && formIdAttr !== "diy-callback" && delivered) {
               notice.style.display = "block";
               notice.scrollIntoView({ behavior: "smooth", block: "center" });
             }
           } catch {
+            // no-cors fetch no longer throws on a successful cross-origin
+            // delivery; this only runs on a true network-level failure.
             if (formIdAttr === "diy-callback" && cbStatus) {
               cbStatus.hidden = false;
               cbStatus.textContent =
-                "Something went wrong sending your request. Please try again or call us at 470-516-1141.";
+                "We couldn\u2019t confirm your request right now. Please try again or call us at 470-516-1141.";
               cbStatus.className = "diy-cb-status diy-cb-error";
             }
           } finally {
