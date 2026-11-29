@@ -612,88 +612,50 @@
 
 
 /* Premium three-part value strip — same DRA navy/gold identity, no numbered steps. */
-.value-strip{
-  position:relative;
-  z-index:2;
-  background:linear-gradient(112deg,#00152f 0%,#001b3d 48%,#00152f 100%);
-  color:#fff;
-  padding:23px 0 24px;
-  border-top:2px solid #c99a43;
-  border-bottom:2px solid #c99a43;
-  box-shadow:inset 0 1px 0 rgba(255,239,190,.45),inset 0 -1px 0 rgba(255,239,190,.35);
+.value-strip {
+  position: relative;
+  z-index: 2;
+  background: #f4f0e9;
+  color: #0b192e;
+  border-block: 1px solid #d6b783;
+  padding: 0;
 }
-.value-strip-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  align-items:center;
+.value-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  min-height: 56px;
 }
-.value-item{
-  display:grid;
-  grid-template-columns:58px minmax(0,1fr);
-  align-items:start;
-  gap:18px;
-  min-width:0;
-  min-height:72px;
-  padding:2px clamp(18px,2.4vw,38px);
-  border-right:1px solid rgba(224,185,104,.78);
+.value-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(7px, 1vw, 14px);
+  padding: 4px clamp(4px, 1.1vw, 16px);
+  text-align: center;
 }
-.value-item:first-child{padding-left:clamp(0px,1vw,14px)}
-.value-item:last-child{padding-right:0;border-right:0}
-.value-icon{
-  display:flex;
-  width:46px;
-  height:46px;
-  align-items:center;
-  justify-content:center;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.32));
+.value-item + .value-item { border-inline-start: 1px solid #d6b783; }
+.value-icon {
+  flex: none;
+  font: 24px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
-.value-icon svg{display:block;width:100%;height:100%;overflow:visible}
-.value-copy{min-width:0}
-.value-item h2{
-  margin:0;
-  color:#fffaf0;
-  font:700 clamp(18px,1.65vw,25px)/1.18 "Noto Serif Display",Georgia,serif;
-  letter-spacing:-.015em;
+.value-item h2 {
+  margin: 0;
+  color: inherit;
+  font: 600 clamp(15px, 1.6vw, 21px)/1.18 "Noto Serif Display", Georgia, serif;
 }
-.value-rule{
-  display:block;
-  width:58px;
-  height:3px;
-  margin:12px 0 11px;
-  background:linear-gradient(90deg,#f5d78e,#c28a2c);
-  box-shadow:0 1px 3px rgba(0,0,0,.22);
-}
-.value-item p{
-  margin:0;
-  max-width:310px;
-  color:#f0ece5;
-  font:500 clamp(12px,.95vw,14px)/1.55 "Raleway",Arial,sans-serif;
-}
-@media(max-width:900px){
-  .value-strip{padding:28px 0}
-  .value-item{grid-template-columns:48px minmax(0,1fr);gap:13px;padding:4px 18px;min-height:90px}
-  .value-icon{width:46px;height:46px}
-  .value-item h2{font-size:clamp(16px,2vw,20px)}
-  .value-item p{font-size:12px}
-}
-@media(max-width:680px){
-  .value-strip{padding:20px 0}
-  .value-strip-grid{grid-template-columns:1fr;gap:0}
-  .value-item,
-  .value-item:first-child,
-  .value-item:last-child{
-    grid-template-columns:48px minmax(0,1fr);
-    gap:14px;
-    min-height:0;
-    padding:16px 4px;
-    border-right:0;
-    border-bottom:1px solid rgba(224,185,104,.45);
+.value-label-short { display: none; }
+
+@media (max-width: 680px) {
+  .value-strip .value-strip-grid {
+    width: 100%;
+    max-width: none;
   }
-  .value-item:last-child{border-bottom:0}
-  .value-icon{width:44px;height:44px}
-  .value-item h2{font-size:19px}
-  .value-rule{width:42px;margin:8px 0 7px;height:2px}
-  .value-item p{font-size:12px;line-height:1.5}
+  .value-item { flex-direction: column; gap: 3px; }
+  .value-icon { font-size: 21px; }
+  .value-item h2 { font-size: 13px; }
+  .value-label-full { display: none; }
+  .value-label-short { display: inline; }
 }
 
 /* Focused homepage refinements: compact Section 3 and align Section 4
