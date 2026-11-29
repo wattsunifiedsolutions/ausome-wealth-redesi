@@ -308,11 +308,21 @@ export function DraPage({ name }: { name: string }) {
           }
           const body = new FormData();
           body.append("event", JSON.stringify(eventPayload));
+          // Return a structured result so callers can distinguish a real
+          // rejection from a successful 2xx. The tracking endpoint does NOT
+          // echo CORS headers on every error response, and an empty 2xx body
+          // still throws when read as JSON — so treat the response as
+          // accepted on any 2xx status and never read the body.
           return fetch("https://backend.leadconnectorhq.com/external-tracking/events", {
             method: "POST",
             headers: { version: "2021-07-28" },
             body,
-          });
+          })
+            .then(
+              (res) => ({ ok: res.ok, status: res.status }),
+              () => ({ ok: false, status: 0 }),
+            )
+            .catch(() => ({ ok: false, status: 0 }));
         };
 
         const first_name = (
@@ -379,10 +389,20 @@ export function DraPage({ name }: { name: string }) {
           };
         }
 
-        // DIY callback form — await CRM response and show confirmation/error
+        // DIY callback form — await CRM response and show confirmation/error.
+        // Guard against a duplicate submission for a single click: once the
+        // form is submitting, ignore further submit events until the request
+        // settles. This is independent of the button-disable below so a
+        // rapid double-submit (e.g. Enter while focused on the button) cannot
+        // create a second CRM contact.
         const cbStatus = form.querySelector<HTMLElement>("#diy-cb-status");
         const cbBtn = form.querySelector<HTMLButtonElement>("#diy-cb-submit");
         if (formIdAttr === "diy-callback") {
+          if (form.dataset["diySubmitting"] === "1") {
+            event.stopPropagation();
+            return;
+          }
+          form.dataset["diySubmitting"] = "1";
           if (cbBtn) cbBtn.disabled = true;
           if (cbStatus) {
             cbStatus.hidden = false;
@@ -426,22 +446,34 @@ export function DraPage({ name }: { name: string }) {
             },
           };
           try {
-            await postTrackingEvent(
+            // postTrackingEvent resolves with { ok, status } and never
+            // throws — so the catch block below only runs on a confirmed
+            // network-level failure. A 2xx (the CRM accepted the contact) is
+            // success even when the endpoint returns no readable body.
+            const result = await postTrackingEvent(
               trackingPayload,
               customFields as Record<string, { value?: unknown; label: string }>,
             );
+            const accepted = result && result.ok;
             if (formIdAttr === "diy-callback") {
-              if (cbStatus) {
+              if (accepted) {
+                if (cbStatus) {
+                  cbStatus.hidden = false;
+                  cbStatus.textContent =
+                    "Thank you! Your callback request has been received. We\u2019ll contact you about your DIY Credit Repair Kit.";
+                  cbStatus.className = "diy-cb-status diy-cb-success";
+                }
+                form.reset();
+              } else if (cbStatus) {
                 cbStatus.hidden = false;
                 cbStatus.textContent =
-                  "Thank you! Your callback request has been received. We\u2019ll contact you about your DIY Credit Repair Kit.";
-                cbStatus.className = "diy-cb-status diy-cb-success";
+                  "Something went wrong sending your request. Please try again or call us at 470-516-1141.";
+                cbStatus.className = "diy-cb-status diy-cb-error";
               }
-              form.reset();
             }
             // Generic notice for other forms
             const notice = event.currentTarget.querySelector<HTMLElement>("#preview-notice");
-            if (notice && formIdAttr !== "diy-callback") {
+            if (notice && formIdAttr !== "diy-callback" && accepted) {
               notice.style.display = "block";
               notice.scrollIntoView({ behavior: "smooth", block: "center" });
             }
@@ -453,7 +485,10 @@ export function DraPage({ name }: { name: string }) {
               cbStatus.className = "diy-cb-status diy-cb-error";
             }
           } finally {
-            if (formIdAttr === "diy-callback" && cbBtn) cbBtn.disabled = false;
+            if (formIdAttr === "diy-callback") {
+              form.dataset["diySubmitting"] = "";
+              if (cbBtn) cbBtn.disabled = false;
+            }
           }
           void customFields;
         }
