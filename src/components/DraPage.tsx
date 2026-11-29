@@ -4,6 +4,79 @@ import { pages } from "../content/dra-pages";
 const motionStyles = `
 /* DRA motion system: editorial reveals, tactile links, restrained image movement. */
 .dra-motion-page { --dra-motion-ease: cubic-bezier(.22,.68,0,1); }
+
+.dra-motion-page {
+  --dra-content-width: 1200px;
+  --dra-gutter: clamp(20px, 5vw, 72px);
+  --dra-section-space: clamp(42px, 6vw, 84px);
+  --dra-navy: #0b192e;
+  --dra-gold: #d6b783;
+  --dra-ivory: #f4f0e9;
+  --dra-rule: #d8cbb9;
+  --dra-button-radius: 6px;
+}
+.dra-motion-page main :is(.shell, .cr-shell, .tm-container, .rh-hero-inner),
+.dra-motion-page main > :is(section, .band, .band-white, .band-ivory) > .wrap,
+.dra-motion-page :is(.footer-inner, .footer-compact-inner, .tm-footer-inner) {
+  width: min(100%, var(--dra-content-width));
+  max-width: calc(100vw - var(--dra-gutter) - var(--dra-gutter));
+  margin-inline: auto;
+}
+.dra-motion-page main > :is(.band-white, .band-ivory) {
+  padding-block: var(--dra-section-space);
+}
+.dra-motion-page main a:is(.btn, .button, .tm-hero-btn-primary, .tm-hero-btn-secondary, .tm-btn-gold, .tm-btn-navy) {
+  border-radius: var(--dra-button-radius);
+}
+.dra-motion-page :is(.site-footer, .interior-footer, .footer-compact, .tm-footer, .diy-foot) {
+  background: var(--dra-navy);
+  border-top: 1px solid var(--dra-gold);
+}
+.dra-motion-page .diy-landing {
+  background: var(--dra-ivory);
+}
+.dra-motion-page .diy-landing .diy-funnel {
+  width: min(100%, var(--dra-content-width));
+  max-width: none;
+  padding-inline: var(--dra-gutter);
+}
+.dra-motion-page .diy-landing .diy-kit-funnel {
+  padding-bottom: var(--dra-section-space);
+}
+.dra-motion-page .diy-landing .diy-section {
+  padding-top: var(--dra-section-space);
+}
+.dra-motion-page .diy-landing #get-started {
+  border-top: 1px solid var(--dra-rule);
+}
+.dra-motion-page .diy-landing .diy-kitbox {
+  background: #fffdf9;
+  border: 1px solid var(--dra-rule);
+  border-radius: 10px;
+  box-shadow: none;
+  padding: clamp(18px, 3vw, 36px);
+}
+.dra-motion-page .diy-landing .diy-check .tick {
+  background: #123c2d;
+  color: #fff;
+}
+.dra-motion-page .diy-landing .diy-choice {
+  border: 1px solid var(--dra-rule);
+  border-radius: 10px;
+}
+.dra-motion-page .diy-landing .diy-choice-head {
+  text-align: left;
+  padding: 22px;
+}
+.dra-motion-page .diy-landing .diy-form .diy-btn {
+  border-radius: var(--dra-button-radius);
+  background: var(--dra-gold);
+  border-color: var(--dra-gold);
+}
+.dra-motion-page .diy-landing .diy-form .diy-btn:hover {
+  background: #ead3a9;
+}
+
 .dra-motion-page a,
 .dra-motion-page button { transition: color .24s ease, background-color .24s ease, border-color .24s ease, transform .28s var(--dra-motion-ease), box-shadow .28s ease; }
 .dra-motion-page a:focus-visible,
