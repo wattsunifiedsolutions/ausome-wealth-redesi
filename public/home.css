@@ -52,33 +52,18 @@
   width: 49%;
 }
 
+/* Tablet (<=1100px): keep the wide lounge scene edge-to-edge exactly like
+   desktop. Deneshia stays framed at the right; copy sits over the natural
+   dark wall on the left. No shrink, reposition, wash, or overlay. */
 @media (max-width: 1100px) {
   .hero-scene {
-    inset: 0 0 0 auto;
-    width: 46%;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
   }
 
   .hero-person {
-    object-position: center 42%;
-  }
-}
-
-@media (max-width: 760px) {
-  .hero-scene {
-    position: static;
-    width: 100%;
-    margin-top: 28px;
-    display: block;
-  }
-
-  .hero-person {
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-position: center 44%;
-  }
-
-  .hero-copy {
-    width: 100%;
+    object-position: 85% center;
   }
 }
 
@@ -900,3 +885,153 @@
 /* Solid navy header sits above the hero; heroes keep their natural top padding. */
 
 
+
+/* === HOMEPAGE HERO — RESPONSIVE REFINEMENT (tablet + mobile only) ===
+   Desktop is untouched above. The wide lounge scene loads at >=761px via
+   the <picture> source. Below 761px the portrait shows first.
+
+   TABLET (<=1100px, >=761px): scene is edge-to-edge (above). Nothing extra.
+
+   MOBILE (<761px): restructure so the approved Deneshia portrait comes first,
+   full-width, with a deliberate crop showing face, shoulders and blue suit.
+   No overlay/wash/fade/gap. Directly below the photo, a solid warm-ivory
+   block holds the centered existing headline + support copy (dark ink,
+   muted-bronze emphasis) and BOTH CTA links in one compact horizontal row:
+   solid gold "Explore Our Services" (left) + navy outline "Book a
+   Consultation" (right). Existing destinations preserved; compact
+   horizontal padding; comfortably tappable height. */
+@media (max-width: 760px) {
+  /* hero becomes a stacked column; navy is only the photo backdrop */
+  .hero {
+    min-height: 0;
+    background: var(--navy-deep);
+  }
+  .hero .shell {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  /* portrait first, full-width, deliberate crop */
+  .hero-scene {
+    position: static;
+    display: block;
+    width: 100%;
+    margin: 0;
+    z-index: 0;
+  }
+  .hero-person {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 22%;
+  }
+
+  /* solid warm ivory copy block directly below the photo */
+  .hero-copy {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: clamp(26px, 7vw, 40px) clamp(20px, 5.5vw, 32px) clamp(30px, 7vw, 42px);
+    background: #f4f0e9;
+    color: #0b192e;
+    text-align: center;
+  }
+  .hero-copy .eyebrow {
+    color: #9a7842;
+    justify-content: center;
+  }
+  .hero h1 {
+    color: #0b192e;
+    font-size: clamp(30px, 9vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .hero h1 em {
+    color: #9a7842;
+    font-style: italic;
+    font-weight: 600;
+  }
+  .hero-copy p {
+    color: #34404f;
+    font-family: "Raleway", Montserrat, Arial, sans-serif;
+    font-size: clamp(15px, 4.2vw, 17px);
+    line-height: 1.55;
+    max-width: 30rem;
+    margin: 14px auto 0;
+  }
+
+  /* both CTAs in ONE compact horizontal row */
+  .hero-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    gap: clamp(10px, 3vw, 16px);
+    margin: clamp(22px, 6vw, 30px) auto 0;
+  }
+  .hero-actions .button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 10px;
+    font: 700 clamp(13px, 3.6vw, 15px)/1.25 "Raleway", Montserrat, Arial, sans-serif;
+    background: #c6a25f;
+    color: #0b192e;
+    border: 1px solid #c6a25f;
+    border-radius: 4px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero-actions .button:hover {
+    background: #b8934e;
+  }
+  .hero-actions .text-link {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 10px;
+    font: 600 clamp(13px, 3.6vw, 15px)/1.25 "Raleway", Montserrat, Arial, sans-serif;
+    color: #0b192e;
+    background: transparent;
+    border: 1px solid #0b192e;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero-actions .text-link:hover {
+    background: #0b192e;
+    color: #f4f0e9;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero-actions { gap: 9px; }
+  .hero-actions .button,
+  .hero-actions .text-link { padding: 12px 6px; }
+}
+@media (max-width: 360px) {
+  .hero-copy { padding: 24px 16px 32px; }
+}
+
+/* On mobile the photo must come FIRST, full-width — but the HTML keeps
+   .hero-copy first for desktop absolute-positioning. Reorder with flex
+   so the portrait leads, then the ivory copy block follows. */
+@media (max-width: 760px) {
+  .hero .shell {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-scene { order: 1; }
+  .hero-copy { order: 2; }
+}
