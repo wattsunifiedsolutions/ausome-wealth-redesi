@@ -288,6 +288,11 @@
 @media(max-width:1100px) and (min-width:761px){
   .hero-copy{width:52%;max-width:52%}
   .hero h1{font-size:clamp(40px,5vw,57px)}
+  /* Tablet: right-side 46% portrait, object-position center 42% (approved aa41268). */
+  .hero-person{
+    width:46%;
+    object-position:center 42%;
+  }
 }
 @media(max-width:760px){
   .hero-copy{width:100%;max-width:100%;padding:0}
