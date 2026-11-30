@@ -1,4 +1,5 @@
 /* Migrated from the saved DRA Sites design. Trusted, editable page markup. */
+/* Rebuild 2026-11-29: redeploy preview from current head (Tax Prep sections + tax-waitlist route). */
 export const pages: Record<string, { title: string; html: string; css: string }> = {
   "tax-waitlist": {
     title: "2027 VIP Tax Waitlist | Down Right Ausome Wealth",
