@@ -1,0 +1,32 @@
+import { readFileSync } from "node:fs";
+const s = readFileSync("src/content/dra-pages.ts","utf8");
+const key = '"credit-resources": {';
+const start = s.indexOf(key);
+const end = s.indexOf("\n  },", start);
+const block = s.slice(start, end);
+const htmlKey = "html: ";
+const hki = block.indexOf(htmlKey);
+const hvs = hki + htmlKey.length;
+if (block[hvs] !== "'") throw new Error("not single quoted");
+const hem = "</main>'";
+const hei = block.lastIndexOf(hem);
+const he = hei + hem.length;
+const raw = block.slice(hvs, he);
+function decode(l){let b=l.slice(1,-1);b=b.replace(/\\'/g,"\u0001").replace(/\\\\/g,"\u0000");b=b.replace(/\\n/g,"\n").replace(/\\t/g,"\t").replace(/\\r/g,"\r");b=b.replace(/\u0000/g,"\\").replace(/\u0001/g,"'");return b;}
+const html = decode(raw);
+function idx(m){return html.indexOf(m);}
+console.log("cr-founder:", idx('<section class="cr-founder"'));
+console.log("diy-easy-section:", idx('<section class="diy-easy-section">'));
+console.log("dra-why-section:", idx('<section class="band-white dra-why-section">'));
+console.log("dra-conv-sec:", idx('<div class="dra-conv-sec">'));
+console.log("Resource Library:", idx("Resource Library"));
+console.log("closing id:", idx('id="closing"'));
+const ds = html.indexOf('<section class="diy-easy-section">');
+const ws = html.indexOf('<section class="band-white dra-why-section">');
+const cs = html.indexOf('<div class="dra-conv-sec">');
+console.log("\n=== DIY EASY SECTION ===");
+console.log(html.slice(ds, ws));
+console.log("\n=== WHY SECTION ===");
+console.log(html.slice(ws, cs));
+console.log("\n=== CONV SECTION (first 2500) ===");
+console.log(html.slice(cs, cs+2500));
