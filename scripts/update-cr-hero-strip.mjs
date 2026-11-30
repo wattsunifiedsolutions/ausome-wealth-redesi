@@ -1,0 +1,40 @@
+import fs from "node:fs";
+
+const p = "src/content/dra-pages.ts";
+let src = fs.readFileSync(p, "utf8");
+
+const key = '"credit-resources":';
+const crIdx = src.indexOf(key);
+if (crIdx === -1) throw new Error("credit-resources not found");
+
+// Check current hero block
+const heroOldStart = src.indexOf('<section class="cr-hero" aria-labelledby="credit-title">', crIdx);
+const whatStart = src.indexOf('<section class="cr-what"', heroOldStart);
+if (heroOldStart === -1 || whatStart === -1) throw new Error("hero / what not found");
+
+console.log("Found range:", heroOldStart, whatStart);
+
+// New hero HTML + Blue strip HTML exactly matching the image:
+const newHeroAndStrip = `<section class="cr-hero-cinematic" aria-labelledby="credit-title">\\n<div class="cr-hero-bg-wrap">\\n<img src="/assets/credit-services-hero-desk.webp" alt="Deneshia at luxury executive desk" class="cr-hero-desk-img" fetchpriority="high" decoding="async" />\\n</div>\\n<div class="cr-hero-content-wrap">\\n<div class="cr-hero-text-box">\\n<h1 id="credit-title">Take Control of Your<br>Credit<br><em>On Your Terms.</em></h1>\\n<p>Explore credit restoration, DIY tools, and<br class="cr-desk-br">resources to help you prepare for what\\'s next.</p>\\n<a class="cr-hero-cta-btn" href="#credit-pathways">Explore Credit Services <span aria-hidden="true">&rarr;</span></a>\\n</div>\\n</div>\\n</section>\\n\\n<nav class="cr-bottom-blue-strip" id="credit-pathways" aria-label="Credit services pathways">\\n<div class="cr-strip-grid">\\n<a class="cr-strip-col" href="https://downrightausomewealth.com/cro-8784">\\n<span class="cr-strip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>\\n<span class="cr-strip-label">Full-Service Credit Restoration</span>\\n</a>\\n<a class="cr-strip-col" href="/credit-repair.html">\\n<span class="cr-strip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>\\n<span class="cr-strip-label">DIY Credit Repair</span>\\n</a>\\n<a class="cr-strip-col" href="https://downrightausomewealth.com/cro-8784">\\n<span class="cr-strip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>\\n<span class="cr-strip-label">Homebuyer Credit Readiness</span>\\n</a>\\n<a class="cr-strip-col" href="https://downrightausomewealth.com/cro-8784">\\n<span class="cr-strip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg></span>\\n<span class="cr-strip-label">Credit Coaching</span>\\n</a>\\n</div>\\n</nav>\\n\\n`;
+
+// Also check and replace the styles for HERO & PATHWAYS
+const oldHeroCss = `/* HERO */`;
+const oldWhatCss = `/* WHAT WE DO */`;
+const cssStart = src.indexOf(oldHeroCss, crIdx);
+const cssEnd = src.indexOf(oldWhatCss, cssStart);
+
+if (cssStart === -1 || cssEnd === -1) throw new Error("CSS markers not found");
+
+const newHeroCss = `/* HERO CINEMATIC & BLUE STRIP */\\n#main.credit-services .cr-hero-cinematic { position: relative; width: 100%; min-height: 580px; background: #00183d; overflow: hidden; display: flex; align-items: center; }\\n#main.credit-services .cr-hero-bg-wrap { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }\\n#main.credit-services .cr-hero-desk-img { width: 100%; height: 100%; object-fit: cover; object-position: center right; display: block; }\\n#main.credit-services .cr-hero-content-wrap { position: relative; z-index: 2; width: 100%; max-width: 1440px; margin: 0 auto; padding: 48px clamp(24px, 5vw, 80px); pointer-events: none; }\\n#main.credit-services .cr-hero-text-box { max-width: 580px; pointer-events: auto; }\\n#main.credit-services .cr-hero-text-box h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(40px, 4.8vw, 68px); line-height: 1.05; font-weight: 500; color: #ffffff; margin: 0 0 24px; letter-spacing: -0.02em; }\\n#main.credit-services .cr-hero-text-box h1 em { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; color: #d6b783; }\\n#main.credit-services .cr-hero-text-box p { font-family: Montserrat, Arial, sans-serif; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; color: #eaf1fa; margin: 0 0 32px; max-width: 480px; }\\n#main.credit-services .cr-hero-cta-btn { display: inline-flex; align-items: center; gap: 10px; background: #d6b783; color: #00183d; font-family: Montserrat, Arial, sans-serif; font-size: 15px; font-weight: 700; padding: 14px 28px; border-radius: 4px; text-decoration: none; transition: background 0.2s ease, transform 0.2s ease; box-shadow: 0 4px 14px rgba(0,0,0,0.2); }\\n#main.credit-services .cr-hero-cta-btn:hover { background: #e2c99d; transform: translateY(-2px); }\\n/* BLUE STRIP */\\n#main.credit-services .cr-bottom-blue-strip { position: relative; z-index: 3; width: 100%; background: #00142b; border-top: 1px solid rgba(214, 183, 131, 0.25); border-bottom: 1px solid rgba(214, 183, 131, 0.25); }\\n#main.credit-services .cr-strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin: 0; padding: 0; }\\n#main.credit-services .cr-strip-col { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 20px; text-decoration: none; border-right: 1px solid rgba(214, 183, 131, 0.2); transition: background 0.2s ease; }\\n#main.credit-services .cr-strip-col:last-child { border-right: none; }\\n#main.credit-services .cr-strip-col:hover { background: rgba(214, 183, 131, 0.08); }\\n#main.credit-services .cr-strip-icon { display: flex; align-items: center; justify-content: center; color: #d6b783; width: 20px; height: 20px; flex-shrink: 0; }\\n#main.credit-services .cr-strip-icon svg { width: 18px; height: 18px; }\\n#main.credit-services .cr-strip-label { font-family: Montserrat, Arial, sans-serif; font-size: 14px; font-weight: 700; color: #ffffff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.4); white-space: nowrap; transition: text-decoration-color 0.2s ease, color 0.2s ease; }\\n#main.credit-services .cr-strip-col:hover .cr-strip-label { color: #d6b783; text-decoration-color: #d6b783; }\\n@media (max-width: 991px) { #main.credit-services .cr-strip-grid { grid-template-columns: repeat(2, 1fr); } #main.credit-services .cr-strip-col:nth-child(2) { border-right: none; } #main.credit-services .cr-strip-col:nth-child(-n+2) { border-bottom: 1px solid rgba(214, 183, 131, 0.2); } }\\n@media (max-width: 640px) { #main.credit-services .cr-hero-cinematic { min-height: 480px; } #main.credit-services .cr-hero-text-box h1 { font-size: 34px; } #main.credit-services .cr-desk-br { display: none; } #main.credit-services .cr-strip-grid { grid-template-columns: 1fr; } #main.credit-services .cr-strip-col { border-right: none; border-bottom: 1px solid rgba(214, 183, 131, 0.2); justify-content: flex-start; padding: 14px 24px; } #main.credit-services .cr-strip-col:last-child { border-bottom: none; } }\\n`;
+
+// Perform replacements
+// First HTML (which is further down than CSS)
+let updated = src.slice(0, heroOldStart) + newHeroAndStrip + src.slice(whatStart);
+
+// Now CSS
+const newCssStart = updated.indexOf(oldHeroCss, crIdx);
+const newCssEnd = updated.indexOf(oldWhatCss, newCssStart);
+updated = updated.slice(0, newCssStart) + newHeroCss + updated.slice(newCssEnd);
+
+fs.writeFileSync(p, updated, "utf8");
+console.log("Successfully updated hero and strip in src/content/dra-pages.ts");
