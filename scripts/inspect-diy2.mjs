@@ -1,0 +1,28 @@
+import { readFileSync } from "node:fs";
+const s = readFileSync("src/content/dra-pages.ts","utf8");
+const key = '"credit-resources": {';
+const start = s.indexOf(key);
+const end = s.indexOf("\n  },", start);
+const block = s.slice(start, end);
+const htmlKey = "html: ";
+const hki = block.indexOf(htmlKey);
+const hvs = hki + htmlKey.length;
+const hem = "</main>'";
+const hei = block.lastIndexOf(hem);
+const he = hei + hem.length;
+const raw = block.slice(hvs, he);
+function decode(l){let b=l.slice(1,-1);b=b.replace(/\\'/g,"\u0001").replace(/\\\\/g,"\u0000");b=b.replace(/\\n/g,"\n").replace(/\\t/g,"\t").replace(/\\r/g,"\r");b=b.replace(/\u0000/g,"\\").replace(/\u0001/g,"'");return b;}
+const html = decode(raw);
+console.log("=== length:", html.length);
+console.log("--- conv-sec count:", (html.match(/dra-conv-sec/g)||[]).length);
+console.log("--- conv-gauge count:", (html.match(/dra-conv-gauge/g)||[]).length);
+console.log("--- benefit-col count:", (html.match(/dra-benefit-col/g)||[]).length);
+console.log("--- diy-num count:", (html.match(/dra-diy-num/g)||[]).length);
+console.log("--- diy-easy-section count:", (html.match(/diy-easy-section/g)||[]).length);
+console.log("--- why-section count:", (html.match(/dra-why-section/g)||[]).length);
+console.log("--- diy-top count:", (html.match(/dra-diy-top/g)||[]).length);
+console.log("--- diy-bottom count:", (html.match(/dra-diy-bottom/g)||[]).length);
+const dbStart = html.indexOf('<section class="dra-diy-band dra-diy-bottom');
+const bandEnd = html.indexOf('<section class="cr-client-band"');
+console.log("\n=== DIY BOTTOM section (chars " + dbStart + ".." + bandEnd + ") ===");
+console.log(html.slice(dbStart, bandEnd));
