@@ -52,9 +52,21 @@
   width: 49%;
 }
 
-@media (min-width: 761px) and (max-width: 1100px) {
-  .hero-person { object-position: 88% center; }
+/* Tablet (<=1100px): keep the wide lounge scene edge-to-edge exactly like
+   desktop. Deneshia stays framed at the right; copy sits over the natural
+   dark wall on the left. No shrink, reposition, wash, or overlay. */
+@media (max-width: 1100px) {
+  .hero-scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero-person {
+    object-position: 85% center;
+  }
 }
+
 
 .site-header {
   background: var(--navy-deep);
@@ -276,6 +288,11 @@
 @media(max-width:1100px) and (min-width:761px){
   .hero-copy{width:52%;max-width:52%}
   .hero h1{font-size:clamp(40px,5vw,57px)}
+  /* Tablet: right-side 46% portrait, object-position center 42% (approved aa41268). */
+  .hero-person{
+    width:46%;
+    object-position:center 42%;
+  }
 }
 @media(max-width:760px){
   .hero-copy{width:100%;max-width:100%;padding:0}

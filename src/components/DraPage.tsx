@@ -1,6 +1,30 @@
 import { useEffect, useRef } from "react";
 import { pages } from "../content/dra-pages";
 
+/* Shared DRA site navigation — rendered once by DraPage for every page so the
+   header (logo, 5 tabs, gold hover/active) can never drift between entries.
+   Styling lives in /navigation.css, imported by /styles.css and /home.css. */
+const draHeader = (
+  <header className="dra-header">
+    <div className="dra-header-inner">
+      <a className="brand" href="/">
+        <img
+          src="/assets/dra-nav-logo.webp"
+          alt="DRA Tax & Financial Solutions logo"
+          decoding="async"
+        />
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/credit-resources.html">Credit Services</a>
+        <a href="/tax-services.html">Tax Preparation</a>
+        <a href="/tax-mentorship.html">Tax Mentorship</a>
+        <a href="/about.html">About</a>
+      </nav>
+    </div>
+  </header>
+);
+
 const motionStyles = `
 /* DRA motion system: editorial reveals, tactile links, restrained image movement. */
 .dra-motion-page { --dra-motion-ease: cubic-bezier(.22,.68,0,1); }
@@ -509,6 +533,7 @@ export function DraPage({ name }: { name: string }) {
       }}
     >
       <style>{motionStyles}</style>
+      {draHeader}
       <div dangerouslySetInnerHTML={{ __html: pages[name]!.html }} />
     </div>
   );
