@@ -39,7 +39,7 @@ const footerStyles = `
 .dra-site-footer-links,.dra-site-footer-social,.dra-site-footer-legal{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:0;padding:0}
 .dra-site-footer-links{font-weight:600}
 .dra-site-footer-social{gap:8px}
-.dra-site-footer-social a{display:grid;place-items:center;width:36px;height:36px;border:1px solid #b8924a80;border-radius:50%}
+.dra-site-footer-social a{display:grid;place-items:center;width:36px;height:36px}
 .dra-site-footer-social img{display:block;width:18px;height:18px}
 .dra-site-footer-bottom{align-items:flex-start;margin-top:12px;color:#e5ded1;font-size:11px}
 .dra-site-footer-bottom p{margin:0;font:inherit}
