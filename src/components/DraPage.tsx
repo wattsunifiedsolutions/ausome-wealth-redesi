@@ -7,7 +7,7 @@ import { pages } from "../content/dra-pages";
 function DraHeader({ name }: { name: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <header className="dra-header">
+    <header className={`dra-header${menuOpen ? " is-nav-open" : ""}`}>
       <div className="dra-header-inner">
         <a className="brand" href="/">
           <img

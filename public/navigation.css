@@ -75,3 +75,34 @@
   .dra-header nav { width: 100%; justify-content: flex-start; gap: 6px 16px; flex-wrap: wrap; }
   .dra-header nav > a { font-size: 13px; padding: 4px 0; }
 }
+
+/* Mobile menu toggle + sticky dropdown. The button and open state are wired in
+   DraPage (React): aria-expanded/aria-label and the .is-nav-open class on the
+   header mirror the same menuOpen state. These rules are high-specificity and
+   !important so a page <style> that leaks bare header{} / nav{} selectors onto
+   the shared header cannot keep the dropdown closed or hide its route links. */
+.dra-header .dra-mobile-menu { display: none; }
+@media (max-width: 760px) {
+  html body header.dra-header { position: sticky !important; top: 0; z-index: 100; }
+  html body header.dra-header .dra-mobile-menu {
+    display: grid; place-items: center; width: 44px; min-width: 44px; height: 44px;
+    margin-inline-start: auto; padding: 0; border: 0; background: transparent;
+    color: #d6b783; cursor: pointer;
+  }
+  html body header.dra-header .dra-mobile-menu:focus-visible { outline: 2px solid #d6b783; outline-offset: -3px; }
+  html body header.dra-header #dra-main-navigation { display: none !important; }
+  html body header.dra-header.is-nav-open #dra-main-navigation {
+    display: flex !important; position: absolute !important; inset: 100% 12px auto auto !important;
+    flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important;
+    gap: 0 !important; width: min(290px, calc(100% - 24px)) !important; margin: 0 !important;
+    padding: 5px 16px !important; border: 1px solid rgba(184, 146, 74, 0.5); border-radius: 0 0 7px 7px;
+    background: #0b192c; box-shadow: 0 8px 18px rgba(8, 19, 33, 0.27); max-height: 70vh; overflow: auto; z-index: 101;
+  }
+  html body header.dra-header.is-nav-open #dra-main-navigation a {
+    display: flex !important; align-items: center; min-height: 44px; padding: 7px 0 !important;
+    font-size: 14px !important; color: #f4f0e9; border-bottom: 2px solid transparent; white-space: nowrap;
+  }
+  html body header.dra-header.is-nav-open #dra-main-navigation a + a { border-top: 1px solid rgba(214, 183, 131, 0.16); }
+  html body header.dra-header.is-nav-open #dra-main-navigation a:hover,
+  html body header.dra-header.is-nav-open #dra-main-navigation a[aria-current="page"] { color: #d6b783; }
+}
