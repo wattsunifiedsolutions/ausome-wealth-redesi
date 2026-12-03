@@ -40,12 +40,12 @@ function DraHeader({ name }: { name: string }) {
 const footerStyles = `
 .dra-header .dra-mobile-menu{display:none}
 @media(max-width:760px){
-html body header.dra-header .dra-header-inner{display:flex!important;justify-content:space-between!important;align-items:center;gap:0!important;flex-wrap:wrap!important;padding-block:8px!important}
+html body header.dra-header .dra-header-inner,body:has(#main .hero .hero-person) header.dra-header .dra-header-inner{display:flex!important;justify-content:space-between!important;align-items:center;gap:0!important;flex-wrap:wrap!important;padding-block:8px!important}
 header.dra-header .dra-mobile-menu{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;min-height:40px;border:1px solid #b8924a99;border-radius:4px;background:transparent;color:#fbf9f5;font:600 13px/1 Montserrat,Arial,sans-serif;cursor:pointer}
 header.dra-header .dra-mobile-menu span{color:#d6b783;font-size:17px}
-html body header.dra-header #dra-main-navigation[data-open="false"]{display:none!important}
-html body header.dra-header #dra-main-navigation[data-open="true"]{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%!important;flex:0 0 100%;margin:8px 0 0!important;padding:4px 0 0!important;border-top:1px solid #b8924a66}
-html body header.dra-header #dra-main-navigation a{display:flex;align-items:center;min-height:42px;padding:5px 0!important;font-size:14px!important}
+html body header.dra-header #dra-main-navigation#dra-main-navigation[data-open="false"]{display:none!important}
+html body header.dra-header #dra-main-navigation#dra-main-navigation[data-open="true"]{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%!important;flex:0 0 100%;margin:8px 0 0!important;padding:4px 0 0!important;border-top:1px solid #b8924a66}
+html body header.dra-header #dra-main-navigation#dra-main-navigation a{display:flex;align-items:center;min-height:42px;padding:5px 0!important;font-size:14px!important}
 }
 
 header.dra-header{box-shadow:inset 0 -1px 0 #b8924aaf}
