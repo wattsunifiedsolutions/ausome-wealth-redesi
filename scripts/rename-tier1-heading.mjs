@@ -1,0 +1,11 @@
+import fs from 'fs';
+const p = '/app/src/content/dra-pages.ts';
+let s = fs.readFileSync(p, 'utf8');
+const old = '<h2 class="tme-h2">Meet Tier 1</h2>';
+const next = '<h2 class="tme-h2"><strong>TIER 1 :</strong> <span style="font-weight:400">SOFTWARE PACKAGE</span></h2>';
+if (!s.includes(old)) throw new Error('heading not found');
+s = s.replace(old, next);
+fs.writeFileSync(p, s);
+console.log('done');
+console.log('has new heading:', s.includes('<strong>TIER 1 :</strong>'));
+console.log('old heading gone:', !s.includes('>Meet Tier 1<'));
