@@ -53,6 +53,13 @@ html body header.dra-header #dra-main-navigation#dra-main-navigation a{display:f
 html body header.dra-header #dra-main-navigation#dra-main-navigation a+a{border-top:1px solid #d6b78327}
 }
 
+body:has(#main .hero .hero-person) #main .value-strip>.value-strip-grid{width:100%!important;max-width:none!important;margin-inline:0!important}
+@media(max-width:760px){
+html body header.dra-header .dra-header-inner,body:has(#main .hero .hero-person) header.dra-header .dra-header-inner{display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px;column-gap:0!important;align-items:center}
+html body header.dra-header .dra-header-inner>.brand{grid-column:2;justify-self:center;margin:0!important;min-width:0}
+html body header.dra-header .dra-header-inner>.brand img{height:60px!important;width:auto!important;max-width:100%!important;object-fit:contain}
+html body header.dra-header .dra-mobile-menu{grid-column:3;justify-self:end}
+}
 header.dra-header{box-shadow:inset 0 -1px 0 #b8924aaf}
 header.dra-header nav[aria-label="Main navigation"] a[aria-current="page"]{text-decoration:underline;text-decoration-color:#d6b783;text-decoration-thickness:2px;text-underline-offset:6px}
 
