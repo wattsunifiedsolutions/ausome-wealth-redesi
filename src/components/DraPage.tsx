@@ -7,36 +7,66 @@ import { pages } from "../content/dra-pages";
 function DraHeader({ name }: { name: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-  <header className="dra-header">
-    <div className="dra-header-inner">
-      <a className="brand" href="/">
-        <img
-          src="/assets/dra-nav-logo.webp"
-          alt="DRA Tax & Financial Solutions logo"
-          decoding="async"
-        />
-      </a>
-      <button
-        className="dra-mobile-menu"
-        type="button"
-        aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-        aria-expanded={menuOpen}
-        aria-controls="dra-main-navigation"
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-          <path d={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"} />
-        </svg>
-      </button>
-      <nav id="dra-main-navigation" aria-label="Main navigation" data-open={menuOpen} onClick={() => setMenuOpen(false)}>
-        <a href="/" aria-current={name === "index" ? "page" : undefined}>Home</a>
-        <a href="/credit-resources.html" aria-current={name === "credit-resources" ? "page" : undefined}>Credit Services</a>
-        <a href="/tax-services.html" aria-current={name === "tax-services" ? "page" : undefined}>Tax Preparation</a>
-        <a href="/tax-mentorship.html" aria-current={name === "tax-mentorship" ? "page" : undefined}>Tax Mentorship</a>
-        <a href="/about.html" aria-current={name === "about" ? "page" : undefined}>About</a>
-      </nav>
-    </div>
-  </header>
+    <header className="dra-header">
+      <div className="dra-header-inner">
+        <a className="brand" href="/">
+          <img
+            src="/assets/dra-nav-logo.webp"
+            alt="DRA Tax & Financial Solutions logo"
+            decoding="async"
+          />
+        </a>
+        <button
+          className="dra-mobile-menu"
+          type="button"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls="dra-main-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"} />
+          </svg>
+        </button>
+        <nav
+          id="dra-main-navigation"
+          aria-label="Main navigation"
+          data-open={menuOpen}
+          onClick={() => setMenuOpen(false)}
+        >
+          <a href="/" aria-current={name === "index" ? "page" : undefined}>
+            Home
+          </a>
+          <a
+            href="/credit-resources.html"
+            aria-current={name === "credit-resources" ? "page" : undefined}
+          >
+            Credit Services
+          </a>
+          <a href="/tax-services.html" aria-current={name === "tax-services" ? "page" : undefined}>
+            Tax Preparation
+          </a>
+          <a
+            href="/tax-mentorship.html"
+            aria-current={name === "tax-mentorship" ? "page" : undefined}
+          >
+            Tax Mentorship
+          </a>
+          <a href="/about.html" aria-current={name === "about" ? "page" : undefined}>
+            About
+          </a>
+        </nav>
+      </div>
+    </header>
   );
 }
 
