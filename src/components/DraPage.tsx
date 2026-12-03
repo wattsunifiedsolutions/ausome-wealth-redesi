@@ -1,10 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pages } from "../content/dra-pages";
 
 /* Shared DRA site navigation — rendered once by DraPage for every page so the
    header (logo, 5 tabs, gold hover/active) can never drift between entries.
    Styling lives in /navigation.css, imported by /styles.css and /home.css. */
-const draHeader = (name: string) => (
+function DraHeader({ name }: { name: string }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  return (
   <header className="dra-header">
     <div className="dra-header-inner">
       <a className="brand" href="/">
@@ -14,7 +16,16 @@ const draHeader = (name: string) => (
           decoding="async"
         />
       </a>
-      <nav aria-label="Main navigation">
+      <button
+        className="dra-mobile-menu"
+        type="button"
+        aria-expanded={menuOpen}
+        aria-controls="dra-main-navigation"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+      <nav id="dra-main-navigation" aria-label="Main navigation" data-open={menuOpen} onClick={() => setMenuOpen(false)}>
         <a href="/" aria-current={name === "index" ? "page" : undefined}>Home</a>
         <a href="/credit-resources.html" aria-current={name === "credit-resources" ? "page" : undefined}>Credit Services</a>
         <a href="/tax-services.html" aria-current={name === "tax-services" ? "page" : undefined}>Tax Preparation</a>
@@ -23,9 +34,20 @@ const draHeader = (name: string) => (
       </nav>
     </div>
   </header>
-);
+  );
+}
 
 const footerStyles = `
+.dra-header .dra-mobile-menu{display:none}
+@media(max-width:760px){
+html body header.dra-header .dra-header-inner{display:flex!important;justify-content:space-between!important;align-items:center;gap:0!important;flex-wrap:wrap!important;padding-block:8px!important}
+header.dra-header .dra-mobile-menu{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;min-height:40px;border:1px solid #b8924a99;border-radius:4px;background:transparent;color:#fbf9f5;font:600 13px/1 Montserrat,Arial,sans-serif;cursor:pointer}
+header.dra-header .dra-mobile-menu span{color:#d6b783;font-size:17px}
+html body header.dra-header #dra-main-navigation[data-open="false"]{display:none!important}
+html body header.dra-header #dra-main-navigation[data-open="true"]{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%!important;flex:0 0 100%;margin:8px 0 0!important;padding:4px 0 0!important;border-top:1px solid #b8924a66}
+html body header.dra-header #dra-main-navigation a{display:flex;align-items:center;min-height:42px;padding:5px 0!important;font-size:14px!important}
+}
+
 header.dra-header{box-shadow:inset 0 -1px 0 #b8924aaf}
 header.dra-header nav[aria-label="Main navigation"] a[aria-current="page"]{text-decoration:underline;text-decoration-color:#d6b783;text-decoration-thickness:2px;text-underline-offset:6px}
 
@@ -624,7 +646,7 @@ export function DraPage({ name }: { name: string }) {
       }}
     >
       <style>{motionStyles}</style>
-      {draHeader(name)}
+      <DraHeader key={name} name={name} />
       <style>{footerStyles}</style>
       <div
         dangerouslySetInnerHTML={{
