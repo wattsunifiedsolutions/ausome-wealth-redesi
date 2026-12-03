@@ -60,7 +60,11 @@ function DraFooter() {
       <div className="dra-site-footer-inner">
         <div className="dra-site-footer-top">
           <a className="dra-site-footer-logo" href="/">
-            <img src="/assets/dra-nav-logo.webp" alt="DRA Tax & Financial Solutions home" width="152" />
+            <img
+              src="/assets/dra-nav-logo.webp"
+              alt="DRA Tax & Financial Solutions home"
+              width="152"
+            />
           </a>
           <div className="dra-site-footer-links" role="navigation" aria-label="Footer navigation">
             <a href="/about.html">About</a>
@@ -619,7 +623,14 @@ export function DraPage({ name }: { name: string }) {
       <style>{motionStyles}</style>
       {draHeader}
       <style>{footerStyles}</style>
-      <div dangerouslySetInnerHTML={{ __html: pages[name]!.html.replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, "") }} />
+      <div
+        dangerouslySetInnerHTML={{
+          __html: pages[name]!.html.replace(
+            /<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i,
+            "",
+          ),
+        }}
+      />
       <DraFooter />
     </div>
   );
