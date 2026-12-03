@@ -19,11 +19,14 @@ function DraHeader({ name }: { name: string }) {
       <button
         className="dra-mobile-menu"
         type="button"
+        aria-label={menuOpen ? "Close navigation" : "Open navigation"}
         aria-expanded={menuOpen}
         aria-controls="dra-main-navigation"
         onClick={() => setMenuOpen((open) => !open)}
       >
-        <span aria-hidden="true">☰</span> Menu
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+          <path d={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"} />
+        </svg>
       </button>
       <nav id="dra-main-navigation" aria-label="Main navigation" data-open={menuOpen} onClick={() => setMenuOpen(false)}>
         <a href="/" aria-current={name === "index" ? "page" : undefined}>Home</a>
@@ -40,12 +43,14 @@ function DraHeader({ name }: { name: string }) {
 const footerStyles = `
 .dra-header .dra-mobile-menu{display:none}
 @media(max-width:760px){
-html body header.dra-header .dra-header-inner,body:has(#main .hero .hero-person) header.dra-header .dra-header-inner{display:flex!important;justify-content:space-between!important;align-items:center;gap:0!important;flex-wrap:wrap!important;padding-block:8px!important}
-header.dra-header .dra-mobile-menu{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;min-height:40px;border:1px solid #b8924a99;border-radius:4px;background:transparent;color:#fbf9f5;font:600 13px/1 Montserrat,Arial,sans-serif;cursor:pointer}
-header.dra-header .dra-mobile-menu span{color:#d6b783;font-size:17px}
+html body header.dra-header{position:sticky!important;top:0;z-index:100}
+html body header.dra-header .dra-header-inner,body:has(#main .hero .hero-person) header.dra-header .dra-header-inner{display:flex!important;justify-content:space-between!important;align-items:center;gap:10px!important;flex-wrap:nowrap!important;width:calc(100% - 24px)!important;padding-block:6px!important}
+header.dra-header .dra-mobile-menu{display:grid;place-items:center;width:44px;min-width:44px;height:44px;margin-inline-start:auto;padding:0;border:0;background:transparent;color:#d6b783;cursor:pointer}
+header.dra-header .dra-mobile-menu:focus-visible{outline:2px solid #d6b783;outline-offset:-3px}
 html body header.dra-header #dra-main-navigation#dra-main-navigation[data-open="false"]{display:none!important}
-html body header.dra-header #dra-main-navigation#dra-main-navigation[data-open="true"]{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%!important;flex:0 0 100%;margin:8px 0 0!important;padding:4px 0 0!important;border-top:1px solid #b8924a66}
-html body header.dra-header #dra-main-navigation#dra-main-navigation a{display:flex;align-items:center;min-height:42px;padding:5px 0!important;font-size:14px!important}
+html body header.dra-header #dra-main-navigation#dra-main-navigation[data-open="true"]{position:absolute;inset:100% 12px auto auto;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:min(290px,calc(100% - 24px))!important;margin:0!important;padding:5px 16px!important;border:1px solid #b8924a80;border-radius:0 0 7px 7px;background:#0b192c;box-shadow:0 8px 18px #08132145;max-height:70vh;overflow:auto}
+html body header.dra-header #dra-main-navigation#dra-main-navigation a{display:flex;align-items:center;min-height:44px;padding:7px 0!important;font-size:14px!important}
+html body header.dra-header #dra-main-navigation#dra-main-navigation a+a{border-top:1px solid #d6b78327}
 }
 
 header.dra-header{box-shadow:inset 0 -1px 0 #b8924aaf}
