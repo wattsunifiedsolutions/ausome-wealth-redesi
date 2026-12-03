@@ -4,7 +4,7 @@ import { pages } from "../content/dra-pages";
 /* Shared DRA site navigation — rendered once by DraPage for every page so the
    header (logo, 5 tabs, gold hover/active) can never drift between entries.
    Styling lives in /navigation.css, imported by /styles.css and /home.css. */
-const draHeader = (
+const draHeader = (name: string) => (
   <header className="dra-header">
     <div className="dra-header-inner">
       <a className="brand" href="/">
@@ -15,17 +15,20 @@ const draHeader = (
         />
       </a>
       <nav aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/credit-resources.html">Credit Services</a>
-        <a href="/tax-services.html">Tax Preparation</a>
-        <a href="/tax-mentorship.html">Tax Mentorship</a>
-        <a href="/about.html">About</a>
+        <a href="/" aria-current={name === "index" ? "page" : undefined}>Home</a>
+        <a href="/credit-resources.html" aria-current={name === "credit-resources" ? "page" : undefined}>Credit Services</a>
+        <a href="/tax-services.html" aria-current={name === "tax-services" ? "page" : undefined}>Tax Preparation</a>
+        <a href="/tax-mentorship.html" aria-current={name === "tax-mentorship" ? "page" : undefined}>Tax Mentorship</a>
+        <a href="/about.html" aria-current={name === "about" ? "page" : undefined}>About</a>
       </nav>
     </div>
   </header>
 );
 
 const footerStyles = `
+header.dra-header{box-shadow:inset 0 -1px 0 #b8924aaf}
+header.dra-header nav[aria-label="Main navigation"] a[aria-current="page"]{text-decoration:underline;text-decoration-color:#d6b783;text-decoration-thickness:2px;text-underline-offset:6px}
+
 .dra-site-footer{box-sizing:border-box;background:#0B192C;color:#FBF9F5;padding:20px clamp(18px,4vw,52px) 16px;font:400 13px/1.45 Montserrat,Arial,sans-serif}
 .dra-site-footer *{box-sizing:border-box}
 .dra-site-footer a{color:inherit;text-decoration:none}
@@ -621,7 +624,7 @@ export function DraPage({ name }: { name: string }) {
       }}
     >
       <style>{motionStyles}</style>
-      {draHeader}
+      {draHeader(name)}
       <style>{footerStyles}</style>
       <div
         dangerouslySetInnerHTML={{
