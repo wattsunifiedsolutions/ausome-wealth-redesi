@@ -41,6 +41,81 @@ function DraHeader({ name }: { name: string }) {
 }
 
 const footerStyles = `
+
+@media (max-width:760px) {
+ .dra-mobile-interior main { overflow-wrap:anywhere; }
+ .dra-mobile-interior main :is(img,iframe,input,select,textarea) { max-width:100%; }
+ .dra-mobile-interior main :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; }
+ .dra-mobile-interior main :is(a.button,a.btn,button[type=submit]) { min-height:44px; }
+ .dra-mobile-interior main :is(.legal p,.legal li) { font-size:15px;line-height:1.65; }
+ .dra-mobile-interior main .legal h2 { font-size:clamp(22px,6vw,30px);line-height:1.15; }
+ .dra-mobile-interior main :is(.hero-navy,.hero-center,.final-cta) { padding-block:clamp(24px,6vw,38px)!important; }
+ .dra-mobile-interior main :is(.hero-navy,.hero-center,.final-cta) :is(h1,h2) { font-size:clamp(28px,7.8vw,42px)!important;line-height:1.08; }
+ .dra-mobile-interior main :is(.hero-navy,.hero-center,.final-cta) p { margin:8px auto 12px;line-height:1.5; }
+ .dra-mobile-interior main > :is(.band-white,.band-ivory) { padding-block:clamp(22px,6vw,34px)!important; }
+
+ .dra-mobile-interior main .cr-hero-cinematic { display:flex!important;flex-direction:column;align-items:stretch;min-height:0!important;height:auto!important;padding:0!important;background:#F4F0E9!important;overflow:hidden; }
+ .dra-mobile-interior main .cr-hero-cinematic::before,.dra-mobile-interior main .cr-hero-cinematic::after { display:none!important; }
+ .dra-mobile-interior main .cr-hero-bg-wrap { display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:clamp(190px,58vw,315px)!important;overflow:hidden; }
+ .dra-mobile-interior main .cr-hero-bg-wrap .cr-hero-desk-img { position:static!important;width:100%!important;height:100%!important;object-fit:cover;object-position:70% 35%; }
+ .dra-mobile-interior main .cr-hero-content-wrap { display:block!important;position:relative!important;inset:auto!important;width:100%!important;min-height:0!important;margin:0!important;padding:16px 18px 20px!important; }
+ .dra-mobile-interior main .cr-hero-text-box { width:100%!important;max-width:none!important;margin:0!important;padding:0!important;text-align:left!important; }
+ .dra-mobile-interior main .cr-hero-text-box h1 { font-size:clamp(29px,8vw,42px)!important;line-height:1.04!important;color:#0B192C!important;margin:0 0 7px!important; }
+ .dra-mobile-interior main .cr-hero-text-box h1 em { display:inline!important;color:#86642e!important; }
+ .dra-mobile-interior main .cr-hero-text-box p { font-size:14px!important;line-height:1.45!important;color:#334155!important;margin:0 0 12px!important; }
+ .dra-mobile-interior main .cr-hero-cta-btn { min-height:44px;margin:0!important;padding:9px 13px!important; }
+ .dra-mobile-interior main :is(.cr-start,.dra-founder,.dra-diy-steps,.dra-credit-options) { padding:20px 16px!important; }
+ .dra-mobile-interior main .cr-start-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important; }
+ .dra-mobile-interior main .cr-start-card { min-height:0!important;padding:10px 7px!important; }
+ .dra-mobile-interior main .cr-start-card h3 { font-size:clamp(14px,4vw,17px)!important;line-height:1.12; }
+ .dra-mobile-interior main .cr-start-card p { font-size:12px!important;line-height:1.35; }
+ .dra-mobile-interior main .dra-founder { gap:14px!important; }
+ .dra-mobile-interior main .dra-founder__portrait img { width:100%;height:clamp(190px,55vw,300px);object-fit:cover;object-position:center 28%; }
+ .dra-mobile-interior main .cr-lib-photo img { width:100%;height:clamp(125px,39vw,190px);object-fit:cover; }
+
+ .dra-mobile-interior main .tax-prep-page :is(.tp-smarter,.tp-audience,.tp-pricing,.tp-process,.tp-faq,.tp-vip),
+ .dra-mobile-interior main.tax-prep-page :is(.tp-smarter,.tp-audience,.tp-pricing,.tp-process,.tp-faq,.tp-vip) { padding:18px 15px!important; }
+ .dra-mobile-interior main.tax-prep-page .tp-audience .tp-cards { gap:18px; }
+ .dra-mobile-interior main.tax-prep-page .tp-price-card { min-height:100px; }
+
+ .dra-mobile-interior main .tmr-hero { padding:20px 0!important; }
+ .dra-mobile-interior main .tmr-hero-grid { gap:16px!important; }
+ .dra-mobile-interior main .tmr-hero-grid h1 { font-size:clamp(32px,8vw,42px)!important; }
+ .dra-mobile-interior main .tmr-portrait-outer { order:-1; }
+ .dra-mobile-interior main .tmr-reference-portrait img { height:clamp(220px,64vw,340px)!important;object-fit:cover;object-position:center 36%; }
+ .dra-mobile-interior main .tmr-sec { padding:20px 0!important; }
+ .dra-mobile-interior main :is(.tmr-4grid,.tmr-5grid,.tmr-boot-grid) { gap:9px!important; }
+ .dra-mobile-interior main .tmr-card { padding:12px!important; }
+ .dra-mobile-interior main .tmr-card h3 { font-size:17px!important; }
+ .dra-mobile-interior main .tmr-card p { font-size:13px!important;line-height:1.45; }
+ .dra-mobile-interior main .tmr-boot-img { max-height:300px;object-fit:contain; }
+ .dra-mobile-interior main .tm-cta-banner { padding-bottom:18px!important; }
+ .dra-mobile-interior main :is(.tme2-hero,.tme2-sec2,.tme2-sched) { padding:20px 16px!important; }
+ .dra-mobile-interior main .tme2-hero h1 { font-size:clamp(30px,8vw,40px)!important;line-height:1.08; }
+
+ .dra-mobile-interior main .ab-approach .split { gap:14px!important; }
+ .dra-mobile-interior main .ab-approach .ab-portrait { max-width:100%!important; }
+ .dra-mobile-interior main .ab-approach .ab-portrait img { width:100%;height:clamp(205px,62vw,330px);aspect-ratio:auto!important;object-fit:cover;object-position:center 30%!important; }
+ .dra-mobile-interior main .ab-approach .ab-copy { padding:0!important; }
+ .dra-mobile-interior main .dc-editorial .dc-head,.dra-mobile-interior main.dc-editorial .dc-head { padding:23px 15px 19px!important; }
+ .dra-mobile-interior main.dc-editorial .dc-flow { padding:19px 14px 25px!important; }
+ .dra-mobile-interior main.dc-editorial .dc-review { padding-bottom:15px!important; }
+ .dra-mobile-interior main.dc-editorial .dc-grid { gap:16px!important; }
+
+ .dra-mobile-interior main .rh-grid { gap:12px!important; }
+ .dra-mobile-interior main .rh-item { min-width:0; }
+ .dra-mobile-interior main .rh-item img { max-height:220px;object-fit:cover; }
+ .dra-mobile-interior main .rh-intro { padding-block:15px!important; }
+ .dra-mobile-interior main .diy2-section { padding:24px 15px!important; }
+ .dra-mobile-interior main .diy2-header { margin-bottom:20px!important; }
+ .dra-mobile-interior main :is(.diy2-grid,.diy2-start-grid) { gap:14px!important; }
+ .dra-mobile-interior main .waitlist-band { padding:24px 15px!important; }
+ .dra-mobile-interior main .form-card { padding:16px!important; }
+}
+@media (min-width:370px) and (max-width:760px) {
+ .dra-mobile-interior main .tmr-4grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+}
+
 .dra-header .dra-mobile-menu{display:none}
 @media(max-width:760px){
 html body header.dra-header{position:sticky!important;top:0;z-index:100}
@@ -402,7 +477,7 @@ export function DraPage({ name }: { name: string }) {
   return (
     <div
       ref={pageRef}
-      className="dra-motion-page"
+      className={name === "index" ? "dra-motion-page" : "dra-motion-page dra-mobile-interior"}
       onClick={(event) => {
         if (name !== "tax-services" || !(event.target instanceof Element)) return;
         const card = event.target.closest<HTMLButtonElement>(".tp-price-card");
