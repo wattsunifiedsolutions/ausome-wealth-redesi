@@ -1,38 +1,46 @@
-import fs from "fs";
+import fs from 'fs';
+const f = 'src/content/dra-pages.ts';
+let src = fs.readFileSync(f, 'utf8');
 
-const path = "src/content/dra-pages.ts";
-let src = fs.readFileSync(path, "utf8");
+const targets = ['credit-repair','full-service-credit-repair','resources','tax-waitlist'];
+const report = [];
 
-// credit-resources is on line 111 (single-line html), tax-services on line 10.
-// Each contains exactly one page-local <header class="dra-header">...</header> block.
-// Remove it from both. The header markup differs slightly in escaping (credit-resources
-// uses escaped quotes), so match both escaped and unescaped forms.
-
-function removeHeaderFromLine(src, lineNum) {
-  const lines = src.split("\n");
-  const line = lines[lineNum - 1];
-  // Match <header ... </header> with either escaped or unescaped quotes.
-  // Use a non-greedy regex that tolerates \" sequences.
-  const re = /<header(?:\\?")?[^>]*dra-header[\s\S]*?<\/header>/;
-  const m = line.match(re);
-  if (!m) {
-    console.log("line " + lineNum + ": NO HEADER MATCH");
-    return src;
+for (const key of targets) {
+  const patterns = [
+    new RegExp(`(^|\\n)\\s*"${key.replace(/-/g,'\\-')}"\\s*:\\s*\\{`),
+    new RegExp(`(^|\\n)\\s*${key.replace(/-/g,'\\-')}\\s*:\\s*\\{`)
+  ];
+  let m = null;
+  for (const re of patterns) { m = src.match(re); if (m) break; }
+  if (!m) { report.push(`${key}: NOT FOUND`); continue; }
+  const start = m.index + m[0].length - 1;
+  let depth = 0, i = start;
+  for (; i < src.length; i++) {
+    if (src[i] === '{') depth++;
+    else if (src[i] === '}') { depth--; if (depth === 0) break; }
   }
-  console.log("line " + lineNum + ": removing header block len=" + m[0].length);
-  const newline = line.replace(re, "");
-  lines[lineNum - 1] = newline;
-  return lines.join("\n");
+  const entryEnd = i + 1;
+  let entry = src.slice(start, entryEnd);
+
+  // Find the <header ...>...</header> block and remove it
+  // Use a regex that finds <header ...> up to </header> (first occurrence)
+  const headerRegex = /<header\b[^>]*>[\s\S]*?<\/header>/;
+  const hm = entry.match(headerRegex);
+  if (!hm) { report.push(`${key}: no <header> found`); continue; }
+
+  // Verify it contains dra-header class
+  const hasDraHeader = /class="[^"]*dra-header[^"]*"/.test(hm[0]) || /class=\\"[^\\]*dra-header[^\\]*\\"/.test(hm[0]);
+  if (!hasDraHeader) { report.push(`${key}: <header> found but not dra-header, skipping`); continue; }
+
+  const beforeCount = (entry.match(/<header\b[^>]*>/g) || []).length;
+  // Remove the entire header block
+  let newEntry = entry.replace(headerRegex, '');
+  const afterCount = (newEntry.match(/<header\b[^>]*>/g) || []).length;
+
+  // Rebuild src with the replacement
+  src = src.slice(0, start) + newEntry + src.slice(entryEnd);
+  report.push(`${key}: removed 1 header block (was ${beforeCount}, now ${afterCount} <header> tags); entry was ${entry.length} chars, now ${newEntry.length} chars`);
 }
 
-src = removeHeaderFromLine(src, 10);   // tax-services
-src = removeHeaderFromLine(src, 111);  // credit-resources
-
-// Verify counts
-const ts = src.split("\n")[9].match(/<header/g) || [];
-const cr = src.split("\n")[110].match(/<header/g) || [];
-console.log("tax-services headers now:", ts.length);
-console.log("credit-resources headers now:", cr.length);
-
-fs.writeFileSync(path, src);
-console.log("WROTE", path, src.length, "bytes");
+fs.writeFileSync(f, src);
+console.log(report.join('\n'));
