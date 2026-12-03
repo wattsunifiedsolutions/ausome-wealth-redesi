@@ -25,6 +25,73 @@ const draHeader = (
   </header>
 );
 
+const footerStyles = `
+.dra-site-footer{box-sizing:border-box;background:#0B192C;color:#FBF9F5;padding:20px clamp(18px,4vw,52px) 16px;font:400 13px/1.45 Montserrat,Arial,sans-serif}
+.dra-site-footer *{box-sizing:border-box}
+.dra-site-footer a{color:inherit;text-decoration:none}
+.dra-site-footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.dra-site-footer a:focus-visible{outline:2px solid #D6B783;outline-offset:4px}
+.dra-site-footer-inner{max-width:1160px;margin:auto}
+.dra-site-footer-top,.dra-site-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
+.dra-site-footer-top{padding-bottom:13px;border-bottom:1px solid #b8924a9c}
+.dra-site-footer-logo{display:block;flex:none}
+.dra-site-footer-logo img{display:block;width:152px;height:auto}
+.dra-site-footer-links,.dra-site-footer-social,.dra-site-footer-legal{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:0;padding:0}
+.dra-site-footer-links{font-weight:600}
+.dra-site-footer-social{gap:8px}
+.dra-site-footer-social a{display:grid;place-items:center;width:36px;height:36px;border:1px solid #b8924a80;border-radius:50%}
+.dra-site-footer-social img{display:block;width:18px;height:18px}
+.dra-site-footer-bottom{align-items:flex-start;margin-top:12px;color:#e5ded1;font-size:11px}
+.dra-site-footer-bottom p{margin:0;font:inherit}
+.dra-site-footer-right{text-align:right}
+.dra-site-footer-legal{justify-content:flex-end;margin-bottom:4px}
+@media(max-width:640px){.dra-site-footer-top,.dra-site-footer-bottom{align-items:flex-start}.dra-site-footer-right{text-align:left}.dra-site-footer-legal{justify-content:flex-start}.dra-site-footer-links{gap:9px 15px}}
+`;
+
+const footerSocial = [
+  ["Facebook", "https://www.facebook.com/DownRightAwesomeWealth/", "/assets/icon-facebook.svg"],
+  ["Instagram", "https://www.instagram.com/downrightawesomewealth/", "/assets/icon-instagram.svg"],
+  ["TikTok", "https://www.tiktok.com/@deneshiarenee", "/assets/icon-tiktok.svg"],
+] as const;
+
+function DraFooter() {
+  return (
+    <footer className="dra-site-footer">
+      <div className="dra-site-footer-inner">
+        <div className="dra-site-footer-top">
+          <a className="dra-site-footer-logo" href="/">
+            <img src="/assets/dra-nav-logo.webp" alt="DRA Tax & Financial Solutions home" width="152" />
+          </a>
+          <div className="dra-site-footer-links" role="navigation" aria-label="Footer navigation">
+            <a href="/about.html">About</a>
+            <a href="/#services">Services</a>
+            <a href="/testimonials.html">Testimonials</a>
+            <a href="/contact.html">Contact</a>
+          </div>
+          <div className="dra-site-footer-social" role="group" aria-label="Social media">
+            {footerSocial.map(([label, href, icon]) => (
+              <a key={label} href={href} aria-label={label}>
+                <img src={icon} alt="" width="18" height="18" />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="dra-site-footer-bottom">
+          <p>© 2026 Down Right Ausome Wealth. All rights reserved.</p>
+          <div className="dra-site-footer-right">
+            <div className="dra-site-footer-legal" role="navigation" aria-label="Legal links">
+              <a href="/privacy-policy.html">Privacy Policy</a>
+              <a href="/terms-of-service.html">Terms of Service</a>
+              <a href="/disclaimer.html">Disclaimer</a>
+            </div>
+            <p>No outcome, score increase, refund, or approval is guaranteed.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 const motionStyles = `
 /* DRA motion system: editorial reveals, tactile links, restrained image movement. */
 .dra-motion-page { --dra-motion-ease: cubic-bezier(.22,.68,0,1); }
@@ -551,7 +618,9 @@ export function DraPage({ name }: { name: string }) {
     >
       <style>{motionStyles}</style>
       {draHeader}
-      <div dangerouslySetInnerHTML={{ __html: pages[name]!.html }} />
+      <style>{footerStyles}</style>
+      <div dangerouslySetInnerHTML={{ __html: pages[name]!.html.replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, "") }} />
+      <DraFooter />
     </div>
   );
 }
