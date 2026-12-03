@@ -295,6 +295,23 @@ export function DraPage({ name }: { name: string }) {
     <div
       ref={pageRef}
       className="dra-motion-page"
+      onClick={(event) => {
+        if (name !== "tax-services" || !(event.target instanceof Element)) return;
+        const card = event.target.closest<HTMLButtonElement>(".tp-price-card");
+        if (!card) return;
+
+        const page = event.currentTarget;
+        page.querySelectorAll(".tp-price-card").forEach((option) => {
+          const selected = option === card;
+          option.classList.toggle("selected", selected);
+          option.setAttribute("aria-pressed", String(selected));
+        });
+
+        const echo = page.querySelector("#selectedEcho");
+        if (echo?.firstChild) {
+          echo.firstChild.textContent = `Selected: ${card.dataset.service}, ${card.dataset.price}`;
+        }
+      }}
       onSubmit={async (event) => {
         event.preventDefault();
         const form = event.target as HTMLFormElement;
