@@ -309,7 +309,7 @@ export function DraPage({ name }: { name: string }) {
 
         const echo = page.querySelector("#selectedEcho");
         if (echo?.firstChild) {
-          echo.firstChild.textContent = `Selected: ${card.dataset.service}, ${card.dataset.price}`;
+          echo.firstChild.textContent = `Selected: ${card.dataset["service"]}, ${card.dataset["price"]}`;
         }
       }}
       onSubmit={async (event) => {
