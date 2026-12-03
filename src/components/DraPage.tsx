@@ -4,10 +4,17 @@ import { pages } from "../content/dra-pages";
 /* Shared DRA site navigation — rendered once by DraPage for every page so the
    header (logo, 5 tabs, gold hover/active) can never drift between entries.
    Styling lives in /navigation.css, imported by /styles.css and /home.css. */
+const navLinks: { href: string; label: string; key: string }[] = [
+  { href: "/", label: "Home", key: "index" },
+  { href: "/credit-resources.html", label: "Credit Services", key: "credit-resources" },
+  { href: "/tax-services.html", label: "Tax Preparation", key: "tax-services" },
+  { href: "/tax-mentorship.html", label: "Tax Mentorship", key: "tax-mentorship" },
+  { href: "/about.html", label: "About", key: "about" },
+];
+
 function DraHeader({ name }: { name: string }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <header className={`dra-header${menuOpen ? " is-nav-open" : ""}`}>
+    <header className="dra-header">
       <div className="dra-header-inner">
         <a className="brand" href="/">
           <img
@@ -16,55 +23,39 @@ function DraHeader({ name }: { name: string }) {
             decoding="async"
           />
         </a>
-        <button
-          className="dra-mobile-menu"
-          type="button"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          aria-controls="dra-main-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <svg
-            width="23"
-            height="23"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <path d={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"} />
-          </svg>
-        </button>
-        <nav
-          id="dra-main-navigation"
-          aria-label="Main navigation"
-          data-open={menuOpen}
-          onClick={() => setMenuOpen(false)}
-        >
-          <a href="/" aria-current={name === "index" ? "page" : undefined}>
-            Home
-          </a>
-          <a
-            href="/credit-resources.html"
-            aria-current={name === "credit-resources" ? "page" : undefined}
-          >
-            Credit Services
-          </a>
-          <a href="/tax-services.html" aria-current={name === "tax-services" ? "page" : undefined}>
-            Tax Preparation
-          </a>
-          <a
-            href="/tax-mentorship.html"
-            aria-current={name === "tax-mentorship" ? "page" : undefined}
-          >
-            Tax Mentorship
-          </a>
-          <a href="/about.html" aria-current={name === "about" ? "page" : undefined}>
-            About
-          </a>
+        {/* Desktop nav — always visible on desktop, hidden on mobile */}
+        <nav className="dra-desktop-nav" aria-label="Main navigation">
+          {navLinks.map((l) => (
+            <a key={l.key} href={l.href} aria-current={name === l.key ? "page" : undefined}>
+              {l.label}
+            </a>
+          ))}
         </nav>
+        {/* Mobile nav — native details/summary so the dropdown works in
+            static preview without React hydration. Summary = hamburger. */}
+        <details className="dra-mobile-nav" aria-label="Main navigation">
+          <summary className="dra-mobile-menu" aria-label="Open navigation">
+            <svg
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </summary>
+          <div className="dra-mobile-nav-links">
+            {navLinks.map((l) => (
+              <a key={l.key} href={l.href} aria-current={name === l.key ? "page" : undefined}>
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </details>
       </div>
     </header>
   );
