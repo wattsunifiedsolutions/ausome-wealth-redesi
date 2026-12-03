@@ -94,15 +94,23 @@
     color: #d6b783; cursor: pointer;
   }
   html body header.dra-header .dra-mobile-menu:focus-visible { outline: 2px solid #d6b783; outline-offset: -3px; }
-  html body header.dra-header .dra-mobile-nav[open] > .dra-mobile-nav-links,
-  html body header.dra-header .dra-mobile-nav:not([open]) > .dra-mobile-nav-links { }
-  html body header.dra-header .dra-mobile-nav[open] > .dra-mobile-nav-links {
+  /* Panel is always rendered so the [open] state can slide/fade in.
+     Native <details> hides non-summary children when closed; forcing
+     display keeps the node in the render tree so transitions run, while
+     visibility/opacity/pointer-events hide it cleanly when closed. */
+  html body header.dra-header .dra-mobile-nav > .dra-mobile-nav-links {
     position: absolute; inset: 100% 12px auto auto;
     display: flex !important; flex-direction: column !important; align-items: stretch !important;
     justify-content: flex-start !important; gap: 0 !important;
     width: min(290px, calc(100% - 24px)) !important; margin: 0 !important;
     padding: 5px 16px !important; border: 1px solid rgba(184, 146, 74, 0.5); border-radius: 0 0 7px 7px;
     background: #0b192c; box-shadow: 0 8px 18px rgba(8, 19, 33, 0.27); max-height: 70vh; overflow: auto; z-index: 101;
+    opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none;
+    transition: opacity .22s ease, transform .22s cubic-bezier(.22,.68,0,1), visibility 0s linear .22s;
+  }
+  html body header.dra-header .dra-mobile-nav[open] > .dra-mobile-nav-links {
+    opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+    transition: opacity .22s ease, transform .22s cubic-bezier(.22,.68,0,1), visibility 0s linear 0s;
   }
   html body header.dra-header .dra-mobile-nav-links a {
     display: flex !important; align-items: center; min-height: 44px; padding: 7px 0 !important;
@@ -112,4 +120,10 @@
   html body header.dra-header .dra-mobile-nav-links a + a { border-top: 1px solid rgba(214, 183, 131, 0.16); }
   html body header.dra-header .dra-mobile-nav-links a:hover,
   html body header.dra-header .dra-mobile-nav-links a[aria-current="page"] { color: #d6b783; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body header.dra-header .dra-mobile-nav > .dra-mobile-nav-links,
+  html body header.dra-header .dra-mobile-nav[open] > .dra-mobile-nav-links {
+    transition: none !important; transform: none !important;
+  }
 }
