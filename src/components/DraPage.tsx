@@ -328,10 +328,10 @@ const motionStyles = `
 }
 .dra-motion-page .dra-motion-card { transition: transform .24s ease-out !important; }
 @media (max-width:760px) and (prefers-reduced-motion:no-preference) {
- .dra-motion-page .dra-motion-mobile-card { opacity:0; translate:0 24px; transition:opacity .6s ease-out, translate .6s ease-out !important; }
- .dra-motion-page .dra-motion-mobile-card.dra-motion-enter,
- .dra-motion-page .dra-motion-mobile-card:focus-within { opacity:1; translate:0 0; animation:none !important; }
- .dra-motion-page .dra-motion-mobile-card.dra-motion-enter { transition-delay:var(--dra-enter-delay, 0s) !important; }
+ .dra-motion-page main .dra-motion-card.dra-motion-mobile-card { opacity:0; translate:0 24px; transition:opacity .6s ease-out, translate .6s ease-out !important; }
+ .dra-motion-page main .dra-motion-card.dra-motion-mobile-card.dra-motion-enter,
+ .dra-motion-page main .dra-motion-card.dra-motion-mobile-card:focus-within { opacity:1; translate:0 0; animation:none !important; }
+ .dra-motion-page main .dra-motion-card.dra-motion-mobile-card.dra-motion-enter { transition-delay:var(--dra-enter-delay, 0s) !important; }
 }
 
 @media (hover:hover) and (pointer:fine) {
