@@ -1249,3 +1249,12 @@ main .value-strip .value-copy h2 { margin-block: 0 !important; text-wrap: balanc
   }
   main #services .service-row { margin: 0 !important; min-height: 0 !important; }
 }
+
+/* Prevent the homepage tablet navigation from widening the viewport. */
+@media (min-width: 700px) and (max-width: 1100px) {
+  header.dra-header .dra-header-inner > nav.dra-desktop-nav {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 0;
+  }
+}
