@@ -1393,3 +1393,10 @@ main .value-strip .value-copy h2 { margin-block: 0 !important; text-wrap: balanc
     padding-inline: 9px;
   }
 }
+
+main #our-story.story .story-button-mobile { display: none; }
+@media (max-width: 699px) {
+  main #our-story.story .story-button-full { display: none; }
+  main #our-story.story .story-button-mobile { display: inline; }
+  main #our-story.story .story-copy .button { padding-inline: 10px; }
+}
