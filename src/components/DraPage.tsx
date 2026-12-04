@@ -61,7 +61,7 @@ function DraHeader({ name }: { name: string }) {
   );
 }
 
-const footerStyles = `
+const footerStyles = `/* Isolate the shared phone menu from interior-page details styles. */ @media (max-width:760px) { header.dra-header details.dra-mobile-nav { background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important; margin:0!important; padding:0!important; } header.dra-header details.dra-mobile-nav > summary.dra-mobile-menu { background:transparent!important; color:#d6b783!important; -webkit-tap-highlight-color:transparent; } header.dra-header details.dra-mobile-nav > .dra-mobile-nav-links { background:#001b3d!important; } header.dra-header .dra-mobile-nav-links > a { color:#fbf9f5!important; background-color:transparent!important; } header.dra-header .dra-mobile-nav-links > a[aria-current="page"] { color:#d6b783!important; } }
 
 @media (max-width:760px) {
  .dra-mobile-interior main { overflow-wrap:anywhere; }
