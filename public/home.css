@@ -1157,28 +1157,45 @@ main .story + .training.tm-navy > .training-grid {
   }
 }
 
-/* Tablet homepage hero and compact benefits strip. */
-main .value-strip .value-rule { display: none; }
-main .value-strip .value-copy h2 { margin: 0; text-wrap: balance; }
+/* Keep the homepage benefits strip to one label per icon. */
+main .value-strip .value-rule,
+main .value-strip .value-copy > p { display: none; }
+main .value-strip .value-copy h2 { margin-block: 0 !important; text-wrap: balance; }
+
 @media (min-width: 700px) and (max-width: 1100px) {
   main section.hero {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    align-items: stretch;
-    min-height: 0;
+    display: block !important;
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(380px, 53vw, 550px);
     background: #001b3d;
   }
+  main section.hero > .hero-scene {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    z-index: -1;
+  }
+  main section.hero > .hero-scene > .hero-person {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover !important;
+    object-position: 72% center !important;
+  }
   main section.hero > .shell {
-    order: 0;
     display: flex;
     align-items: center;
-    width: 100%;
-    min-height: 0;
-    padding: 32px 12px 32px clamp(22px, 4vw, 48px);
+    min-height: clamp(380px, 53vw, 550px);
+    padding-block: 24px;
   }
   main section.hero .hero-copy {
-    width: 100%;
-    max-width: none;
+    width: 51%;
+    max-width: 51%;
     padding: 0;
     background: transparent;
     color: #fff;
@@ -1186,29 +1203,49 @@ main .value-strip .value-copy h2 { margin: 0; text-wrap: balance; }
   }
   main section.hero .hero-copy h1 {
     color: #fff;
-    font-size: clamp(36px, 5.2vw, 57px);
-    line-height: 1.04;
+    font-size: clamp(36px, 5.2vw, 56px);
+    line-height: 1.05;
   }
-  main section.hero .hero-copy p { color: #fff; margin: 16px 0 0; }
+  main section.hero .hero-copy p { color: #fff; margin: 14px 0 0; }
   main section.hero .hero-actions { justify-content: flex-start; }
   main section.hero .hero-actions .text-link { color: #fff; }
-  main section.hero > .hero-scene {
-    order: 1;
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: auto;
-    margin: 0;
-    align-self: end;
-    z-index: 0;
+
+  main #services.services { padding-block: 22px 24px !important; }
+  main #services .services-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    padding-block: 0 !important;
   }
-  main section.hero > .hero-scene > .hero-person {
-    display: block;
-    position: static;
-    width: 100%;
-    height: clamp(390px, 55vw, 540px);
-    aspect-ratio: auto;
-    object-fit: contain !important;
-    object-position: center bottom !important;
+  main #services .service-intro {
+    display: grid !important;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+    align-items: center;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    gap: 8px 18px !important;
   }
+  main #services .service-intro h2 {
+    font-size: clamp(26px, 3.8vw, 40px) !important;
+    line-height: 1.08 !important;
+    margin: 0 !important;
+  }
+  main #services .service-intro p {
+    max-width: 34ch !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.45;
+  }
+  main #services .service-intro .service-gold-rule { display: none !important; }
+  main #services .service-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  main #services .service-row { margin: 0 !important; min-height: 0 !important; }
 }
