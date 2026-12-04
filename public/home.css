@@ -1079,3 +1079,19 @@ main section.closing a.button:hover { background: #eed3a8; }
     padding: 64px 0 68px;
   }
 }
+
+/* Close the seam between the founder and mentorship sections. */
+.story + .training.tm-navy {
+  align-items: start;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.story + .training.tm-navy > .training-grid {
+  margin-top: 0;
+}
+@media (min-width: 761px) {
+  .story:has(+ .training.tm-navy) .story-photo {
+    align-self: end;
+  }
+}
