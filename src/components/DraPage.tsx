@@ -376,10 +376,10 @@ export function DraPage({ name }: { name: string }) {
     const chrome = ".dra-header, footer, nav, [role='navigation'], [role='contentinfo']";
     const hero = ".hero, .hero-text, .hero-home, .hero-tax, .cinematic-hero, .mentor-hero, [class$='-hero'], [class*='-hero '], [class^='hero-'], [class*=' hero-']";
     const card = "article, [class$='-card'], [class*='-card '], .card, .rh-item, .pathway, .step, .tp-step, .testimonial, .service-row, .value-item, .diy-feature, .diy-benefit, .dra-diy-steps__card, .dra-credit-options__item";
+    const visuals = '.story-photo, .resource-visual, .cr-lib-photo img, .about-portrait img, .dra-source-report-grid img';
     const targets = Array.from(root.querySelectorAll<HTMLElement>(
-      "main section, main .band, main .band-white, main .band-ivory, main .trust-strip, main img, main h1, main h2, main h3, main h4, main h5, main h6, " +
-        card.split(", ").map((selector) => "main " + selector).join(", "),
-    )).filter((element) => !element.closest(chrome));
+      (card + ', ' + visuals).split(', ').map((selector) => 'main ' + selector).join(', '),
+    )).filter((element) => !element.closest(chrome) && !element.closest(hero));
 
     const heroText = new Set<HTMLElement>();
     root.querySelectorAll<HTMLElement>("main h1").forEach((heading) => {
@@ -394,7 +394,7 @@ export function DraPage({ name }: { name: string }) {
     const cards = targets.filter((element) => element.matches(card));
     cards.forEach((element) => element.classList.add("dra-motion-card"));
     const scrollTargets = targets.filter((element) => !heroText.has(element) &&
-      !(element.matches("section") && element.querySelector(".dra-motion-hero")));
+      !element.parentElement?.closest(card));
 
     const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
