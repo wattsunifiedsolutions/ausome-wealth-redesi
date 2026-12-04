@@ -1385,3 +1385,11 @@ main .value-strip .value-copy h2 { margin-block: 0 !important; text-wrap: balanc
     color: #001b3d;
   }
 }
+
+@media (max-width: 699px) {
+  main #our-story.story .story-copy .button {
+    font-size: 11px;
+    letter-spacing: 0;
+    padding-inline: 9px;
+  }
+}
