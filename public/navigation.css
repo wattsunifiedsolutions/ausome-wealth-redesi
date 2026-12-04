@@ -127,3 +127,53 @@
     transition: none !important; transform: none !important;
   }
 }
+/* Shared DRA footer typography, link hierarchy, and transparent brand artwork. */
+footer.dra-site-footer .dra-site-footer-top {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 16px 30px;
+  padding-bottom: 18px;
+}
+footer.dra-site-footer .dra-site-footer-logo {
+  background: transparent;
+  mix-blend-mode: lighten;
+}
+footer.dra-site-footer .dra-site-footer-logo img {
+  width: 132px;
+  height: auto;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+footer.dra-site-footer .dra-site-footer-links {
+  justify-content: end;
+  gap: 10px clamp(14px, 2vw, 26px);
+  font-size: 14px;
+  line-height: 1.5;
+}
+footer.dra-site-footer .dra-site-footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 24px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+footer.dra-site-footer .dra-site-footer-right { display: contents; }
+footer.dra-site-footer .dra-site-footer-legal { margin-bottom: 0; }
+footer.dra-site-footer .dra-site-footer-right > p {
+  grid-column: 1 / -1;
+  color: #d6cec1;
+  font-size: 11px;
+}
+@media (max-width: 760px) {
+  footer.dra-site-footer .dra-site-footer-top,
+  footer.dra-site-footer .dra-site-footer-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  footer.dra-site-footer .dra-site-footer-links,
+  footer.dra-site-footer .dra-site-footer-legal { justify-content: start; }
+  footer.dra-site-footer .dra-site-footer-social { margin-inline-start: -9px; }
+}
