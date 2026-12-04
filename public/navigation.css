@@ -120,6 +120,16 @@
   html body header.dra-header .dra-mobile-nav-links a + a { border-top: 1px solid rgba(214, 183, 131, 0.16); }
   html body header.dra-header .dra-mobile-nav-links a:hover,
   html body header.dra-header .dra-mobile-nav-links a[aria-current="page"] { color: #d6b783; }
+  /* Faint gold focus ring on the active route link for clearer wayfinding. */
+  html body header.dra-header .dra-mobile-nav-links a[aria-current="page"] {
+    box-shadow: inset 0 0 0 1px rgba(214, 183, 131, 0.55);
+    border-radius: 4px;
+  }
+  html body header.dra-header .dra-mobile-nav-links a[aria-current="page"]:focus-visible {
+    outline: 2px solid rgba(214, 183, 131, 0.8);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html body header.dra-header .dra-mobile-nav > .dra-mobile-nav-links,
