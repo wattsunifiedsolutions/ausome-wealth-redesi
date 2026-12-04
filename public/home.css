@@ -1095,3 +1095,20 @@ main section.closing a.button:hover { background: #eed3a8; }
     align-self: end;
   }
 }
+
+/* Let the homepage mentorship band size to its content. */
+main .story + .training.tm-navy {
+  min-height: 0 !important;
+  padding-bottom: 16px !important;
+}
+main .story + .training.tm-navy > .training-grid {
+  margin-block: 0;
+}
+main .story + .training.tm-navy h2 {
+  max-width: none !important;
+}
+@media (min-width: 1000px) {
+  main .story + .training.tm-navy h2 {
+    font-size: clamp(30px, 3vw, 39px) !important;
+  }
+}
