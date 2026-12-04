@@ -327,6 +327,13 @@ const motionStyles = `
   clip-path: none !important;
 }
 .dra-motion-page .dra-motion-card { transition: transform .24s ease-out !important; }
+@media (max-width:760px) and (prefers-reduced-motion:no-preference) {
+ .dra-motion-page .dra-motion-mobile-card { opacity:0; translate:0 24px; transition:opacity .6s ease-out, translate .6s ease-out !important; }
+ .dra-motion-page .dra-motion-mobile-card.dra-motion-enter,
+ .dra-motion-page .dra-motion-mobile-card:focus-within { opacity:1; translate:0 0; animation:none !important; }
+ .dra-motion-page .dra-motion-mobile-card.dra-motion-enter { transition-delay:var(--dra-enter-delay, 0s) !important; }
+}
+
 @media (hover:hover) and (pointer:fine) {
  .dra-motion-page .dra-motion-card:hover { transform: translateY(-4px); }
  .dra-motion-page :is(a,button):not(.dra-motion-card):hover { transform: none !important; }
@@ -409,12 +416,17 @@ export function DraPage({ name }: { name: string }) {
         observer?.unobserve(target);
       });
     }, { threshold: 0, rootMargin: "0px 0px -12px 0px" }) : null;
-    scrollTargets.forEach((element) => observer?.observe(element));
+    scrollTargets.forEach((element) => {
+      if (observer && element.matches(card) && element.getBoundingClientRect().top >= window.innerHeight) {
+        element.classList.add("dra-motion-mobile-card");
+      }
+      observer?.observe(element);
+    });
 
     return () => {
       observer?.disconnect();
       targets.forEach((element) => {
-        element.classList.remove("dra-motion-enter", "dra-motion-card");
+        element.classList.remove("dra-motion-enter", "dra-motion-card", "dra-motion-mobile-card");
         element.style.removeProperty("--dra-enter-delay");
       });
       heroText.forEach((element) => element.classList.remove("dra-motion-hero"));
