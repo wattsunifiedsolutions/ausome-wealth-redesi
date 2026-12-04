@@ -1422,3 +1422,11 @@ main #our-story.story .story-button-mobile { display: none; }
     box-shadow: none;
   }
 }
+
+/* Keep mobile gold artwork below the mentorship headline. */
+@media (max-width: 699px) {
+  main .story + .training.tm-navy {
+    background-size: auto 40% !important;
+    background-position: right bottom !important;
+  }
+}
