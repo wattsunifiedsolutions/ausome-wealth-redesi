@@ -1362,3 +1362,26 @@ main .value-strip .value-copy h2 { margin-block: 0 !important; text-wrap: balanc
     margin: 13px clamp(16px, 5vw, 28px) 19px;
   }
 }
+
+/* Keep the mobile founder section entirely within the portrait. */
+@media (max-width: 699px) {
+  main #our-story.story .story-copy > p { display: none; }
+  main #our-story.story .story-copy .button {
+    position: absolute;
+    z-index: 2;
+    left: clamp(16px, 5vw, 28px);
+    bottom: clamp(14px, 4vw, 24px);
+    max-width: calc(100% - 32px);
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid #d6b783;
+    background: #001b3d;
+    color: #fff;
+    text-align: center;
+  }
+  main #our-story.story .story-copy .button:hover {
+    background: #d6b783;
+    color: #001b3d;
+  }
+}
