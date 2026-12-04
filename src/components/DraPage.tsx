@@ -9,7 +9,8 @@ const navLinks: { href: string; label: string; key: string }[] = [
   { href: "/credit-resources.html", label: "Credit Services", key: "credit-resources" },
   { href: "/tax-services.html", label: "Tax Preparation", key: "tax-services" },
   { href: "/tax-mentorship.html", label: "Tax Mentorship", key: "tax-mentorship" },
-  { href: "/about.html", label: "About", key: "about" }, { href: "/contact.html", label: "Contact", key: "contact" },
+  { href: "/about.html", label: "About", key: "about" },
+  { href: "/contact.html", label: "Contact", key: "contact" },
 ];
 
 function DraHeader({ name }: { name: string }) {
@@ -360,7 +361,30 @@ const motionStyles = `
 `;
 
 export function DraPage({ name }: { name: string }) {
-  const pageRef = useRef<HTMLDivElement>(null); useEffect(() => { if (name !== "full-service-credit-repair") return; const root = pageRef.current; if (!root) return; const scrollToCalendar = (event: Event) => { const choice = event.target; if (!(choice instanceof HTMLInputElement) || choice.name !== "full-service-package" || !choice.checked) return; const booking = root.querySelector<HTMLElement>("#full-service-booking"); if (!booking) return; booking.focus({ preventScroll: true }); booking.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }; root.addEventListener("change", scrollToCalendar); return () => root.removeEventListener("change", scrollToCalendar); }, [name]);
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (name !== "full-service-credit-repair") return;
+    const root = pageRef.current;
+    if (!root) return;
+    const scrollToCalendar = (event: Event) => {
+      const choice = event.target;
+      if (
+        !(choice instanceof HTMLInputElement) ||
+        choice.name !== "full-service-package" ||
+        !choice.checked
+      )
+        return;
+      const booking = root.querySelector<HTMLElement>("#full-service-booking");
+      if (!booking) return;
+      booking.focus({ preventScroll: true });
+      booking.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      });
+    };
+    root.addEventListener("change", scrollToCalendar);
+    return () => root.removeEventListener("change", scrollToCalendar);
+  }, [name]);
 
   useEffect(() => {
     const root = pageRef.current;
@@ -758,10 +782,10 @@ export function DraPage({ name }: { name: string }) {
       <style>{footerStyles}</style>
       <div
         dangerouslySetInnerHTML={{
-          __html: pages[name]!.html.replace(new RegExp('<header class="dra-header">.*?</header>', 'is'), "").replace(
-            /<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i,
+          __html: pages[name]!.html.replace(
+            new RegExp('<header class="dra-header">.*?</header>', "is"),
             "",
-          ),
+          ).replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, ""),
         }}
       />
       <DraFooter />
