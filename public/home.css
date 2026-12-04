@@ -1481,3 +1481,35 @@ main #resources.resource-band .rb-mobile-label { display: none; }
     white-space: nowrap;
   }
 }
+
+/* Keep the homepage benefit pictograms consistent across devices. */
+main .value-strip .value-icon {
+  --value-icon-size: 34px;
+  display: grid !important;
+  place-items: center;
+  flex: 0 0 var(--value-icon-size) !important;
+  width: var(--value-icon-size) !important;
+  height: var(--value-icon-size) !important;
+  color: #8e6b34;
+}
+main .value-strip .value-icon-svg {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+main .value-strip .value-icon svg {
+  display: block;
+  width: var(--value-icon-size) !important;
+  height: var(--value-icon-size) !important;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+main .value-strip .value-icon svg path:first-child { fill: #e9dabd; }
+main .value-strip .value-item:nth-child(2) .value-icon svg path:first-child { fill: none; }
+main .value-strip .value-item:nth-child(2) .value-icon svg path:nth-child(2) { fill: #e9dabd; }
+main .value-strip .value-item:nth-child(1) .value-icon svg path:last-child,
+main .value-strip .value-item:nth-child(3) .value-icon svg path:last-child { stroke: #001b3d; }
+@media (max-width: 699px) {
+  main .value-strip .value-icon { --value-icon-size: 28px; }
+}
