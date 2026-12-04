@@ -1146,3 +1146,13 @@ main .story + .training.tm-navy .training-info .button {
   }
   main .story + .training.tm-navy .training-info .button { margin-top: 0; }
 }
+
+/* Align the mentorship artwork with the visible bottom of the founder portrait. */
+main .story + .training.tm-navy > .training-grid {
+  padding-top: clamp(12px, 1.2vw, 18px);
+}
+@media (min-width: 1000px) {
+  main .story + .training.tm-navy {
+    margin-top: -20px !important;
+  }
+}
