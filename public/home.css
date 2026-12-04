@@ -1430,3 +1430,54 @@ main #our-story.story .story-button-mobile { display: none; }
     background-position: right bottom !important;
   }
 }
+
+main #resources.resource-band .rb-mobile-label { display: none; }
+@media (max-width: 699px) {
+  main #resources.resource-band .rb-photo {
+    position: static !important;
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 3 / 1;
+    object-fit: contain !important;
+  }
+  main #resources.resource-band .rb-overlay {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: absolute !important;
+    inset: 0 auto 0 clamp(10px, 4vw, 24px) !important;
+    width: 48% !important;
+    max-width: 48% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    background: transparent !important;
+    text-align: left !important;
+    gap: 5px;
+  }
+  main #resources.resource-band .rb-desktop-label,
+  main #resources.resource-band .rb-overlay > p { display: none; }
+  main #resources.resource-band .rb-mobile-label { display: inline; }
+  main #resources.resource-band .rb-overlay h2 {
+    margin: 0 !important;
+    color: #001b3d;
+    font-size: clamp(16px, 4.85vw, 25px) !important;
+    line-height: 1.05 !important;
+  }
+  main #resources.resource-band .rb-overlay > a.button {
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 5px 9px !important;
+    min-height: 44px;
+    background: #001b3d;
+    border-color: #001b3d;
+    color: #fff;
+    font-size: clamp(10px, 3.1vw, 13px) !important;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+}
