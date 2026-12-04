@@ -403,9 +403,12 @@ export function DraPage({ name }: { name: string }) {
     const scrollTargets = targets.filter((element) => !heroText.has(element) &&
       !element.parentElement?.closest(card));
 
-    const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
+    const canObserve = "IntersectionObserver" in window;
+    const mobile = window.matchMedia("(max-width:760px)").matches;
+    const reveal: IntersectionObserverCallback = (entries, source) => {
+      entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
         if (!isIntersecting || !(target instanceof HTMLElement)) return;
+        if (target.classList.contains("dra-motion-mobile-card") && intersectionRatio < .15) return;
         const parent = target.parentElement;
         const siblings = parent && /grid/.test(getComputedStyle(parent).display)
           ? Array.from(parent.children).filter((child) => scrollTargets.includes(child as HTMLElement))
@@ -413,18 +416,25 @@ export function DraPage({ name }: { name: string }) {
         const index = Math.max(0, siblings.indexOf(target));
         target.style.setProperty("--dra-enter-delay", Math.min(index * 120, 600) + "ms");
         target.classList.add("dra-motion-enter");
-        observer?.unobserve(target);
+        source.unobserve(target);
       });
-    }, { threshold: 0, rootMargin: "0px 0px -12px 0px" }) : null;
+    };
+    const observer = canObserve ? new IntersectionObserver(reveal, { rootMargin: "0px 0px -12px 0px" }) : null;
+    const mobileObserver = canObserve && mobile
+      ? new IntersectionObserver(reveal, { threshold: .15, rootMargin: "0px 0px -12% 0px" })
+      : null;
     scrollTargets.forEach((element) => {
-      if (observer && element.matches(card) && element.getBoundingClientRect().top >= window.innerHeight) {
+      if (mobileObserver && element.matches(card) && element.getBoundingClientRect().bottom > window.innerHeight * .88) {
         element.classList.add("dra-motion-mobile-card");
+        mobileObserver.observe(element);
+      } else {
+        observer?.observe(element);
       }
-      observer?.observe(element);
     });
 
     return () => {
       observer?.disconnect();
+      mobileObserver?.disconnect();
       targets.forEach((element) => {
         element.classList.remove("dra-motion-enter", "dra-motion-card", "dra-motion-mobile-card");
         element.style.removeProperty("--dra-enter-delay");
