@@ -188,7 +188,7 @@ const footerSocial = [
   ["TikTok", "https://www.tiktok.com/@deneshiarenee", "/assets/icon-tiktok.svg"],
 ] as const;
 
-function DraFooter({ name }: { name: string }) {
+function DraFooter() {
   return (
     <footer className="dra-site-footer">
       <div className="dra-site-footer-inner">
@@ -202,9 +202,9 @@ function DraFooter({ name }: { name: string }) {
           </a>
           <div className="dra-site-footer-links" role="navigation" aria-label="Footer navigation">
             <a href="/about.html">About</a>
-            <a href="/#services">Services</a>
+            <a href="/credit-resources.html">Services</a>
             <a href="/testimonials.html">Testimonials</a>
-            {(name === "testimonials" || name === "faqs") && <a href="/faqs.html">FAQ</a>}
+            <a href="/faqs.html">FAQ</a>
             <a href="/contact.html">Contact</a>
           </div>
           <div className="dra-site-footer-social" role="group" aria-label="Social media">
@@ -788,7 +788,7 @@ export function DraPage({ name }: { name: string }) {
           ).replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, ""),
         }}
       />
-      <DraFooter name={name} />
+      <DraFooter />
     </div>
   );
 }
