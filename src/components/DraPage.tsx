@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { pages } from "../content/dra-pages";
 
 /* Shared DRA site navigation — rendered once by DraPage for every page so the
-   header (logo, 5 tabs, gold hover/active) can never drift between entries.
+   header (logo, 6 tabs, gold hover/active) can never drift between entries.
    Styling lives in /navigation.css, imported by /styles.css and /home.css. */
 const navLinks: { href: string; label: string; key: string }[] = [
   { href: "/", label: "Home", key: "index" },
   { href: "/credit-resources.html", label: "Credit Services", key: "credit-resources" },
   { href: "/tax-services.html", label: "Tax Preparation", key: "tax-services" },
   { href: "/tax-mentorship.html", label: "Tax Mentorship", key: "tax-mentorship" },
-  { href: "/about.html", label: "About", key: "about" },
+  { href: "/about.html", label: "About", key: "about" }, { href: "/contact.html", label: "Contact", key: "contact" },
 ];
 
 function DraHeader({ name }: { name: string }) {
@@ -758,7 +758,7 @@ export function DraPage({ name }: { name: string }) {
       <style>{footerStyles}</style>
       <div
         dangerouslySetInnerHTML={{
-          __html: pages[name]!.html.replace(
+          __html: pages[name]!.html.replace(new RegExp('<header class="dra-header">.*?</header>', 'is'), "").replace(
             /<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i,
             "",
           ),
