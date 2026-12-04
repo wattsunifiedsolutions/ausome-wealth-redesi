@@ -360,7 +360,7 @@ const motionStyles = `
 `;
 
 export function DraPage({ name }: { name: string }) {
-  const pageRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null); useEffect(() => { if (name !== "full-service-credit-repair") return; const root = pageRef.current; if (!root) return; const scrollToCalendar = (event: Event) => { const choice = event.target; if (!(choice instanceof HTMLInputElement) || choice.name !== "full-service-package" || !choice.checked) return; const booking = root.querySelector<HTMLElement>("#full-service-booking"); if (!booking) return; booking.focus({ preventScroll: true }); booking.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }; root.addEventListener("change", scrollToCalendar); return () => root.removeEventListener("change", scrollToCalendar); }, [name]);
 
   useEffect(() => {
     const root = pageRef.current;
