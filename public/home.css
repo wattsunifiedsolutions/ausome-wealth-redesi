@@ -1319,3 +1319,46 @@ main .value-strip .value-copy h2 { margin-block: 0 !important; text-wrap: balanc
   main #our-story.story .story-copy p { margin-top: 14px; }
   main #our-story.story .story-copy .button { margin-top: 16px; min-height: 44px; }
 }
+
+/* On phones, place the founder introduction directly on the portrait. */
+@media (max-width: 699px) {
+  main #our-story.story .story-inner { position: relative; }
+  main #our-story.story .story-copy { display: contents; }
+  main #our-story.story .story-photo { object-position: 50% 28% !important; }
+  main #our-story.story .story-copy .eyebrow,
+  main #our-story.story .story-copy h2 {
+    position: absolute;
+    left: clamp(16px, 5vw, 28px);
+    z-index: 2;
+    margin: 0;
+    color: #fff;
+    text-align: left;
+    text-shadow: 0 1px 4px #000a;
+  }
+  main #our-story.story .story-copy .eyebrow {
+    top: 23px;
+    font-size: 10px;
+    letter-spacing: .16em;
+  }
+  main #our-story.story .story-copy h2 {
+    top: 46px;
+    max-width: 49%;
+    font-size: clamp(24px, 6.6vw, 37px);
+    line-height: 1.03;
+    text-wrap: balance;
+  }
+  main #our-story.story .story-copy :is(.small-rule, .story-note) { display: none; }
+  main #our-story.story .story-copy > p:not(.story-note) {
+    align-self: stretch;
+    max-width: none;
+    margin: 17px clamp(16px, 5vw, 28px) 0;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+  }
+  main #our-story.story .story-copy .button {
+    align-self: flex-start;
+    margin: 13px clamp(16px, 5vw, 28px) 19px;
+  }
+}
