@@ -306,19 +306,15 @@ const motionStyles = `
   background: #ead3a9;
 }
 
-.dra-motion-page a,
-.dra-motion-page button { transition: color .24s ease, background-color .24s ease, border-color .24s ease, transform .28s var(--dra-motion-ease), box-shadow .28s ease; }
 .dra-motion-page a:focus-visible,
 .dra-motion-page button:focus-visible { outline: 2px solid var(--gold, #d6b783); outline-offset: 4px; }
-.dra-motion-page [data-dra-reveal] { opacity: 1; transform: none; transition: transform .78s var(--dra-motion-ease); }
-.dra-motion-page [data-dra-reveal].dra-in-view { opacity: 1; transform: none; }
-.dra-motion-page [data-dra-reveal="card"]:nth-child(2) { transition-delay: 70ms; }
-.dra-motion-page [data-dra-reveal="card"]:nth-child(3) { transition-delay: 130ms; }
-.dra-motion-page [data-dra-reveal="card"]:nth-child(4) { transition-delay: 190ms; }
+.dra-motion-page .dra-motion-enter { animation: dra-enter .6s cubic-bezier(.16,1,.3,1) var(--dra-enter-delay, 0s) both !important; }
+.dra-motion-page .dra-motion-hero { animation: dra-hero-fade .6s ease-out both !important; }
+@keyframes dra-enter { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+@keyframes dra-hero-fade { from { opacity: 0; } to { opacity: 1; } }
 .dra-motion-page img,
 .dra-motion-page picture,
 .dra-motion-page video {
-  opacity: 1 !important;
   filter: none !important;
   box-shadow: none !important;
   -webkit-filter: none !important;
@@ -327,36 +323,23 @@ const motionStyles = `
 .dra-motion-page .mentor-hero img,
 .dra-motion-page .hero-home img,
 .dra-motion-page .hero-tax img {
-  animation: none !important;
   transform: none !important;
   clip-path: none !important;
 }
-.dra-motion-page .hero-text h1,
-.dra-motion-page .mentor-hero h1 { animation: none !important; }
-.dra-motion-page .card,
-.dra-motion-page .service-card,
-.dra-motion-page .resource-card,
-.dra-motion-page .rh-item,
-.dra-motion-page .pathway,
-.dra-motion-page .price-card { transition: transform .32s var(--dra-motion-ease), border-color .28s ease, box-shadow .28s ease; }
+.dra-motion-page .dra-motion-card { transition: transform .24s ease-out !important; }
 @media (hover:hover) and (pointer:fine) {
- .dra-motion-page .card:hover,
- .dra-motion-page .service-card:hover,
- .dra-motion-page .resource-card:hover,
- .dra-motion-page .rh-item:hover,
- .dra-motion-page .pathway:hover,
- .dra-motion-page .price-card:hover { transform: translateY(-5px); border-color: var(--gold, #d6b783); box-shadow: 0 12px 28px rgba(0,12,30,.10); }
- .dra-motion-page a:not(.btn):not(.button):not(.header-cta):hover { text-underline-offset: 7px; }
- .dra-motion-page .btn:hover,
- .dra-motion-page .button:hover,
- .dra-motion-page .header-cta:hover { transform: translateY(-2px); }
+ .dra-motion-page .dra-motion-card:hover { transform: translateY(-4px); }
+ .dra-motion-page :is(a,button):not(.dra-motion-card):hover { transform: none !important; }
 }
-.dra-motion-page .btn::after,
-.dra-motion-page .button::after,
-.dra-motion-page .link-cta::after { transition: transform .28s var(--dra-motion-ease); }
+.dra-motion-page :is(.dra-header,footer,nav,[role="navigation"]) *,
+.dra-motion-page :is(.dra-header,footer,nav,[role="navigation"]) *::before,
+.dra-motion-page :is(.dra-header,footer,nav,[role="navigation"]) *::after {
+  animation: none !important;
+  transition: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
  .dra-motion-page *, .dra-motion-page *::before, .dra-motion-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
- .dra-motion-page [data-dra-reveal] { opacity: 1 !important; transform: none !important; }
+ .dra-motion-page .dra-motion-card:hover { transform: none !important; }
 }
 `;
 
@@ -389,33 +372,53 @@ export function DraPage({ name }: { name: string }) {
   useEffect(() => {
     const root = pageRef.current;
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const targets = root.querySelectorAll<HTMLElement>(
-      "main > section, main > .band, main > .trust-strip, main .card, main .service-card, main .resource-card, main .rh-item, main .pathway, main .step, main .price-card, main .testimonial, main .split",
-    );
-    targets.forEach((element) => {
-      element.dataset["draReveal"] = element.matches(
-        ".card, .service-card, .resource-card, .rh-item, .pathway, .step, .price-card, .testimonial",
-      )
-        ? "card"
-        : "section";
+
+    const chrome = ".dra-header, footer, nav, [role='navigation'], [role='contentinfo']";
+    const hero = ".hero, .hero-text, .hero-home, .hero-tax, .cinematic-hero, .mentor-hero, [class$='-hero'], [class*='-hero '], [class^='hero-'], [class*=' hero-']";
+    const card = "article, [class$='-card'], [class*='-card '], .card, .rh-item, .pathway, .step, .tp-step, .testimonial, .service-row, .value-item, .diy-feature, .diy-benefit, .dra-diy-steps__card, .dra-credit-options__item";
+    const targets = Array.from(root.querySelectorAll<HTMLElement>(
+      "main section, main .band, main .band-white, main .band-ivory, main .trust-strip, main img, main h1, main h2, main h3, main h4, main h5, main h6, " +
+        card.split(", ").map((selector) => "main " + selector).join(", "),
+    )).filter((element) => !element.closest(chrome));
+
+    const heroText = new Set<HTMLElement>();
+    root.querySelectorAll<HTMLElement>("main h1").forEach((heading) => {
+      const heroBlock = heading.closest(hero);
+      if (!heroBlock || heading.closest(chrome)) return;
+      heroText.add(heading);
+      const next = heading.nextElementSibling;
+      if (next instanceof HTMLElement && next.matches("p, h2, .subtitle, .subheading, .lead")) heroText.add(next);
     });
-    if (!("IntersectionObserver" in window)) {
-      targets.forEach((element) => element.classList.add("dra-in-view"));
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("dra-in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -48px 0px" },
-    );
-    targets.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    heroText.forEach((element) => element.classList.add("dra-motion-hero"));
+
+    const cards = targets.filter((element) => element.matches(card));
+    cards.forEach((element) => element.classList.add("dra-motion-card"));
+    const scrollTargets = targets.filter((element) => !heroText.has(element) &&
+      !(element.matches("section") && element.querySelector(".dra-motion-hero")));
+
+    const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting || !(target instanceof HTMLElement)) return;
+        const parent = target.parentElement;
+        const siblings = parent && /grid/.test(getComputedStyle(parent).display)
+          ? Array.from(parent.children).filter((child) => scrollTargets.includes(child as HTMLElement))
+          : [];
+        const index = Math.max(0, siblings.indexOf(target));
+        target.style.setProperty("--dra-enter-delay", Math.min(index * 120, 600) + "ms");
+        target.classList.add("dra-motion-enter");
+        observer?.unobserve(target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -12px 0px" }) : null;
+    scrollTargets.forEach((element) => observer?.observe(element));
+
+    return () => {
+      observer?.disconnect();
+      targets.forEach((element) => {
+        element.classList.remove("dra-motion-enter", "dra-motion-card");
+        element.style.removeProperty("--dra-enter-delay");
+      });
+      heroText.forEach((element) => element.classList.remove("dra-motion-hero"));
+    };
   }, [name]);
 
   // FICO-style interactive credit score gauge wiring (credit-resources page).
