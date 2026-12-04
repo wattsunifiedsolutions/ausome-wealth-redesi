@@ -222,7 +222,6 @@ function DraFooter() {
               <a href="/terms-of-service.html">Terms of Service</a>
               <a href="/disclaimer.html">Disclaimer</a>
             </div>
-            <p>No outcome, score increase, refund, or approval is guaranteed.</p>
           </div>
         </div>
       </div>
