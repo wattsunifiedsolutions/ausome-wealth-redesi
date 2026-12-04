@@ -204,7 +204,7 @@ function DraFooter({ name }: { name: string }) {
             <a href="/about.html">About</a>
             <a href="/#services">Services</a>
             <a href="/testimonials.html">Testimonials</a>
-            {name === "testimonials" && <a href="/faqs.html">FAQ</a>}
+            {(name === "testimonials" || name === "faqs") && <a href="/faqs.html">FAQ</a>}
             <a href="/contact.html">Contact</a>
           </div>
           <div className="dra-site-footer-social" role="group" aria-label="Social media">
