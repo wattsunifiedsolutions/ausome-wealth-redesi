@@ -60,7 +60,7 @@
 .dra-header nav > a:hover,
 .dra-header nav > a[aria-current="page"] {
   color: #d6b783;
-  border-bottom-color: #d6b783;
+  border-bottom-color: #D6C08F;
 }
 
 @media (max-width: 900px) {
@@ -119,7 +119,7 @@
   }
   html body header.dra-header .dra-mobile-nav-links a + a { border-top: 1px solid rgba(214, 183, 131, 0.16); }
   html body header.dra-header .dra-mobile-nav-links a:hover,
-  html body header.dra-header .dra-mobile-nav-links a[aria-current="page"] { color: #d6b783; border-bottom-color: #d6b783; }
+  html body header.dra-header .dra-mobile-nav-links a[aria-current="page"] { color: #d6b783; border-bottom-color: #D6C08F; }
   /* Faint gold focus ring on the active route link for clearer wayfinding. */
   html body header.dra-header .dra-mobile-nav-links a[aria-current="page"] {
     box-shadow: inset 0 0 0 1px rgba(214, 183, 131, 0.5);
