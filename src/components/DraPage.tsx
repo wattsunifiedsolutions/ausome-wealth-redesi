@@ -184,7 +184,7 @@ header.dra-header nav[aria-label="Main navigation"] a[aria-current="page"]{text-
 
 const footerSocial = [
   ["Facebook", "https://www.facebook.com/DownRightAwesomeWealth/", "/assets/icon-facebook.svg"],
-  ["Instagram", "https://www.instagram.com/downrightawesomewealth/", "/assets/icon-instagram.svg"],
+  ["Instagram", "https://www.instagram.com/deneshiarenee/", "/assets/icon-instagram.svg"],
   ["TikTok", "https://www.tiktok.com/@deneshiarenee", "/assets/icon-tiktok.svg"],
 ] as const;
 
