@@ -62,7 +62,7 @@ function DraHeader({ name }: { name: string }) {
   );
 }
 
-const footerStyles = `/* Isolate the shared phone menu from interior-page details styles. */ @media (max-width:760px) { header.dra-header details.dra-mobile-nav { background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important; margin:0!important; padding:0!important; } header.dra-header details.dra-mobile-nav > summary.dra-mobile-menu { background:transparent!important; color:#d6b783!important; -webkit-tap-highlight-color:transparent; } header.dra-header details.dra-mobile-nav > .dra-mobile-nav-links { background:#001b3d!important; } header.dra-header .dra-mobile-nav-links > a { color:#fbf9f5!important; background-color:transparent!important; } header.dra-header .dra-mobile-nav-links > a[aria-current="page"] { color:#d6b783!important; } }
+const footerStyles = `/* Isolate the shared phone menu from interior-page details styles. */ @media (max-width:760px) { header.dra-header details.dra-mobile-nav { background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important; margin:0!important; padding:0!important; } header.dra-header details.dra-mobile-nav > summary.dra-mobile-menu { background:transparent!important; color:#00183D!important; -webkit-tap-highlight-color:transparent; } header.dra-header details.dra-mobile-nav > .dra-mobile-nav-links { background:#F5F0E8!important; border:1px solid rgba(0,24,61,.16)!important; } header.dra-header .dra-mobile-nav-links > a { color:#00183D!important; font-weight:700!important; background-color:transparent!important; } header.dra-header .dra-mobile-nav-links > a[aria-current="page"] { color:#00183D!important; border-bottom-color:#D6C08F!important; } }
 
 @media (max-width:760px) {
  .dra-mobile-interior main { overflow-wrap:anywhere; }
@@ -381,12 +381,20 @@ export function DraPage({ name }: { name: string }) {
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const chrome = ".dra-header, footer, nav, [role='navigation'], [role='contentinfo']";
-    const hero = ".hero, .hero-text, .hero-home, .hero-tax, .cinematic-hero, .mentor-hero, [class$='-hero'], [class*='-hero '], [class^='hero-'], [class*=' hero-']";
-    const card = "article, [class$='-card'], [class*='-card '], .card, .rh-item, .pathway, .step, .tp-step, .testimonial, .service-row, .value-item, .diy-feature, .diy-benefit, .dra-diy-steps__card, .dra-credit-options__item";
-    const visuals = '.story-photo, .resource-visual, .cr-lib-photo img, .about-portrait img, .dra-source-report-grid img';
-    const targets = Array.from(root.querySelectorAll<HTMLElement>(
-      (card + ', ' + visuals).split(', ').map((selector) => 'main ' + selector).join(', '),
-    )).filter((element) => !element.closest(chrome) && !element.closest(hero));
+    const hero =
+      ".hero, .hero-text, .hero-home, .hero-tax, .cinematic-hero, .mentor-hero, [class$='-hero'], [class*='-hero '], [class^='hero-'], [class*=' hero-']";
+    const card =
+      "article, [class$='-card'], [class*='-card '], .card, .rh-item, .pathway, .step, .tp-step, .testimonial, .service-row, .value-item, .diy-feature, .diy-benefit, .dra-diy-steps__card, .dra-credit-options__item";
+    const visuals =
+      ".story-photo, .resource-visual, .cr-lib-photo img, .about-portrait img, .dra-source-report-grid img";
+    const targets = Array.from(
+      root.querySelectorAll<HTMLElement>(
+        (card + ", " + visuals)
+          .split(", ")
+          .map((selector) => "main " + selector)
+          .join(", "),
+      ),
+    ).filter((element) => !element.closest(chrome) && !element.closest(hero));
 
     const heroText = new Set<HTMLElement>();
     root.querySelectorAll<HTMLElement>("main h1").forEach((heading) => {
@@ -394,37 +402,49 @@ export function DraPage({ name }: { name: string }) {
       if (!heroBlock || heading.closest(chrome)) return;
       heroText.add(heading);
       const next = heading.nextElementSibling;
-      if (next instanceof HTMLElement && next.matches("p, h2, .subtitle, .subheading, .lead")) heroText.add(next);
+      if (next instanceof HTMLElement && next.matches("p, h2, .subtitle, .subheading, .lead"))
+        heroText.add(next);
     });
     heroText.forEach((element) => element.classList.add("dra-motion-hero"));
 
     const cards = targets.filter((element) => element.matches(card));
     cards.forEach((element) => element.classList.add("dra-motion-card"));
-    const scrollTargets = targets.filter((element) => !heroText.has(element) &&
-      !element.parentElement?.closest(card));
+    const scrollTargets = targets.filter(
+      (element) => !heroText.has(element) && !element.parentElement?.closest(card),
+    );
 
     const canObserve = "IntersectionObserver" in window;
     const mobile = window.matchMedia("(max-width:760px)").matches;
     const reveal: IntersectionObserverCallback = (entries, source) => {
       entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
         if (!isIntersecting || !(target instanceof HTMLElement)) return;
-        if (target.classList.contains("dra-motion-mobile-card") && intersectionRatio < .15) return;
+        if (target.classList.contains("dra-motion-mobile-card") && intersectionRatio < 0.15) return;
         const parent = target.parentElement;
-        const siblings = parent && /grid/.test(getComputedStyle(parent).display)
-          ? Array.from(parent.children).filter((child) => scrollTargets.includes(child as HTMLElement))
-          : [];
+        const siblings =
+          parent && /grid/.test(getComputedStyle(parent).display)
+            ? Array.from(parent.children).filter((child) =>
+                scrollTargets.includes(child as HTMLElement),
+              )
+            : [];
         const index = Math.max(0, siblings.indexOf(target));
         target.style.setProperty("--dra-enter-delay", Math.min(index * 120, 600) + "ms");
         target.classList.add("dra-motion-enter");
         source.unobserve(target);
       });
     };
-    const observer = canObserve ? new IntersectionObserver(reveal, { rootMargin: "0px 0px -12px 0px" }) : null;
-    const mobileObserver = canObserve && mobile
-      ? new IntersectionObserver(reveal, { threshold: .15, rootMargin: "0px 0px -12% 0px" })
+    const observer = canObserve
+      ? new IntersectionObserver(reveal, { rootMargin: "0px 0px -12px 0px" })
       : null;
+    const mobileObserver =
+      canObserve && mobile
+        ? new IntersectionObserver(reveal, { threshold: 0.15, rootMargin: "0px 0px -12% 0px" })
+        : null;
     scrollTargets.forEach((element) => {
-      if (mobileObserver && element.matches(card) && element.getBoundingClientRect().bottom > window.innerHeight * .88) {
+      if (
+        mobileObserver &&
+        element.matches(card) &&
+        element.getBoundingClientRect().bottom > window.innerHeight * 0.88
+      ) {
         element.classList.add("dra-motion-mobile-card");
         mobileObserver.observe(element);
       } else {
