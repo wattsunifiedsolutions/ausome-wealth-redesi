@@ -4,15 +4,15 @@ import { pages } from "../content/dra-pages";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
-    const name = params.page.replace(/\.html$/, "");
-    if (!Object.prototype.hasOwnProperty.call(pages, name)) throw notFound();
-
-    const suffix = location.searchStr + (location.hash ? "#" + location.hash : "");
-    if (name === "tax-waitlist") {
-      throw redirect({ href: "https://waitlist.downrightausomewealth.com/" + suffix, statusCode: 301 });
+    const name = params.page;
+    if (name === "index" || !Object.prototype.hasOwnProperty.call(pages, name)) {
+      throw notFound();
     }
-    if (name === "index" || params.page !== name) {
-      throw redirect({ href: (name === "index" ? "/" : "/" + name) + suffix, statusCode: 301 });
+    if (name === "tax-waitlist") {
+      throw redirect({
+        href: "https://waitlist.downrightausomewealth.com/" + location.searchStr,
+        statusCode: 301,
+      });
     }
     return { name };
   },
