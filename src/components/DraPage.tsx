@@ -6,7 +6,7 @@ import { pages } from "../content/dra-pages";
    Styling lives in /navigation.css, imported by /styles.css and /home.css. */
 const navLinks: { href: string; label: string; key: string }[] = [
   { href: "/", label: "Home", key: "index" },
-  { href: "/credit-services", label: "Credit Services", key: "credit-resources" },
+  { href: "/credit-repair", label: "Credit Repair", key: "credit-repair" },
   { href: "/tax-preparation", label: "Tax Preparation", key: "tax-services" },
   { href: "/tax-mentorship", label: "Tax Mentorship", key: "tax-mentorship" },
   { href: "/about", label: "About", key: "about" },
