@@ -883,7 +883,7 @@ export function DraPage({ name }: { name: string }) {
 
 export function pageHead(name: string) {
   return {
-    meta: [{ title: pages[name]!.title }, { name: "robots", content: "noindex, nofollow" }],
+    meta: [{ title: pages[name]!.title }, { name: "robots", content: "index, follow" }],
     links: [{ rel: "stylesheet", href: pages[name]!.css }],
   };
 }
