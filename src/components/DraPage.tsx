@@ -7,7 +7,7 @@ import { pages } from "../content/dra-pages";
 const navLinks: { href: string; label: string; key: string }[] = [
   { href: "/", label: "Home", key: "index" },
   { href: "/credit-services", label: "Credit Services", key: "credit-resources" },
-  { href: "/tax-services", label: "Tax Preparation", key: "tax-services" },
+  { href: "/tax-preparation", label: "Tax Preparation", key: "tax-services" },
   { href: "/tax-mentorship", label: "Tax Mentorship", key: "tax-mentorship" },
   { href: "/about", label: "About", key: "about" },
   { href: "/contact", label: "Contact", key: "contact" },
@@ -886,7 +886,7 @@ export function pageHead(name: string) {
     meta: [{ title: pages[name]!.title }, { name: "robots", content: "index, follow" }],
     links: [
       { rel: "stylesheet", href: pages[name]!.css },
-      { rel: "canonical", href: "https://downrightausomewealth.com/" + (name === "index" ? "" : name === "credit-resources" ? "credit-services" : name) },
+      { rel: "canonical", href: "https://downrightausomewealth.com/" + (name === "index" ? "" : name === "credit-resources" ? "credit-services" : name === "tax-services" ? "tax-preparation" : name) },
     ],
   };
 }
