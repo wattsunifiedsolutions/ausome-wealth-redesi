@@ -585,10 +585,26 @@ export function DraPage({ name }: { name: string }) {
           echo.firstChild.textContent = `Selected: ${card.dataset["service"]}, ${card.dataset["price"]}`;
         }
       }}
+      onChange={(event) => {
+        const input = event.target;
+        if (!(input instanceof HTMLInputElement) || input.form?.id !== "waitlist-form" || input.type !== "checkbox") return;
+        const options = Array.from(input.form.querySelectorAll<HTMLInputElement>(".checkbox-row input"));
+        const first = options[0];
+        if (first) first.required = !options.some((option) => option.checked);
+      }}
       onSubmit={async (event) => {
         event.preventDefault();
         const form = event.target as HTMLFormElement;
         const formDataObj = new FormData(form);
+        if (form.id === "waitlist-form") {
+          form.dataset.formId = "vip-waitlist";
+          form.dataset.formName = "2027 VIP Tax Waitlist";
+          const waitlistFields = { first_name: "q5_name[first]", last_name: "q5_name[last]", email: "q6_email", phone: "q7_phoneNumber[full]", dependents: "q8_doYou" };
+          for (const [field, source] of Object.entries(waitlistFields)) {
+            const value = formDataObj.get(source);
+            if (value !== null) formDataObj.set(field, value);
+          }
+        }
         const submittedForm = form as HTMLElement;
         const formIdAttr = (submittedForm.getAttribute("data-form-id") || "").trim();
         const formNameAttr = (submittedForm.getAttribute("data-form-name") || "").trim();
@@ -715,7 +731,15 @@ export function DraPage({ name }: { name: string }) {
         // settles. This is independent of the button-disable below so a
         // rapid double-submit (e.g. Enter while focused on the button) cannot
         // create a second CRM contact.
-        const cbStatus = form.querySelector<HTMLElement>("#diy-cb-status");
+        let cbStatus = form.querySelector<HTMLElement>("#diy-cb-status");
+        if (form.id === "waitlist-form" && !cbStatus) {
+          const status = document.createElement("p");
+          status.id = "diy-cb-status";
+          status.setAttribute("role", "status");
+          status.textContent = "Sending your request…";
+          form.append(status);
+          cbStatus = status;
+        }
         const cbBtn = form.querySelector<HTMLButtonElement>("#diy-cb-submit");
         if (formIdAttr === "diy-callback") {
           if (form.dataset["diySubmitting"] === "1") {
@@ -781,6 +805,12 @@ export function DraPage({ name }: { name: string }) {
             // have a CRM-rejection signal here, so show an honest neutral
             // confirmation on resolve and a real error on reject.
             const delivered = result && result.ok;
+            if (form.id === "waitlist-form" && cbStatus) {
+              cbStatus.hidden = false;
+              cbStatus.textContent = delivered
+                ? "Your request was sent. Please contact us if you do not hear back."
+                : "We could not send your request. Please try again.";
+            }
             if (formIdAttr === "diy-callback") {
               if (delivered) {
                 if (cbStatus) {
