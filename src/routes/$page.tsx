@@ -4,8 +4,12 @@ import { pages } from "../content/dra-pages";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
-    if (params.page === "credit-resources") throw notFound();
-    const name = params.page === "credit-services" ? "credit-resources" : params.page;
+    if (params.page === "credit-resources" || params.page === "tax-services") throw notFound();
+    const publicPages: Record<string, string> = {
+      "credit-services": "credit-resources",
+      "tax-preparation": "tax-services",
+    };
+    const name = publicPages[params.page] ?? params.page;
     if (name === "index" || !Object.prototype.hasOwnProperty.call(pages, name)) {
       throw notFound();
     }
