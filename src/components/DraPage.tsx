@@ -202,9 +202,9 @@ function DraFooter() {
           </a>
           <div className="dra-site-footer-links" role="navigation" aria-label="Footer navigation">
             <a href="/about">About</a>
-            <a href="/credit-services">Services</a>
+            <a href="/#services">Services</a>
             <a href="/testimonials">Testimonials</a>
-            <a href="/faqs">FAQ</a>
+            <a href="/faq">FAQ</a>
             <a href="/contact">Contact</a>
           </div>
           <div className="dra-site-footer-social" role="group" aria-label="Social media">
