@@ -6,11 +6,11 @@ import { pages } from "../content/dra-pages";
    Styling lives in /navigation.css, imported by /styles.css and /home.css. */
 const navLinks: { href: string; label: string; key: string }[] = [
   { href: "/", label: "Home", key: "index" },
-  { href: "/credit-resources.html", label: "Credit Services", key: "credit-resources" },
-  { href: "/tax-services.html", label: "Tax Preparation", key: "tax-services" },
-  { href: "/tax-mentorship.html", label: "Tax Mentorship", key: "tax-mentorship" },
-  { href: "/about.html", label: "About", key: "about" },
-  { href: "/contact.html", label: "Contact", key: "contact" },
+  { href: "/credit-resources", label: "Credit Services", key: "credit-resources" },
+  { href: "/tax-services", label: "Tax Preparation", key: "tax-services" },
+  { href: "/tax-mentorship", label: "Tax Mentorship", key: "tax-mentorship" },
+  { href: "/about", label: "About", key: "about" },
+  { href: "/contact", label: "Contact", key: "contact" },
 ];
 
 function DraHeader({ name }: { name: string }) {
@@ -201,11 +201,11 @@ function DraFooter() {
             />
           </a>
           <div className="dra-site-footer-links" role="navigation" aria-label="Footer navigation">
-            <a href="/about.html">About</a>
-            <a href="/credit-resources.html">Services</a>
-            <a href="/testimonials.html">Testimonials</a>
-            <a href="/faqs.html">FAQ</a>
-            <a href="/contact.html">Contact</a>
+            <a href="/about">About</a>
+            <a href="/credit-resources">Services</a>
+            <a href="/testimonials">Testimonials</a>
+            <a href="/faqs">FAQ</a>
+            <a href="/contact">Contact</a>
           </div>
           <div className="dra-site-footer-social" role="group" aria-label="Social media">
             {footerSocial.map(([label, href, icon]) => (
@@ -219,9 +219,9 @@ function DraFooter() {
           <p>© 2026 Down Right Ausome Wealth. All rights reserved.</p>
           <div className="dra-site-footer-right">
             <div className="dra-site-footer-legal" role="navigation" aria-label="Legal links">
-              <a href="/privacy-policy.html">Privacy Policy</a>
-              <a href="/terms-of-service.html">Terms of Service</a>
-              <a href="/disclaimer.html">Disclaimer</a>
+              <a href="/privacy-policy">Privacy Policy</a>
+              <a href="/terms-of-service">Terms of Service</a>
+              <a href="/disclaimer">Disclaimer</a>
             </div>
           </div>
         </div>
@@ -884,6 +884,9 @@ export function DraPage({ name }: { name: string }) {
 export function pageHead(name: string) {
   return {
     meta: [{ title: pages[name]!.title }, { name: "robots", content: "index, follow" }],
-    links: [{ rel: "stylesheet", href: pages[name]!.css }],
+    links: [
+      { rel: "stylesheet", href: pages[name]!.css },
+      { rel: "canonical", href: "https://downrightausomewealth.com/" + (name === "index" ? "" : name) },
+    ],
   };
 }
