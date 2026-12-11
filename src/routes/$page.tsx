@@ -4,7 +4,7 @@ import { pages } from "../content/dra-pages";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
-    if (params.page === "credit-resources" || params.page === "tax-services") throw notFound();
+    if (params.page === "credit-resources" || params.page === "tax-services") throw notFound(); if (params.page === "faqs") throw redirect({ href: "/faq" + location.searchStr, statusCode: 301 }); if (params.page === "waitlist") throw redirect({ href: "https://waitlist.downrightausomewealth.com/" + location.searchStr, statusCode: 301 });
     const publicPages: Record<string, string> = {
       "credit-services": "credit-resources",
       "tax-preparation": "tax-services",
