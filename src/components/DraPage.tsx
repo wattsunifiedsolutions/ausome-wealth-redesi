@@ -587,8 +587,15 @@ export function DraPage({ name }: { name: string }) {
       }}
       onChange={(event) => {
         const input = event.target;
-        if (!(input instanceof HTMLInputElement) || input.form?.id !== "waitlist-form" || input.type !== "checkbox") return;
-        const options = Array.from(input.form.querySelectorAll<HTMLInputElement>(".checkbox-row input"));
+        if (
+          !(input instanceof HTMLInputElement) ||
+          input.form?.id !== "waitlist-form" ||
+          input.type !== "checkbox"
+        )
+          return;
+        const options = Array.from(
+          input.form.querySelectorAll<HTMLInputElement>(".checkbox-row input"),
+        );
         const first = options[0];
         if (first) first.required = !options.some((option) => option.checked);
       }}
@@ -597,9 +604,15 @@ export function DraPage({ name }: { name: string }) {
         const form = event.target as HTMLFormElement;
         const formDataObj = new FormData(form);
         if (form.id === "waitlist-form") {
-          form.dataset.formId = "vip-waitlist";
-          form.dataset.formName = "2027 VIP Tax Waitlist";
-          const waitlistFields = { first_name: "q5_name[first]", last_name: "q5_name[last]", email: "q6_email", phone: "q7_phoneNumber[full]", dependents: "q8_doYou" };
+          form.dataset["formId"] = "vip-waitlist";
+          form.dataset["formName"] = "2027 VIP Tax Waitlist";
+          const waitlistFields = {
+            first_name: "q5_name[first]",
+            last_name: "q5_name[last]",
+            email: "q6_email",
+            phone: "q7_phoneNumber[full]",
+            dependents: "q8_doYou",
+          };
           for (const [field, source] of Object.entries(waitlistFields)) {
             const value = formDataObj.get(source);
             if (value !== null) formDataObj.set(field, value);
