@@ -6,7 +6,7 @@ import { pages } from "../content/dra-pages";
    Styling lives in /navigation.css, imported by /styles.css and /home.css. */
 const navLinks: { href: string; label: string; key: string }[] = [
   { href: "/", label: "Home", key: "index" },
-  { href: "/credit-resources", label: "Credit Services", key: "credit-resources" },
+  { href: "/credit-services", label: "Credit Services", key: "credit-resources" },
   { href: "/tax-services", label: "Tax Preparation", key: "tax-services" },
   { href: "/tax-mentorship", label: "Tax Mentorship", key: "tax-mentorship" },
   { href: "/about", label: "About", key: "about" },
@@ -202,7 +202,7 @@ function DraFooter() {
           </a>
           <div className="dra-site-footer-links" role="navigation" aria-label="Footer navigation">
             <a href="/about">About</a>
-            <a href="/credit-resources">Services</a>
+            <a href="/credit-services">Services</a>
             <a href="/testimonials">Testimonials</a>
             <a href="/faqs">FAQ</a>
             <a href="/contact">Contact</a>
@@ -886,7 +886,7 @@ export function pageHead(name: string) {
     meta: [{ title: pages[name]!.title }, { name: "robots", content: "index, follow" }],
     links: [
       { rel: "stylesheet", href: pages[name]!.css },
-      { rel: "canonical", href: "https://downrightausomewealth.com/" + (name === "index" ? "" : name) },
+      { rel: "canonical", href: "https://downrightausomewealth.com/" + (name === "index" ? "" : name === "credit-resources" ? "credit-services" : name) },
     ],
   };
 }
