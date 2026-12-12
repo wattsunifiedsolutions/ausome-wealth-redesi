@@ -85,7 +85,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Down Right Ausome Wealth — Tax, Credit, and Financial Solutions in Buford, GA. Credit Repair, Tax Preparation and Tax Mentorship.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: "https://downrightausomewealth.com/assets/deneshia-hero.webp" },
+      { property: "og:image:alt", content: "Deneshia Renee, founder of DRA Tax & Financial Solutions" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://downrightausomewealth.com/assets/deneshia-hero.webp" },
+      { name: "twitter:image:alt", content: "Deneshia Renee, founder of DRA Tax & Financial Solutions" },
       { name: "robots", content: "index, follow" },
     ],
     links: [
