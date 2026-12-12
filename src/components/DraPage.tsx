@@ -1,65 +1,101 @@
 import { useEffect, useRef, useState } from "react";
 import { pages } from "../content/dra-pages";
 
-/* Shared DRA site navigation — rendered once by DraPage for every page so the
-   header (logo, 6 tabs, gold hover/active) can never drift between entries.
-   Styling lives in /navigation.css, imported by /styles.css and /home.css. */
-const navLinks: { href: string; label: string; key: string }[] = [
-  { href: "/", label: "Home", key: "index" },
-  { href: "/credit-repair", label: "Credit Repair", key: "credit-repair" },
-  { href: "/tax-preparation", label: "Tax Preparation", key: "tax-services" },
-  { href: "/tax-mentorship", label: "Tax Mentorship", key: "tax-mentorship" },
-  { href: "/about", label: "About", key: "about" },
-  { href: "/contact", label: "Contact", key: "contact" },
-];
-
+// Shared site navigation. Native disclosures work before hydration.
 function DraHeader({ name }: { name: string }) {
-  return (
-    <header className="dra-header">
-      <div className="dra-header-inner">
-        <a className="brand" href="/">
-          <img
-            src="/assets/dra-nav-logo.webp"
-            alt="DRA Tax & Financial Solutions logo"
-            decoding="async"
-          />
-        </a>
-        {/* Desktop nav — always visible on desktop, hidden on mobile */}
-        <nav className="dra-desktop-nav" aria-label="Main navigation">
-          {navLinks.map((l) => (
-            <a key={l.key} href={l.href} aria-current={name === l.key ? "page" : undefined}>
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        {/* Mobile nav — native details/summary so the dropdown works in
-            static preview without React hydration. Summary = hamburger. */}
-        <details className="dra-mobile-nav" aria-label="Main navigation">
-          <summary className="dra-mobile-menu" aria-label="Open navigation">
-            <svg
-              width="23"
-              height="23"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </summary>
-          <div className="dra-mobile-nav-links">
-            {navLinks.map((l) => (
-              <a key={l.key} href={l.href} aria-current={name === l.key ? "page" : undefined}>
-                {l.label}
-              </a>
-            ))}
-          </div>
-        </details>
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const close = (e: Event) => {
+      ref.current?.querySelectorAll("details[open]").forEach(d => {
+        if (!d.contains(e.target as Node)) d.removeAttribute("open");
+      });
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("focusin", close);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("focusin", close);
+    };
+  }, []);
+  const link = (path:string, label:string, key=path, cls="") =>
+    <a className={cls} href={"/"+path} aria-current={name===key ? "page" : undefined}>{label}</a>;
+  const links = <>
+    {link("", "Home", "index")}
+    <details className="dr-services">
+      <summary className={["tax-services","credit-repair","resources"].includes(name) ? "selected" : ""}>Services</summary>
+      <div className="dr-panel">
+        {link("tax-preparation","Tax Preparation","tax-services")}
+        {link("credit-repair","Credit Repair")}
+        {link("resources","Financial Resources")}
       </div>
-    </header>
-  );
+    </details>
+    {link("tax-mentorship","Tax Mentorship")}
+    {link("about","About")}
+    {link("contact","Contact")}
+    {link("book-a-consultation","Book a Consultation","book-a-consultation","dr-book")}
+  </>;
+  return <header id="dr-top" ref={ref} onKeyDown={e=>{
+    if(e.key!=="Escape") return;
+    const menu=(e.target as Element).closest("details[open]");
+    if(menu){menu.removeAttribute("open");menu.querySelector("summary")?.focus();}
+  }}>
+    <div className="dr-row">
+      <a href="/" className="dr-logo"><img src="/assets/dra-nav-logo.webp" alt="DRA Tax & Financial Solutions home" /></a>
+      <nav className="dr-wide" aria-label="Main navigation">{links}</nav>
+      <details className="dr-small">
+        <summary aria-label="Navigation menu">☰</summary>
+        <nav className="dr-panel" aria-label="Mobile navigation">{links}</nav>
+      </details>
+    </div>
+  </header>;
+}
+
+const drStyle = `
+html body header#dr-top{background:#08182b!important;color:#f8f5ee;position:sticky!important;top:0;z-index:1000;border-bottom:1px solid #d8b574;width:100%;padding:0;height:auto;display:block}
+#dr-top .dr-row{display:flex;align-items:center;justify-content:space-between;max-width:1480px;width:92%;margin:auto;height:94px}
+#dr-top .dr-logo img{display:block;width:auto;height:82px;max-height:none}
+#dr-top nav.dr-wide{display:flex;align-items:center;justify-content:space-between;gap:16px;width:75%;position:static;background:none;padding:0}
+#dr-top :is(a,summary){display:flex;align-items:center;justify-content:center;cursor:pointer;font:600 clamp(14px,1.07vw,17px)/1.4 Manrope,Arial,sans-serif;color:#f8f5ee;text-decoration:none;white-space:nowrap;letter-spacing:0;text-transform:none;list-style:none;padding:0;background:none;border:0;margin:0}
+#dr-top details{position:relative;margin:0;padding:0;background:none;border:0;box-shadow:none}
+#dr-top summary::-webkit-details-marker{display:none}
+#dr-top summary::before,#dr-top a::after{display:none}
+#dr-top .dr-services>summary::after{content:"";display:block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 10px;position:static}
+#dr-top .dr-services[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+#dr-top :is(a,summary):is(:hover,:focus-visible,[aria-current],.selected){color:#edca87}
+#dr-top .dr-wide>:is(a[aria-current],details:has(.selected)){box-shadow:0 2px #edca87;padding:7px 0}
+#dr-top a.dr-book,body #main .hero-actions a.dr-primary{background:#e6bf7e!important;color:#08182b!important;border:1px solid #e6bf7e!important;border-radius:7px;padding:12px 18px;text-decoration:none;font-weight:700}
+#dr-top a.dr-book:hover,body #main .hero-actions a.dr-primary:hover{background:#f6d69e!important}
+#dr-top .dr-panel{position:absolute;top:calc(100% + 13px);left:-18px;width:235px;padding:9px;background:#08182b;border:1px solid #bb995e;border-radius:8px;box-shadow:0 10px 24px #0003}
+#dr-top .dr-panel :is(a,summary){justify-content:flex-start;padding:12px;min-height:44px}
+#dr-top .dr-small{display:none}
+body #main .hero-actions a.dr-alt{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #fff!important;background:transparent!important;color:white!important;text-decoration:none;border-radius:7px;font-weight:600;padding:12px 18px}
+body #main .hero-actions .dr-alt:hover{background:#fff!important;color:#08182b!important}
+body #main .hero-actions a:is(.dr-alt,.dr-primary){box-sizing:border-box;height:48px;font-size:15px;line-height:1.2}
+body #main section.value-strip{position:relative!important;z-index:3;background:#f8f2e7!important;border:0!important;overflow:visible!important;box-shadow:none!important;padding:15px 0 22px!important}
+body #main section.value-strip:before,body #main section.value-strip:after{display:none!important}
+#main .value-strip .dr-wave{position:absolute;bottom:calc(100% - 1px);width:100%;height:clamp(38px,5vw,85px);left:0;display:block;pointer-events:none}
+@media(max-width:1050px){
+ #dr-top nav.dr-wide{display:none}
+ #dr-top .dr-row{height:72px;justify-content:center;position:relative}
+ #dr-top .dr-logo img{height:62px}
+ #dr-top details.dr-small{display:block;position:absolute;right:0}
+ #dr-top .dr-small>summary{color:#e6bf7e;font-size:23px;width:44px;height:44px}
+ #dr-top .dr-small>nav{left:auto;right:0;width:min(315px,92vw);max-height:calc(100dvh - 90px);overflow:auto;display:block}
+ #dr-top .dr-services .dr-panel{position:static;width:auto;border:0;border-left:1px solid #bb995e;border-radius:0;padding:0 0 0 8px;margin-left:14px;box-shadow:none}
+ #dr-top .dr-small a.dr-book{justify-content:center;margin-top:6px}
+}
+@media(max-width:699px){
+ body #main .hero-actions a:is(.dr-alt,.dr-primary){padding:8px 10px;font-size:clamp(12px,3.3vw,14px);height:44px;white-space:nowrap}
+ body #main .hero-actions{gap:8px;flex-wrap:wrap;padding-bottom:16px}
+ #main .value-strip .dr-wave{height:22px}
+ body #main section.value-strip{padding:9px 0 15px!important}
+}
+`;
+
+function homePresentation(html:string){
+  return html.replace(/<div class="hero-actions">[\s\S]*?<\/div>/,
+    '<div class="hero-actions"><a class="button dr-primary" href="/book-a-consultation">Book a Consultation</a><a class="button dr-alt" href="#services">Explore Our Services</a></div>')
+    .replace(/<section class="value-strip"[^>]*>/, '$&<svg class="dr-wave" aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 70 C400 -99 810 175 1440 8 V85 H0Z" fill="#f8f2e7"/><path d="M0 70 C400 -99 810 175 1440 8" fill="none" stroke="#c69b50" stroke-width="4"/></svg>');
 }
 
 const footerStyles = `/* Isolate the shared phone menu from interior-page details styles. */ @media (max-width:760px) { header.dra-header details.dra-mobile-nav { background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important; margin:0!important; padding:0!important; } header.dra-header details.dra-mobile-nav > summary.dra-mobile-menu { background:transparent!important; color:#d6b783!important; -webkit-tap-highlight-color:transparent; } header.dra-header details.dra-mobile-nav > .dra-mobile-nav-links { background:#001b3d!important; } header.dra-header .dra-mobile-nav-links > a { color:#fbf9f5!important; background-color:transparent!important; } header.dra-header .dra-mobile-nav-links > a[aria-current="page"] { color:#d6b783!important; border-bottom-color:#D6C08F!important; } }
@@ -868,9 +904,10 @@ export function DraPage({ name }: { name: string }) {
       <style>{motionStyles}</style>
       <DraHeader key={name} name={name} />
       <style>{footerStyles}</style>
+      <style>{drStyle}</style>
       <div
         dangerouslySetInnerHTML={{
-          __html: pages[name]!.html.replace(
+          __html: (name === "index" ? homePresentation(pages[name]!.html) : pages[name]!.html).replace(
             new RegExp('<header class="dra-header">.*?</header>', "is"),
             "",
           ).replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, ""),
