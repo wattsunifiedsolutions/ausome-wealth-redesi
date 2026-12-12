@@ -72,7 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Down Right Ausome Wealth — Credit Services, Tax Preparation and Tax Mentorship.",
+          "Down Right Ausome Wealth — Tax, Credit, and Financial Solutions in Buford, GA. Credit Repair, Tax Preparation and Tax Mentorship.",
       },
       { name: "author", content: "DRA Tax & Financial Solutions" },
       {
@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Down Right Ausome Wealth — Credit Services, Tax Preparation and Tax Mentorship.",
+          "Down Right Ausome Wealth — Tax, Credit, and Financial Solutions in Buford, GA. Credit Repair, Tax Preparation and Tax Mentorship.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

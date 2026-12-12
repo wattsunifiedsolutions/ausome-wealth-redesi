@@ -44,10 +44,10 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-export default {
+const SITEMAP_PATHS = [   "/",   "/credit-repair",   "/diy-credit-repair",   "/full-service-credit-repair",   "/tax-preparation",   "/tax-mentorship",   "/about",   "/contact",   "/book-a-consultation",   "/resources",   "/testimonials",   "/faq",   "/privacy-policy",   "/terms-of-service",   "/disclaimer", ];  const SITEMAP_XML = [   '<?xml version="1.0" encoding="UTF-8"?>',   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ]   .concat(     SITEMAP_PATHS.map(       (path) =>         "  <url><loc>https://downrightausomewealth.com" + path + "</loc></url>",     ),   )   .concat("</urlset>")   .join(String.fromCharCode(10));  export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      const handler = await getServerEntry();
+      if (new URL(request.url).pathname === "/sitemap.xml") {        return new Response(SITEMAP_XML, {          headers: { "content-type": "application/xml; charset=utf-8" },        });      }      const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
