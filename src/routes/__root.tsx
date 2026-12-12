@@ -11,7 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { reportVibeError } from "../lib/vibe-error-reporting";
 
-function NotFoundComponent() { return (<div><header style={{background:"#0a2a52",color:"#fff",padding:"16px 24px",display:"flex",flexWrap:"wrap",gap:"16px",alignItems:"center",justifyContent:"space-between"}}><a href="/" style={{color:"#fff",fontWeight:700,textDecoration:"none"}}>Down Right Ausome Wealth</a><nav style={{display:"flex",flexWrap:"wrap",gap:"16px"}}><a href="/" style={{color:"#fff"}}>Home</a><a href="/credit-repair" style={{color:"#fff"}}>Credit Repair</a><a href="/tax-preparation" style={{color:"#fff"}}>Tax Preparation</a><a href="/tax-mentorship" style={{color:"#fff"}}>Tax Mentorship</a><a href="/about" style={{color:"#fff"}}>About</a><a href="/contact" style={{color:"#fff"}}>Contact</a></nav></header><div className="flex min-h-screen items-center justify-center bg-background px-4">
+function NotFoundComponent() { return (<div><header style={{background:"#0a2a52",color:"#fff",padding:"16px 24px",display:"flex",flexWrap:"wrap",gap:"16px",alignItems:"center",justifyContent:"space-between"}}><a href="/" style={{color:"#fff",fontWeight:700,textDecoration:"none"}}>DRA Tax & Financial Solutions</a><nav style={{display:"flex",flexWrap:"wrap",gap:"16px"}}><a href="/" style={{color:"#fff"}}>Home</a><a href="/credit-repair" style={{color:"#fff"}}>Credit Repair</a><a href="/tax-preparation" style={{color:"#fff"}}>Tax Preparation</a><a href="/tax-mentorship" style={{color:"#fff"}}>Tax Mentorship</a><a href="/about" style={{color:"#fff"}}>About</a><a href="/contact" style={{color:"#fff"}}>Contact</a></nav></header><div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
@@ -68,22 +68,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Down Right Ausome Wealth" },
-      {
-        name: "description",
-        content:
-          "Down Right Ausome Wealth — Tax, Credit, and Financial Solutions in Buford, GA. Credit Repair, Tax Preparation and Tax Mentorship.",
-      },
+      { title: "DRA Tax & Financial Solutions" },
       { name: "author", content: "DRA Tax & Financial Solutions" },
-      {
-        property: "og:title",
-        content: "Down Right Ausome Wealth",
-      },
-      {
-        property: "og:description",
-        content:
-          "Down Right Ausome Wealth — Tax, Credit, and Financial Solutions in Buford, GA. Credit Repair, Tax Preparation and Tax Mentorship.",
-      },
+      { property: "og:site_name", content: "DRA Tax & Financial Solutions" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://downrightausomewealth.com/dra-share-27efa5.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
