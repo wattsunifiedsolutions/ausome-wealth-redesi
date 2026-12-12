@@ -51,6 +51,7 @@ function DraHeader({ name }: { name: string }) {
 }
 
 const drStyle = `
+html:has(#dr-top){scroll-padding-top:96px}
 html body header#dr-top{background:#08182b!important;color:#f8f5ee;position:sticky!important;top:0;z-index:1000;border-bottom:1px solid #d8b574;width:100%;padding:0;height:auto;display:block}
 #dr-top .dr-row{display:flex;align-items:center;justify-content:space-between;max-width:1480px;width:92%;margin:auto;height:94px}
 #dr-top .dr-logo img{display:block;width:auto;height:82px;max-height:none}
@@ -87,7 +88,9 @@ body #main section.value-strip:before,body #main section.value-strip:after{displ
 @media(max-width:699px){
  body #main .hero-actions a:is(.dr-alt,.dr-primary){padding:8px 10px;font-size:clamp(12px,3.3vw,14px);height:44px;white-space:nowrap}
  body #main .hero-actions{gap:8px;flex-wrap:wrap;padding-bottom:16px}
+ body #main .hero-actions a.dr-alt{color:#08182b!important;border-color:#08182b!important}
  #main .value-strip .dr-wave{height:22px}
+ body #main .value-strip .value-item{border-top:0!important}
  body #main section.value-strip{padding:9px 0 15px!important}
 }
 `;
