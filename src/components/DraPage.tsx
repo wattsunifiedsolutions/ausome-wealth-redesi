@@ -26,7 +26,7 @@ function DraHeader({ name }: { name: string }) {
       <div className="dr-panel">
         {link("tax-preparation","Tax Preparation","tax-services")}
         {link("credit-repair","Credit Repair")}
-        {link("resources","Financial Resources")}
+        {link("resources","Resources")}
       </div>
     </details>
     {link("tax-mentorship","Tax Mentorship")}
