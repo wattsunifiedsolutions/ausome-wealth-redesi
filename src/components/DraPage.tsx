@@ -96,6 +96,7 @@ body #main section.value-strip:before,body #main section.value-strip:after{displ
 `;
 
 function homePresentation(html:string){
+  html = html.replace(/<img[^>]*class="rb-photo"[^>]*>/i, tag => tag.replace(/loading="eager"/i, 'loading="lazy"').replace(/fetchpriority="high"/i, 'fetchpriority="low"'));
   return html.replace(/<div class="hero-actions">[\s\S]*?<\/div>/,
     '<div class="hero-actions"><a class="button dr-primary" href="/book-a-consultation">Book a Consultation</a><a class="button dr-alt" href="#services">Explore Our Services</a></div>')
     .replace(/<section class="value-strip"[^>]*>/, '$&<svg class="dr-wave" aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 70 C400 -99 810 175 1440 8 V85 H0Z" fill="#f8f2e7"/><path d="M0 70 C400 -99 810 175 1440 8" fill="none" stroke="#c69b50" stroke-width="4"/></svg>');
@@ -950,6 +951,10 @@ export function pageHead(name: string) {
       { name: "robots", content: "index, follow" }
     ],
     links: [
+      ...(name === "index" ? [
+        { rel: "preload", as: "image", type: "image/webp", href: "/assets/deneshia-hero-scene.webp", media: "(min-width: 700px)", fetchPriority: "high" as const },
+        { rel: "preload", as: "image", type: "image/webp", href: "/assets/deneshia-hero.webp", media: "(width < 700px)", fetchPriority: "high" as const },
+      ] : []),
       { rel: "stylesheet", href: pages[name]!.css },
       { rel: "canonical", href: "https://downrightausomewealth.com/" + (name === "index" ? "" : name === "credit-resources" ? "credit-services" : name === "tax-services" ? "tax-preparation" : name) },
     ],
