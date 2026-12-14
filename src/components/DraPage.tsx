@@ -938,7 +938,7 @@ export function pageHead(name: string) {
   };
   const topic = topics[name];
   const label = topic?.[0] ?? pages[name]!.title.replace(/&amp;/gi,"&").replace(/Down Right Ausome Wealth|DRA Tax & Financial Solutions/gi,"").replace(/^[\s|–—-]+|[\s|–—-]+$/g,"");
-  const title = name === "index" ? brand + " | Buford, GA" : label ? label + " | " + brand : brand;
+  const title = name === "payment" ? "Payment | Down Right Ausome Wealth" : name === "index" ? brand + " | Buford, GA" : label ? label + " | " + brand : brand;
   const description = topic ? brand + ". " + topic[1] : brand + " | " + label + ". View details and contact our team with questions.";
   return {
     meta: [
