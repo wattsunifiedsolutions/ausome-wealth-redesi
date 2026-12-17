@@ -31,6 +31,7 @@ function DraHeader({ name }: { name: string }) {
       </div>
     </details>
     {link("tax-mentorship","Tax Mentorship")}
+    {link("promotions","Promotions")}
     {link("about","About")}
     {link("contact","Contact")}
     {link("book-a-consultation","Book a Consultation","book-a-consultation","dr-book")}
