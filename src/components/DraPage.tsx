@@ -937,7 +937,7 @@ export function DraPage({ name }: { name: string }) {
       }}
     >
       <style>{motionStyles}</style>
-      <DraHeader key={name} name={name} />
+      {name !== "credit-checkout" && <DraHeader key={name} name={name} />}
       <style>{footerStyles}</style>
       <style>{drStyle}</style>
       <div
@@ -947,7 +947,7 @@ export function DraPage({ name }: { name: string }) {
             .replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, ""),
         }}
       />
-      <DraFooter />
+      {name !== "credit-checkout" && <DraFooter />}
     </div>
   );
 }
