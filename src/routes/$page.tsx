@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { DraPage, pageHead } from "../components/DraPage";
 import { pages } from "../content/dra-pages";
+import { installTaxRequestTracking } from "../lib/tax-request-tracking";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
@@ -44,5 +46,8 @@ export const Route = createFileRoute("/$page")({
 
 function Page() {
   const { name } = Route.useLoaderData();
+  useEffect(() => {
+    if (name === "tax-request") installTaxRequestTracking();
+  }, [name]);
   return <DraPage key={name} name={name} />;
 }
