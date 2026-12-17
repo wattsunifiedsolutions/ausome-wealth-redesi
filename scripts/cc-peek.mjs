@@ -1,0 +1,10 @@
+import fs from "fs";
+const src = fs.readFileSync("src/content/dra-pages.ts", "utf8");
+const i = src.indexOf('"credit-checkout": {');
+const seg = src.slice(i, i + 20000);
+const m = seg.match(/html:\s*("(?:[^"\\]|\\.)*")/);
+const html = JSON.parse(m[1]);
+const k = html.indexOf('class="cc-hero"');
+console.log(html.slice(k, k + 1100));
+console.log("---- logo plate count:", (html.match(/cc-logo-plate/g) || []).length);
+console.log("---- pill count:", (html.match(/cc-pill/g) || []).length);

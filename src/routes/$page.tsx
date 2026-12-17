@@ -3,6 +3,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { DraPage, pageHead } from "../components/DraPage";
 import { pages } from "../content/dra-pages";
 import { installTaxRequestTracking } from "../lib/tax-request-tracking";
+import { installCreditCheckout } from "../lib/credit-checkout";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
@@ -48,6 +49,7 @@ function Page() {
   const { name } = Route.useLoaderData();
   useEffect(() => {
     if (name === "tax-request") installTaxRequestTracking();
+    if (name === "credit-checkout") installCreditCheckout();
   }, [name]);
   return <DraPage key={name} name={name} />;
 }
