@@ -22,8 +22,9 @@ function DraHeader({ name }: { name: string }) {
   const links = <>
     {link("", "Home", "index")}
     <details className="dr-services">
-      <summary className={["tax-services","credit-repair","resources"].includes(name) ? "selected" : ""}>Services</summary>
+      <summary className={["services","tax-services","credit-repair","resources"].includes(name) ? "selected" : ""}>Services</summary>
       <div className="dr-panel">
+        {link("services","All Services")}
         {link("tax-preparation","Tax Preparation","tax-services")}
         {link("credit-repair","Credit Repair")}
         {link("resources","Resources")}
@@ -98,7 +99,7 @@ body #main section.value-strip:before,body #main section.value-strip:after{displ
 function homePresentation(html:string){
   html = html.replace(/<img[^>]*class="rb-photo"[^>]*>/i, tag => tag.replace(/loading="eager"/i, 'loading="lazy"').replace(/fetchpriority="high"/i, 'fetchpriority="low"'));
   return html.replace(/<div class="hero-actions">[\s\S]*?<\/div>/,
-    '<div class="hero-actions"><a class="button dr-primary" href="/book-a-consultation">Book a Consultation</a><a class="button dr-alt" href="#services">Explore Our Services</a></div>')
+    '<div class="hero-actions"><a class="button dr-primary" href="/book-a-consultation">Book a Consultation</a><a class="button dr-alt" href="/services">Explore Our Services</a></div>')
     .replace(/<section class="value-strip"[^>]*>/, '$&<svg class="dr-wave" aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 70 C400 -99 810 175 1440 8 V85 H0Z" fill="#f8f2e7"/><path d="M0 70 C400 -99 810 175 1440 8" fill="none" stroke="#c69b50" stroke-width="4"/></svg>');
 }
 
@@ -242,7 +243,7 @@ function DraFooter() {
           </a>
           <div className="dra-site-footer-links" role="navigation" aria-label="Footer navigation">
             <a href="/about">About</a>
-            <a href="/#services">Services</a>
+            <a href="/services">Services</a>
             <a href="/testimonials">Testimonials</a>
             <a href="/faq">FAQ</a>
             <a href="/contact">Contact</a>
@@ -925,6 +926,7 @@ export function DraPage({ name }: { name: string }) {
 export function pageHead(name: string) {
   const brand = "DRA Tax & Financial Solutions";
   const topics: Record<string, [string,string]> = {
+    services: ["Services","Explore tax preparation and credit services with Deneshia Renee in Buford, GA, and find the right support for your financial goals."],
     index: ["", "Explore tax preparation, credit repair and financial education with Deneshia Renee in Buford, GA. Find the service that fits your goals."],
     "tax-services": ["Tax Preparation","Review tax preparation services, pricing and planning support for filing your return in Buford, GA."],
     "credit-repair": ["Credit Repair","Learn how to review your credit report, dispute errors and build better credit habits with guidance from Deneshia Renee."],
