@@ -268,7 +268,6 @@ function DraFooter() {
           <div className="dra-site-footer-links" role="navigation" aria-label="Footer navigation">
             <a href="/about">About</a>
             <a href="/services">Services</a>
-            <a href="/testimonials">Testimonials</a>
             <a href="/faq">FAQ</a>
             <a href="/contact">Contact</a>
           </div>

@@ -85,9 +85,6 @@ function NotFoundComponent() {
           <a href="/resources" style={{ color: "#fff" }}>
             Resources
           </a>
-          <a href="/testimonials" style={{ color: "#fff" }}>
-            Testimonials
-          </a>
           <a href="/faq" style={{ color: "#fff" }}>
             FAQ
           </a>

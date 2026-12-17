@@ -18,6 +18,8 @@ export const Route = createFileRoute("/$page")({
       "credit-repair.html": "/credit-repair",
       "tax-preparation.html": "/tax-preparation",
       "home-page": "/",
+      testimonials: "/about#results",
+      "testimonials.html": "/about#results",
     };
     if (redirects[params.page])
       throw redirect({ href: redirects[params.page] + location.searchStr, statusCode: 301 });
@@ -50,6 +52,21 @@ function Page() {
   useEffect(() => {
     if (name === "tax-request") installTaxRequestTracking();
     if (name === "credit-checkout") installCreditCheckout();
+  }, [name]);
+
+  // Scroll to an in-page anchor after mount (e.g. /about#results).
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (!hash) return;
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(hash);
+      if (!target) return;
+      target.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      });
+    });
+    return () => cancelAnimationFrame(frame);
   }, [name]);
   return <DraPage key={name} name={name} />;
 }

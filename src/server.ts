@@ -55,7 +55,6 @@ const SITEMAP_PATHS = [
   "/contact",
   "/book-a-consultation",
   "/resources",
-  "/testimonials",
   "/faq",
   "/privacy-policy",
   "/terms-of-service",
