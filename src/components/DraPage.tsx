@@ -25,25 +25,10 @@ function DraHeader({ name }: { name: string }) {
   const links = (
     <>
       {link("", "Home", "index")}
-      <details className="dr-services">
-        <summary
-          className={
-            ["services", "tax-services", "credit-repair", "resources"].includes(name)
-              ? "selected"
-              : ""
-          }
-        >
-          Services
-        </summary>
-        <div className="dr-panel">
-          {link("services", "All Services")}
-          {link("tax-preparation", "Tax Preparation", "tax-services")}
-          {link("credit-repair", "Credit Repair")}
-          {link("resources", "Resources")}
-        </div>
-      </details>
-      {link("tax-mentorship", "Tax Mentorship")}
+      {link("services", "Services")}
+      {link("tax-mentorship", "Mentorship")}
       {link("promotions", "Promotions")}
+      {link("resources", "Resources")}
       {link("about", "About")}
       {link("contact", "Contact")}
       {link("book-a-consultation", "Book a Consultation", "book-a-consultation", "dr-book")}
