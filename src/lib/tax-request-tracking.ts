@@ -17,6 +17,28 @@ const FIELD = {
   dependents: "QtAQXfLG9t1Oo4kSTU1B",
 } as const;
 
+// The tax request form (and the Compare cards on the Tax page) pass a service
+// slug. Send the readable service name to the CRM so the 10K Plus tier is
+// recorded as "10K Plus" rather than the raw slug.
+const SERVICE_LABELS: Record<string, string> = {
+  personal: "Personal Tax Preparation",
+  student: "Student Tax Preparation",
+  business: "Business & Self-Employed Taxes",
+  amended: "Fix a Filed Return / Amended",
+  "10k-plus": "10K Plus",
+  "not-sure": "Not sure — help me choose",
+};
+
+// Readable service labels so the CRM shows the return tier, not the URL slug.
+const SERVICE_LABELS: Record<string, string> = {
+  personal: "Personal Tax Preparation",
+  student: "Student Tax Preparation",
+  business: "Business & Self-Employed Taxes",
+  amended: "Fix a Filed Return / Amended",
+  "10k-plus": "10K Plus",
+  "not-sure": "Not sure, help me choose",
+};
+
 const getTrackingSessionId = () => {
   try {
     const sid = document.cookie.match(/(?:^|;\s*)__vibe_sid=([0-9a-f-]{36})(?:;|$)/)?.[1];
@@ -128,7 +150,8 @@ const handleSubmit = async (event: Event) => {
   const taxYear = text("tax_year");
   const states = text("states");
   const dependents = text("dependents");
-  if (service) customFields[FIELD.service] = { value: service, label: "Service" };
+  if (service)
+    customFields[FIELD.service] = { value: SERVICE_LABELS[service] ?? service, label: "Service" };
   if (taxYear) customFields[FIELD.taxYear] = { value: taxYear, label: "Tax Year" };
   if (states) customFields[FIELD.states] = { value: states, label: "States" };
   if (incomeTypes.length)
