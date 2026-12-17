@@ -649,6 +649,12 @@ export function DraPage({ name }: { name: string }) {
         if (echo?.firstChild) {
           echo.firstChild.textContent = `Selected: ${card.dataset["service"]}, ${card.dataset["price"]}`;
         }
+        // Carry the chosen return into the tax request form's service preselect.
+        const start = page.querySelector<HTMLAnchorElement>("a[data-start-request]");
+        if (start) {
+          const slug = card.dataset["slug"] || "not-sure";
+          start.setAttribute("href", `/tax-request?service=${slug}`);
+        }
       }}
       onChange={(event) => {
         const input = event.target;
