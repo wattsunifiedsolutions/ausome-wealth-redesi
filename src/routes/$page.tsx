@@ -4,7 +4,7 @@ import { pages } from "../content/dra-pages";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
-    if (params.page === "credit-resources" || params.page === "tax-services") throw notFound(); if (params.page === "credit-services") throw redirect({ href: "/credit-repair" + location.searchStr, statusCode: 301 }); if (params.page === "book-an-appointment") throw redirect({ href: "/book-a-consultation" + location.searchStr, statusCode: 301 }); if (params.page === "faqs") throw redirect({ href: "/faq" + location.searchStr, statusCode: 301 }); if (params.page === "waitlist") throw redirect({ href: "https://waitlist.downrightausomewealth.com/" + location.searchStr, statusCode: 301 });
+    const redirects: Record<string, string> = { "credit-services": "/credit-repair", "book-an-appointment": "/book-a-consultation", faqs: "/faq", appointment: "/book-a-consultation", "tax-services": "/tax-preparation", "credit-resources": "/credit-repair", diy: "/diy-credit-repair", "credit-repair.html": "/credit-repair", "tax-preparation.html": "/tax-preparation", "home-page": "/" }; if (redirects[params.page]) throw redirect({ href: redirects[params.page] + location.searchStr, statusCode: 301 }); if (params.page === "waitlist") throw redirect({ href: "https://waitlist.downrightausomewealth.com/" + location.searchStr, statusCode: 301 });
     const publicPages: Record<string, string> = {
        
       "tax-preparation": "tax-services",
