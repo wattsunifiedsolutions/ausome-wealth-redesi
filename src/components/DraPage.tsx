@@ -635,7 +635,7 @@ export function DraPage({ name }: { name: string }) {
       className={name === "index" ? "dra-motion-page" : "dra-motion-page dra-mobile-interior"}
       onClick={(event) => {
         if (name !== "tax-services" || !(event.target instanceof Element)) return;
-        const card = event.target.closest<HTMLButtonElement>(".tp-price-card");
+        const card = event.target.closest<HTMLButtonElement>("button.tp-price-card");
         if (!card) return;
 
         const page = event.currentTarget;
