@@ -82,9 +82,7 @@ export function installCreditCheckout() {
   };
 
   frame.addEventListener("load", () => {
-    const key = cards.find((card) => card.classList.contains("is-selected"))?.dataset[
-      "package"
-    ];
+    const key = cards.find((card) => card.classList.contains("is-selected"))?.dataset["package"];
     if (isPackage(key)) announce(key);
   });
 
