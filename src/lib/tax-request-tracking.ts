@@ -26,16 +26,6 @@ const SERVICE_LABELS: Record<string, string> = {
   business: "Business & Self-Employed Taxes",
   amended: "Fix a Filed Return / Amended",
   "10k-plus": "10K Plus",
-  "not-sure": "Not sure — help me choose",
-};
-
-// Readable service labels so the CRM shows the return tier, not the URL slug.
-const SERVICE_LABELS: Record<string, string> = {
-  personal: "Personal Tax Preparation",
-  student: "Student Tax Preparation",
-  business: "Business & Self-Employed Taxes",
-  amended: "Fix a Filed Return / Amended",
-  "10k-plus": "10K Plus",
   "not-sure": "Not sure, help me choose",
 };
 
