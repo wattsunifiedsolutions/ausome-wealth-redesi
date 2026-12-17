@@ -149,28 +149,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "DRA Tax & Financial Solutions" },
       { property: "og:site_name", content: "DRA Tax & Financial Solutions" },
       { property: "og:type", content: "website" },
-      {
-        property: "og:image",
-        content: "https://downrightausomewealth.com/assets/deneshia-hero-scene.webp",
-      },
-      { property: "og:image:type", content: "image/webp" },
-      { property: "og:image:width", content: "1500" },
-      { property: "og:image:height", content: "500" },
-      {
-        property: "og:image:alt",
-        content:
-          "Deneshia Renee | DRA Tax & Financial Solutions | Tax Prep, Credit Restoration and Financial Education",
-      },
       { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:image",
-        content: "https://downrightausomewealth.com/assets/deneshia-hero-scene.webp",
-      },
-      {
-        name: "twitter:image:alt",
-        content:
-          "Deneshia Renee | DRA Tax & Financial Solutions | Tax Prep, Credit Restoration and Financial Education",
-      },
       { name: "robots", content: "index, follow" },
     ],
     links: [

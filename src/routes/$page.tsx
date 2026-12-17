@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
-import { DraPage, pageHead } from "../components/DraPage";
+import { DraPage } from "../components/DraPage";
+import { pageHead } from "../lib/page-head";
 import { pages } from "../content/dra-pages";
 import { installTaxRequestTracking } from "../lib/tax-request-tracking";
 import { installCreditCheckout } from "../lib/credit-checkout";
