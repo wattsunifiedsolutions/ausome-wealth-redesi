@@ -38,11 +38,11 @@ const SHARE_IMAGES: Record<string, ShareImage> = {
     height: 730,
   },
   about: {
-    file: "our-approach-feature.webp",
-    alt: "Deneshia Renee reviewing a financial plan with a client",
+    file: "meet-deneshia.webp",
+    alt: "Deneshia Renee, founder and CEO of DRA Tax & Financial Solutions",
     type: "image/webp",
-    width: 1040,
-    height: 693,
+    width: 750,
+    height: 983,
   },
   "tax-services": {
     file: "tax-standing-desktop.webp",
