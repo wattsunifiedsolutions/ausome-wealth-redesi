@@ -6,7 +6,7 @@ function DraHeader({ name }: { name: string }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const close = (e: Event) => {
-      ref.current?.querySelectorAll("details[open]").forEach(d => {
+      ref.current?.querySelectorAll("details[open]").forEach((d) => {
         if (!d.contains(e.target as Node)) d.removeAttribute("open");
       });
     };
@@ -17,39 +17,67 @@ function DraHeader({ name }: { name: string }) {
       document.removeEventListener("focusin", close);
     };
   }, []);
-  const link = (path:string, label:string, key=path, cls="") =>
-    <a className={cls} href={"/"+path} aria-current={name===key ? "page" : undefined}>{label}</a>;
-  const links = <>
-    {link("", "Home", "index")}
-    <details className="dr-services">
-      <summary className={["services","tax-services","credit-repair","resources"].includes(name) ? "selected" : ""}>Services</summary>
-      <div className="dr-panel">
-        {link("services","All Services")}
-        {link("tax-preparation","Tax Preparation","tax-services")}
-        {link("credit-repair","Credit Repair")}
-        {link("resources","Resources")}
-      </div>
-    </details>
-    {link("tax-mentorship","Tax Mentorship")}
-    {link("promotions","Promotions")}
-    {link("about","About")}
-    {link("contact","Contact")}
-    {link("book-a-consultation","Book a Consultation","book-a-consultation","dr-book")}
-  </>;
-  return <header id="dr-top" ref={ref} onKeyDown={e=>{
-    if(e.key!=="Escape") return;
-    const menu=(e.target as Element).closest("details[open]");
-    if(menu){menu.removeAttribute("open");menu.querySelector("summary")?.focus();}
-  }}>
-    <div className="dr-row">
-      <a href="/" className="dr-logo"><img src="/assets/dra-nav-logo.webp" alt="DRA Tax & Financial Solutions home" /></a>
-      <nav className="dr-wide" aria-label="Main navigation">{links}</nav>
-      <details className="dr-small">
-        <summary aria-label="Navigation menu">☰</summary>
-        <nav className="dr-panel" aria-label="Mobile navigation">{links}</nav>
+  const link = (path: string, label: string, key = path, cls = "") => (
+    <a className={cls} href={"/" + path} aria-current={name === key ? "page" : undefined}>
+      {label}
+    </a>
+  );
+  const links = (
+    <>
+      {link("", "Home", "index")}
+      <details className="dr-services">
+        <summary
+          className={
+            ["services", "tax-services", "credit-repair", "resources"].includes(name)
+              ? "selected"
+              : ""
+          }
+        >
+          Services
+        </summary>
+        <div className="dr-panel">
+          {link("services", "All Services")}
+          {link("tax-preparation", "Tax Preparation", "tax-services")}
+          {link("credit-repair", "Credit Repair")}
+          {link("resources", "Resources")}
+        </div>
       </details>
-    </div>
-  </header>;
+      {link("tax-mentorship", "Tax Mentorship")}
+      {link("promotions", "Promotions")}
+      {link("about", "About")}
+      {link("contact", "Contact")}
+      {link("book-a-consultation", "Book a Consultation", "book-a-consultation", "dr-book")}
+    </>
+  );
+  return (
+    <header
+      id="dr-top"
+      ref={ref}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape") return;
+        const menu = (e.target as Element).closest("details[open]");
+        if (menu) {
+          menu.removeAttribute("open");
+          menu.querySelector("summary")?.focus();
+        }
+      }}
+    >
+      <div className="dr-row">
+        <a href="/" className="dr-logo">
+          <img src="/assets/dra-nav-logo.webp" alt="DRA Tax & Financial Solutions home" />
+        </a>
+        <nav className="dr-wide" aria-label="Main navigation">
+          {links}
+        </nav>
+        <details className="dr-small">
+          <summary aria-label="Navigation menu">☰</summary>
+          <nav className="dr-panel" aria-label="Mobile navigation">
+            {links}
+          </nav>
+        </details>
+      </div>
+    </header>
+  );
 }
 
 const drStyle = `
@@ -97,11 +125,21 @@ body #main section.value-strip:before,body #main section.value-strip:after{displ
 }
 `;
 
-function homePresentation(html:string){
-  html = html.replace(/<img[^>]*class="rb-photo"[^>]*>/i, tag => tag.replace(/loading="eager"/i, 'loading="lazy"').replace(/fetchpriority="high"/i, 'fetchpriority="low"'));
-  return html.replace(/<div class="hero-actions">[\s\S]*?<\/div>/,
-    '<div class="hero-actions"><a class="button dr-primary" href="/book-a-consultation">Book a Consultation</a><a class="button dr-alt" href="/services">Explore Our Services</a></div>')
-    .replace(/<section class="value-strip"[^>]*>/, '$&<svg class="dr-wave" aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 70 C400 -99 810 175 1440 8 V85 H0Z" fill="#f8f2e7"/><path d="M0 70 C400 -99 810 175 1440 8" fill="none" stroke="#c69b50" stroke-width="4"/></svg>');
+function homePresentation(html: string) {
+  html = html.replace(/<img[^>]*class="rb-photo"[^>]*>/i, (tag) =>
+    tag
+      .replace(/loading="eager"/i, 'loading="lazy"')
+      .replace(/fetchpriority="high"/i, 'fetchpriority="low"'),
+  );
+  return html
+    .replace(
+      /<div class="hero-actions">[\s\S]*?<\/div>/,
+      '<div class="hero-actions"><a class="button dr-primary" href="/book-a-consultation">Book a Consultation</a><a class="button dr-alt" href="/services">Explore Our Services</a></div>',
+    )
+    .replace(
+      /<section class="value-strip"[^>]*>/,
+      '$&<svg class="dr-wave" aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 70 C400 -99 810 175 1440 8 V85 H0Z" fill="#f8f2e7"/><path d="M0 70 C400 -99 810 175 1440 8" fill="none" stroke="#c69b50" stroke-width="4"/></svg>',
+    );
 }
 
 const footerStyles = `/* Isolate the shared phone menu from interior-page details styles. */ @media (max-width:760px) { header.dra-header details.dra-mobile-nav { background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important; margin:0!important; padding:0!important; } header.dra-header details.dra-mobile-nav > summary.dra-mobile-menu { background:transparent!important; color:#d6b783!important; -webkit-tap-highlight-color:transparent; } header.dra-header details.dra-mobile-nav > .dra-mobile-nav-links { background:#001b3d!important; } header.dra-header .dra-mobile-nav-links > a { color:#fbf9f5!important; background-color:transparent!important; } header.dra-header .dra-mobile-nav-links > a[aria-current="page"] { color:#d6b783!important; border-bottom-color:#D6C08F!important; } }
@@ -913,10 +951,9 @@ export function DraPage({ name }: { name: string }) {
       <style>{drStyle}</style>
       <div
         dangerouslySetInnerHTML={{
-          __html: (name === "index" ? homePresentation(pages[name]!.html) : pages[name]!.html).replace(
-            new RegExp('<header class="dra-header">.*?</header>', "is"),
-            "",
-          ).replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, ""),
+          __html: (name === "index" ? homePresentation(pages[name]!.html) : pages[name]!.html)
+            .replace(new RegExp('<header class="dra-header">.*?</header>', "is"), "")
+            .replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, ""),
         }}
       />
       <DraFooter />
@@ -926,23 +963,69 @@ export function DraPage({ name }: { name: string }) {
 
 export function pageHead(name: string) {
   const brand = "DRA Tax & Financial Solutions";
-  const topics: Record<string, [string,string]> = {
-    services: ["Services","Explore tax preparation and credit services with Deneshia Renee in Buford, GA, and find the right support for your financial goals."],
-    index: ["", "Explore tax preparation, credit repair and financial education with Deneshia Renee in Buford, GA. Find the service that fits your goals."],
-    "tax-services": ["Tax Preparation","Review tax preparation services, pricing and planning support for filing your return in Buford, GA."],
-    "credit-repair": ["Credit Repair","Learn how to review your credit report, dispute errors and build better credit habits with guidance from Deneshia Renee."],
-    "tax-mentorship": ["Tax Mentorship","Explore one on one mentorship, professional tax software and launch support for aspiring tax professionals."],
-    "book-a-consultation": ["Book a Consultation","Schedule a 30 minute Financial Blueprint Review to discuss tax preparation, credit questions and your next financial step."],
-    about: ["About Deneshia Renee","Meet Deneshia Renee and learn how she helps individuals and families in Buford, GA, with taxes, credit and financial education."],
-    contact: ["Contact","Find the phone number, email and Buford, GA office address, or book a consultation with Deneshia Renee."],
-    resources: ["Digital Resources","Browse digital guides and tools for reviewing your credit, preparing to buy a home and planning your next steps."],
-    testimonials: ["Client Testimonials","Read what clients share about their experience working with Deneshia Renee and her team."],
-    faq: ["Frequently Asked Questions","Find answers to common questions about services and how to get started."]
+  const topics: Record<string, [string, string]> = {
+    services: [
+      "Services",
+      "Explore tax preparation and credit services with Deneshia Renee in Buford, GA, and find the right support for your financial goals.",
+    ],
+    index: [
+      "",
+      "Explore tax preparation, credit repair and financial education with Deneshia Renee in Buford, GA. Find the service that fits your goals.",
+    ],
+    "tax-services": [
+      "Tax Preparation",
+      "Review tax preparation services, pricing and planning support for filing your return in Buford, GA.",
+    ],
+    "credit-repair": [
+      "Credit Repair",
+      "Learn how to review your credit report, dispute errors and build better credit habits with guidance from Deneshia Renee.",
+    ],
+    "tax-mentorship": [
+      "Tax Mentorship",
+      "Explore one on one mentorship, professional tax software and launch support for aspiring tax professionals.",
+    ],
+    "book-a-consultation": [
+      "Book a Consultation",
+      "Schedule a 30 minute Financial Blueprint Review to discuss tax preparation, credit questions and your next financial step.",
+    ],
+    about: [
+      "About Deneshia Renee",
+      "Meet Deneshia Renee and learn how she helps individuals and families in Buford, GA, with taxes, credit and financial education.",
+    ],
+    contact: [
+      "Contact",
+      "Find the phone number, email and Buford, GA office address, or book a consultation with Deneshia Renee.",
+    ],
+    resources: [
+      "Digital Resources",
+      "Browse digital guides and tools for reviewing your credit, preparing to buy a home and planning your next steps.",
+    ],
+    testimonials: [
+      "Client Testimonials",
+      "Read what clients share about their experience working with Deneshia Renee and her team.",
+    ],
+    faq: [
+      "Frequently Asked Questions",
+      "Find answers to common questions about services and how to get started.",
+    ],
   };
   const topic = topics[name];
-  const label = topic?.[0] ?? pages[name]!.title.replace(/&amp;/gi,"&").replace(/Down Right Ausome Wealth|DRA Tax & Financial Solutions/gi,"").replace(/^[\s|–—-]+|[\s|–—-]+$/g,"");
-  const title = name === "payment" ? "Payment | Down Right Ausome Wealth" : name === "index" ? brand + " | Buford, GA" : label ? label + " | " + brand : brand;
-  const description = topic ? brand + ". " + topic[1] : brand + " | " + label + ". View details and contact our team with questions.";
+  const label =
+    topic?.[0] ??
+    pages[name]!.title.replace(/&amp;/gi, "&")
+      .replace(/Down Right Ausome Wealth|DRA Tax & Financial Solutions/gi, "")
+      .replace(/^[\s|–—-]+|[\s|–—-]+$/g, "");
+  const title =
+    name === "payment"
+      ? "Payment | Down Right Ausome Wealth"
+      : name === "index"
+        ? brand + " | Buford, GA"
+        : label
+          ? label + " | " + brand
+          : brand;
+  const description = topic
+    ? brand + ". " + topic[1]
+    : brand + " | " + label + ". View details and contact our team with questions.";
   return {
     meta: [
       { title },
@@ -951,15 +1034,42 @@ export function pageHead(name: string) {
       { property: "og:description", content: description },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "robots", content: "index, follow" }
+      { name: "robots", content: "index, follow" },
     ],
     links: [
-      ...(name === "index" ? [
-        { rel: "preload", as: "image", type: "image/webp", href: "/assets/deneshia-hero-scene.webp", media: "(min-width: 700px)", fetchPriority: "high" as const },
-        { rel: "preload", as: "image", type: "image/webp", href: "/assets/deneshia-hero.webp", media: "(width < 700px)", fetchPriority: "high" as const },
-      ] : []),
+      ...(name === "index"
+        ? [
+            {
+              rel: "preload",
+              as: "image",
+              type: "image/webp",
+              href: "/assets/deneshia-hero-scene.webp",
+              media: "(min-width: 700px)",
+              fetchPriority: "high" as const,
+            },
+            {
+              rel: "preload",
+              as: "image",
+              type: "image/webp",
+              href: "/assets/deneshia-hero.webp",
+              media: "(width < 700px)",
+              fetchPriority: "high" as const,
+            },
+          ]
+        : []),
       { rel: "stylesheet", href: pages[name]!.css },
-      { rel: "canonical", href: "https://downrightausomewealth.com/" + (name === "index" ? "" : name === "credit-resources" ? "credit-services" : name === "tax-services" ? "tax-preparation" : name) },
+      {
+        rel: "canonical",
+        href:
+          "https://downrightausomewealth.com/" +
+          (name === "index"
+            ? ""
+            : name === "credit-resources"
+              ? "credit-services"
+              : name === "tax-services"
+                ? "tax-preparation"
+                : name),
+      },
     ],
   };
 }
