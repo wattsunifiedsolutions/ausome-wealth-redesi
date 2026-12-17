@@ -394,7 +394,7 @@ const motionStyles = `
 export function DraPage({ name }: { name: string }) {
   const pageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (name !== "full-service-credit-repair") return;
+    if (name !== "full-service-credit-repair" && name !== "credit-repair") return;
     const root = pageRef.current;
     if (!root) return;
     const scrollToCalendar = (event: Event) => {
