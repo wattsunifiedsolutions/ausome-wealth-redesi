@@ -814,7 +814,7 @@ export function DraPage({ name }: { name: string }) {
         // settles. This is independent of the button-disable below so a
         // rapid double-submit (e.g. Enter while focused on the button) cannot
         // create a second CRM contact.
-        let cbStatus = form.querySelector<HTMLElement>("#diy-cb-status");
+        let cbStatus = form.querySelector<HTMLElement>("#diy-cb-status, #consultation-contact-status");
         if (form.id === "waitlist-form" && !cbStatus) {
           const status = document.createElement("p");
           status.id = "diy-cb-status";
@@ -823,8 +823,8 @@ export function DraPage({ name }: { name: string }) {
           form.append(status);
           cbStatus = status;
         }
-        const cbBtn = form.querySelector<HTMLButtonElement>("#diy-cb-submit");
-        if (formIdAttr === "diy-callback") {
+        const cbBtn = form.querySelector<HTMLButtonElement>("#diy-cb-submit, #consultation-contact-submit"); const isCallback = formIdAttr === "diy-callback" || formIdAttr === "consultation-contact";
+        if (isCallback) {
           if (form.dataset["diySubmitting"] === "1") {
             event.stopPropagation();
             return;
@@ -894,12 +894,12 @@ export function DraPage({ name }: { name: string }) {
                 ? "Your request was sent. Please contact us if you do not hear back."
                 : "We could not send your request. Please try again.";
             }
-            if (formIdAttr === "diy-callback") {
+            if (isCallback) {
               if (delivered) {
                 if (cbStatus) {
                   cbStatus.hidden = false;
                   cbStatus.textContent =
-                    "Thank you! Your callback request has been received. We\u2019ll contact you about your DIY Credit Repair Kit.";
+                    formIdAttr === "consultation-contact" ? "Thank you. Your contact request was sent. DRA will follow up with you. If you do not hear back, please call 470-516-1141." : "Thank you! Your callback request has been received. We\u2019ll contact you about your DIY Credit Repair Kit.";
                   cbStatus.className = "diy-cb-status diy-cb-success";
                 }
                 form.reset();
@@ -912,21 +912,21 @@ export function DraPage({ name }: { name: string }) {
             }
             // Generic notice for other forms
             const notice = event.currentTarget.querySelector<HTMLElement>("#preview-notice");
-            if (notice && formIdAttr !== "diy-callback" && delivered) {
+            if (notice && !isCallback && delivered) {
               notice.style.display = "block";
               notice.scrollIntoView({ behavior: "smooth", block: "center" });
             }
           } catch {
             // no-cors fetch no longer throws on a successful cross-origin
             // delivery; this only runs on a true network-level failure.
-            if (formIdAttr === "diy-callback" && cbStatus) {
+            if (isCallback && cbStatus) {
               cbStatus.hidden = false;
               cbStatus.textContent =
                 "We couldn\u2019t confirm your request right now. Please try again or call us at 470-516-1141.";
               cbStatus.className = "diy-cb-status diy-cb-error";
             }
           } finally {
-            if (formIdAttr === "diy-callback") {
+            if (isCallback) {
               form.dataset["diySubmitting"] = "";
               if (cbBtn) cbBtn.disabled = false;
             }
