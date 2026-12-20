@@ -415,7 +415,7 @@ const motionStyles = `
 `;
 
 export function DraPage({ name }: { name: string }) {
-  const pageRef = useRef<HTMLDivElement>(null); const [checkoutPackage, setCheckoutPackage] = useState<string | null>(null); useEffect(() => { if (name !== "credit-checkout") return; const plan = new URLSearchParams(window.location.search).get("plan"); setCheckoutPackage(plan === "prestige" ? "prestige" : plan === "legacy-elite" ? "legacy" : plan === "alliance-partner" ? "alliance" : null); }, [name]);
+  const pageRef = useRef<HTMLDivElement>(null); const [checkoutPackage, setCheckoutPackage] = useState<string | null>(null); useEffect(() => { if (name !== "credit-checkout") return; const plan = new URLSearchParams(window.location.search).get("plan") || new URLSearchParams(window.location.search).get("package"); setCheckoutPackage(plan === "prestige" ? "prestige" : (plan === "legacy-elite" || plan === "legacy") ? "legacy" : (plan === "alliance-partner" || plan === "alliance") ? "alliance" : null); }, [name]);
   useEffect(() => {
     if (name !== "full-service-credit-repair" && name !== "credit-repair") return;
     const root = pageRef.current;
