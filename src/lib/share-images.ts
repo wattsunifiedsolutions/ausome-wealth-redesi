@@ -52,15 +52,15 @@ const SHARE_IMAGES: Record<string, ShareImage> = {
     height: 533,
   },
   "thank-you": {
-    file: "logo.jpg",
-    alt: "DRA Tax & Financial Solutions logo",
-    type: "image/jpeg",
-    width: 1206,
-    height: 589,
+    file: "our-approach-feature.webp",
+    alt: "Your credit, your control checklist from DRA ",
+    type: "image/webp",
+    width: 1040,
+    height: 693,
   },
   "privacy-policy": {
     file: "video-poster.jpg",
-    alt: "DRA Tax & Financial Solutions brand image",
+    alt: "Deneshia Renee of DRA Tax & Financial Solutions",
     type: "image/jpeg",
     width: 1188,
     height: 628,
@@ -170,11 +170,12 @@ const SHARE_IMAGES: Record<string, ShareImage> = {
     width: 1920,
     height: 1080,
   },
+"credit-onboarding": { file: "audience-credit.webp", alt: "DRA credit onboarding welcome", type: "image/webp", width: 900, height: 600 },
 };
 
 /** Share image for a page name, falling back to the home hero. */
 export function shareImageFor(name: string): ShareImage {
-  return SHARE_IMAGES[name] ?? SHARE_IMAGES["index"]!;
+  return SHARE_IMAGES[name] ?? SHARE_IMAGES[name === "tax-preparation" ? "tax-services" : "index"]!;
 }
 
 /** Absolute URL for the page's share image. */
