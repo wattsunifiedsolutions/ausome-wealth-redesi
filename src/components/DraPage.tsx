@@ -957,7 +957,7 @@ export function DraPage({ name }: { name: string }) {
       <style>{motionStyles}</style>
       {name !== "credit-checkout" && <DraHeader key={name} name={name} />}
       <style>{footerStyles}</style>
-      <style>{drStyle}</style>
+      <style>{drStyle}</style>{name!=="contact"&&<style>{"a[href^='tel:']{display:none!important}"}</style>}
       <div
         dangerouslySetInnerHTML={{
           __html: (name === "index" ? homePresentation(pages[name]!.html) : pages[name]!.html).replace('src="https://funnel.downrightausomewealth.com/payment-page"', checkoutPackage && name === "credit-checkout" ? 'src="https://funnel.downrightausomewealth.com/payment-page?package=' + checkoutPackage + '"' : 'src="https://funnel.downrightausomewealth.com/payment-page"')
