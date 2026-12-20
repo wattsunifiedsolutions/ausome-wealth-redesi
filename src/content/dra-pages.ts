@@ -1,7 +1,5 @@
 /* Migrated from the saved DRA Sites design. Trusted, editable page markup. */
-const promotionOffers: Array<
-  
-];
+const promotionOffers: Array<any> = [];
 export const pages: Record<string, { title: string; html: string; css: string }> = {
   "tax-request": {
     title: "Tax Request | DRA Tax & Financial Solutions",
