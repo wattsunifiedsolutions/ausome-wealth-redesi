@@ -51,7 +51,7 @@ const SHARE_IMAGES: Record<string, ShareImage> = {
     width: 1600,
     height: 533,
   },
-  "thank-you": {
+  "tax-preparation": { file: "tax-standing-mobile.webp", alt: "Deneshia Renee of DRA Tax & Financial Solutions in her office", type: "image/webp", width: 780, height: 520 }, "thank-you": {
     file: "our-approach-feature.webp",
     alt: "Your credit, your control checklist from DRA ",
     type: "image/webp",
