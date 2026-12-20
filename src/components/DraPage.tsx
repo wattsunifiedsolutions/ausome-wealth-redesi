@@ -415,7 +415,7 @@ const motionStyles = `
 `;
 
 export function DraPage({ name }: { name: string }) {
-  const pageRef = useRef<HTMLDivElement>(null);  useEffect(() => {    if (name !== "credit-checkout") return;    const params = new URLSearchParams(window.location.search);    const plan = params.get("plan");    const packageKey = plan === "prestige" ? "prestige" : plan === "legacy-elite" ? "legacy" : plan === "alliance-partner" ? "alliance" : null;    const frame = pageRef.current?.querySelector<HTMLIFrameElement>("#cc-checkout");    if (!frame || !packageKey) return;    const destination = new URL(frame.src);    destination.searchParams.set("package", packageKey);    if (frame.src !== destination.href) frame.src = destination.href;  }, [name]);
+  const pageRef = useRef<HTMLDivElement>(null); const [checkoutPackage, setCheckoutPackage] = useState<string | null>(null); useEffect(() => { if (name !== "credit-checkout") return; const plan = new URLSearchParams(window.location.search).get("plan"); setCheckoutPackage(plan === "prestige" ? "prestige" : plan === "legacy-elite" ? "legacy" : plan === "alliance-partner" ? "alliance" : null); }, [name]);
   useEffect(() => {
     if (name !== "full-service-credit-repair" && name !== "credit-repair") return;
     const root = pageRef.current;
@@ -960,7 +960,7 @@ export function DraPage({ name }: { name: string }) {
       <style>{drStyle}</style>
       <div
         dangerouslySetInnerHTML={{
-          __html: (name === "index" ? homePresentation(pages[name]!.html) : pages[name]!.html)
+          __html: (name === "index" ? homePresentation(pages[name]!.html) : pages[name]!.html).replace('src="https://funnel.downrightausomewealth.com/payment-page"', checkoutPackage && name === "credit-checkout" ? 'src="https://funnel.downrightausomewealth.com/payment-page?package=' + checkoutPackage + '"' : 'src="https://funnel.downrightausomewealth.com/payment-page"')
             .replace(new RegExp('<header class="dra-header">.*?</header>', "is"), "")
             .replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, ""),
         }}
