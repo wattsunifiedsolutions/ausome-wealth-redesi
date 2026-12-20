@@ -202,3 +202,104 @@ pages["credit-onboarding"] = {
   css: "/styles.css",
   html: `<main id="main" class="co-page"><style>html:has(#main.co-page),body:has(#main.co-page){margin:0!important;padding:0!important;height:100%!important;overflow:hidden!important;background:#f7f1e3}#main.co-page{display:block;width:100%;max-width:none;min-height:0;margin:0;padding:0;border:0;background:#f7f1e3;height:100dvh;overflow:hidden}#main.co-page .co-frame{display:block;width:100%;height:100dvh;min-height:100dvh;margin:0;padding:0;border:0;background:#f7f1e3}</style><iframe id="co-onboarding" class="co-frame" src="https://funnel.downrightausomewealth.com/draft-onboarding-form" title="Step 2 Onboarding" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe></main>`,
 };
+
+
+// Keep filing-choice styling scoped to the tax preparation page markup.
+if (pages["tax-preparation"]) {
+  pages["tax-preparation"].html = pages["tax-preparation"].html.replace("</main>", `<style>
+
+/* DRA Tax Preparation: streamlined filing choices (scoped to this page). */
+#main.tax-prep-page section.tp-filing-strip {
+  background:#0b192e!important;
+  padding:18px 24px!important;
+  border-top:1px solid #d6b783!important;
+  border-bottom:1px solid #d6b783!important;
+}
+#main.tax-prep-page section.tp-filing-strip .tp-filing-inner {
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:16px 24px;
+  max-width:1180px;
+  margin:0 auto!important;
+}
+#main.tax-prep-page section.tp-filing-strip .tp-filing-title {
+  color:#f4f0e9!important;
+  font-size:22px!important;
+  font-weight:600!important;
+  text-align:left;
+  white-space:normal!important;
+  margin:0!important;
+}
+#main.tax-prep-page section.tp-filing-strip .tp-filing-choices {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:0!important;
+  align-items:stretch;
+}
+#main.tax-prep-page section.tp-filing-strip .tp-filing-card {
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+  align-items:stretch!important;
+}
+#main.tax-prep-page section.tp-filing-strip .tp-filing-card-links {
+  display:flex!important;
+  margin:0!important;
+  flex:1;
+}
+#main.tax-prep-page section.tp-filing-strip .tp-filing-card-links a {
+  display:flex!important;
+  flex:1;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-height:48px;
+  box-sizing:border-box;
+  padding:10px 14px!important;
+  border:1px solid rgba(214,183,131,.68)!important;
+  border-radius:5px!important;
+  background:transparent!important;
+  color:#f4f0e9!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  line-height:1.3;
+  white-space:normal!important;
+  text-decoration:none!important;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+#main.tax-prep-page section.tp-filing-strip .tp-filing-card-links a:hover,
+#main.tax-prep-page section.tp-filing-strip .tp-filing-card-links a:focus-visible {
+  background:#d6b783!important;
+  border-color:#d6b783!important;
+  color:#0b192e!important;
+}
+#main.tax-prep-page section.tp-filing-strip .tp-filing-help-line {margin:0!important;}
+#main.tax-prep-page section.tp-filing-strip .tp-filing-help-line a {
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:8px 0!important;
+  color:#d6b783!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  text-decoration:underline!important;
+  text-underline-offset:4px;
+}
+#main.tax-prep-page section.tp-filing-strip a:focus-visible {outline:2px solid #f4f0e9!important;outline-offset:3px;}
+@media(max-width:900px) {
+  #main.tax-prep-page section.tp-filing-strip .tp-filing-inner {grid-template-columns:1fr; gap:12px;}
+  #main.tax-prep-page section.tp-filing-strip .tp-filing-title {text-align:center;}
+  #main.tax-prep-page section.tp-filing-strip .tp-filing-help-line {text-align:center;}
+}
+@media(max-width:560px) {
+  #main.tax-prep-page section.tp-filing-strip {padding:20px 18px!important;}
+  #main.tax-prep-page section.tp-filing-strip .tp-filing-choices {grid-template-columns:1fr;gap:8px;}
+}
+</style></main>`);
+}
