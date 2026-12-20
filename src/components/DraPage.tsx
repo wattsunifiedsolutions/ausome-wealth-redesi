@@ -814,7 +814,9 @@ export function DraPage({ name }: { name: string }) {
         // settles. This is independent of the button-disable below so a
         // rapid double-submit (e.g. Enter while focused on the button) cannot
         // create a second CRM contact.
-        let cbStatus = form.querySelector<HTMLElement>("#diy-cb-status, #consultation-contact-status, #general-contact-status");
+        let cbStatus = form.querySelector<HTMLElement>(
+          "#diy-cb-status, #consultation-contact-status, #general-contact-status",
+        );
         if (form.id === "waitlist-form" && !cbStatus) {
           const status = document.createElement("p");
           status.id = "diy-cb-status";
@@ -823,7 +825,13 @@ export function DraPage({ name }: { name: string }) {
           form.append(status);
           cbStatus = status;
         }
-        const cbBtn = form.querySelector<HTMLButtonElement>("#diy-cb-submit, #consultation-contact-submit, #general-contact-submit"); const isCallback = formIdAttr === "diy-callback" || (formIdAttr === "consultation-contact" || formIdAttr === "general-contact");
+        const cbBtn = form.querySelector<HTMLButtonElement>(
+          "#diy-cb-submit, #consultation-contact-submit, #general-contact-submit",
+        );
+        const isCallback =
+          formIdAttr === "diy-callback" ||
+          formIdAttr === "consultation-contact" ||
+          formIdAttr === "general-contact";
         if (isCallback) {
           if (form.dataset["diySubmitting"] === "1") {
             event.stopPropagation();
@@ -887,7 +895,12 @@ export function DraPage({ name }: { name: string }) {
             // REJECTED result means a true network-level failure. We never
             // have a CRM-rejection signal here, so show an honest neutral
             // confirmation on resolve and a real error on reject.
-            const studioCaptured = (formIdAttr === "consultation-contact" || formIdAttr === "general-contact") && Boolean(first_name && email) && !String(new FormData(form).get("first_name") || "").trim() && !String(new FormData(form).get("email") || "").trim(); const delivered = Boolean(result && result.ok) || studioCaptured;
+            const studioCaptured =
+              (formIdAttr === "consultation-contact" || formIdAttr === "general-contact") &&
+              Boolean(first_name && email) &&
+              !String(new FormData(form).get("first_name") || "").trim() &&
+              !String(new FormData(form).get("email") || "").trim();
+            const delivered = Boolean(result && result.ok) || studioCaptured;
             if (form.id === "waitlist-form" && cbStatus) {
               cbStatus.hidden = false;
               cbStatus.textContent = delivered
@@ -899,14 +912,18 @@ export function DraPage({ name }: { name: string }) {
                 if (cbStatus) {
                   cbStatus.hidden = false;
                   cbStatus.textContent =
-                    (formIdAttr === "consultation-contact" || formIdAttr === "general-contact") ? "Thank you. Your contact request was sent. DRA will follow up with you. If you do not hear back, please call 470-516-1141." : "Thank you! Your callback request has been received. We\u2019ll contact you about your DIY Credit Repair Kit.";
+                    formIdAttr === "consultation-contact" || formIdAttr === "general-contact"
+                      ? "Thank you. Your contact request was sent. DRA will follow up with you. If you do not hear back, please call 470-516-1141."
+                      : "Thank you! Your callback request has been received. We\u2019ll contact you about your DIY Credit Repair Kit.";
                   cbStatus.className = "diy-cb-status diy-cb-success";
                 }
                 form.reset();
               } else if (cbStatus) {
                 cbStatus.hidden = false;
                 cbStatus.textContent =
-                  (formIdAttr === "consultation-contact" || formIdAttr === "general-contact") ? "We could not confirm delivery. Your request may have been sent; please call 470-516-1141 to check before sending it again." : "We couldn\u2019t confirm your request right now. Please try again or call us at 470-516-1141.";
+                  formIdAttr === "consultation-contact" || formIdAttr === "general-contact"
+                    ? "We could not confirm delivery. Your request may have been sent; please call 470-516-1141 to check before sending it again."
+                    : "We couldn\u2019t confirm your request right now. Please try again or call us at 470-516-1141.";
                 cbStatus.className = "diy-cb-status diy-cb-error";
               }
             }
@@ -922,7 +939,9 @@ export function DraPage({ name }: { name: string }) {
             if (isCallback && cbStatus) {
               cbStatus.hidden = false;
               cbStatus.textContent =
-                (formIdAttr === "consultation-contact" || formIdAttr === "general-contact") ? "We could not confirm delivery. Your request may have been sent; please call 470-516-1141 to check before sending it again." : "We couldn\u2019t confirm your request right now. Please try again or call us at 470-516-1141.";
+                formIdAttr === "consultation-contact" || formIdAttr === "general-contact"
+                  ? "We could not confirm delivery. Your request may have been sent; please call 470-516-1141 to check before sending it again."
+                  : "We couldn\u2019t confirm your request right now. Please try again or call us at 470-516-1141.";
               cbStatus.className = "diy-cb-status diy-cb-error";
             }
           } finally {
