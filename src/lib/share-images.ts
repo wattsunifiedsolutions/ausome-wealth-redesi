@@ -164,11 +164,11 @@ const SHARE_IMAGES: Record<string, ShareImage> = {
     height: 799,
   },
   "credit-checkout": {
-    file: "credit-services-hero-text-overlay.webp",
-    alt: "DRA credit restoration enrollment",
+    file: "dra-nav-logo.webp",
+    alt: "DRA Tax & Financial Solutions",
     type: "image/webp",
-    width: 1920,
-    height: 1080,
+    width: 420,
+    height: 223,
   },
   "credit-onboarding": {
     file: "audience-credit.webp",
