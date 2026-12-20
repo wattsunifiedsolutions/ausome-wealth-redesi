@@ -228,3 +228,9 @@ pages["credit-checkout"] = {
   css: "/styles.css",
   html: `<main id="main" class="cc-page"><style>html:has(#main.cc-page),body:has(#main.cc-page){margin:0!important;padding:0!important;height:100%!important;overflow:hidden!important;background:#fff}#main.cc-page{display:block;width:100%;max-width:none;min-height:0;margin:0;padding:0;border:0;background:#fff;height:100dvh;overflow:hidden}#main.cc-page .cc-frame{display:block;width:100%;height:100dvh;min-height:100dvh;margin:0;padding:0;border:0;background:#fff}</style><iframe id="cc-checkout" class="cc-frame" src="https://funnel.downrightausomewealth.com/payment-page" title="Secure credit checkout" loading="eager" referrerpolicy="no-referrer-when-downgrade" allow="payment"></iframe></main>`,
 };
+
+pages["credit-onboarding"] = {
+  title: "Credit Onboarding | Down Right Ausome Wealth",
+  css: "/styles.css",
+  html: `<main id="main" class="co-page"><style>html:has(#main.co-page),body:has(#main.co-page){margin:0!important;padding:0!important;height:100%!important;overflow:hidden!important;background:#f7f1e3}#main.co-page{display:block;width:100%;max-width:none;min-height:0;margin:0;padding:0;border:0;background:#f7f1e3;height:100dvh;overflow:hidden}#main.co-page .co-frame{display:block;width:100%;height:100dvh;min-height:100dvh;margin:0;padding:0;border:0;background:#f7f1e3}</style><iframe id="co-onboarding" class="co-frame" src="https://funnel.downrightausomewealth.com/draft-onboarding-form" title="Step 2 Onboarding" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe></main>`,
+};
