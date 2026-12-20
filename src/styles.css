@@ -154,96 +154,77 @@
 }
 
 
-/* DRA Tax Preparation: streamlined filing choices (scoped to this page). */
+/* Tax preparation filing strip */
 #main.tax-prep-page section.tp-filing-strip {
   background:#0b192e!important;
-  padding:18px 24px!important;
-  border-top:1px solid #d6b783!important;
-  border-bottom:1px solid #d6b783!important;
+  padding:18px clamp(14px,2vw,32px)!important;
+  border-block:1px solid #d6b783!important;
 }
 #main.tax-prep-page section.tp-filing-strip .tp-filing-inner {
   display:grid!important;
-  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-columns:auto minmax(0,1fr) 16%;
   align-items:center;
-  gap:16px 24px;
-  max-width:1180px;
+  gap:clamp(8px,1vw,16px)!important;
+  max-width:1320px;
   margin:0 auto!important;
 }
 #main.tax-prep-page section.tp-filing-strip .tp-filing-title {
   color:#f4f0e9!important;
-  font-size:22px!important;
+  font-size:clamp(20px,2.08vw,29px)!important;
   font-weight:600!important;
-  text-align:left;
-  white-space:normal!important;
+  letter-spacing:normal;
   margin:0!important;
+  white-space:normal!important;
 }
 #main.tax-prep-page section.tp-filing-strip .tp-filing-choices {
   display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
+  grid-template-columns:1.32fr 1.78fr 1fr;
+  gap:inherit!important;
   margin:0!important;
-  align-items:stretch;
-}
-#main.tax-prep-page section.tp-filing-strip .tp-filing-card {
-  margin:0!important;
-  border:0!important;
-  border-radius:0!important;
   padding:0!important;
+  overflow:visible!important;
+}
+#main.tax-prep-page section.tp-filing-strip .tp-filing-card, #main.tax-prep-page section.tp-filing-strip .tp-filing-card-links, #main.tax-prep-page section.tp-filing-strip .tp-filing-help-line {
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
   background:transparent!important;
   box-shadow:none!important;
   transform:none!important;
-  align-items:stretch!important;
 }
-#main.tax-prep-page section.tp-filing-strip .tp-filing-card-links {
+#main.tax-prep-page section.tp-filing-strip :is(.tp-filing-card-links,.tp-filing-help-line) a {
   display:flex!important;
-  margin:0!important;
-  flex:1;
-}
-#main.tax-prep-page section.tp-filing-strip .tp-filing-card-links a {
-  display:flex!important;
-  flex:1;
   align-items:center;
   justify-content:center;
-  text-align:center;
-  min-height:48px;
+  width:100%;
+  height:clamp(46px,4vw,56px)!important;
+  min-height:0!important;
   box-sizing:border-box;
-  padding:10px 14px!important;
-  border:1px solid rgba(214,183,131,.68)!important;
+  padding:0 6px!important;
+  border:1px solid #d6b783!important;
   border-radius:5px!important;
   background:transparent!important;
   color:#f4f0e9!important;
-  font-size:13px!important;
-  font-weight:600!important;
-  line-height:1.3;
-  white-space:normal!important;
+  font:700 clamp(16px,1.68vw,23px)/1.1 'Cormorant Garamond',Georgia,serif!important;
+  text-transform:none!important;
   text-decoration:none!important;
-  transition:background .18s ease,color .18s ease,border-color .18s ease;
+  letter-spacing:normal!important;
+  white-space:normal!important;
+  box-shadow:none!important;
+  transform:none!important;
 }
-#main.tax-prep-page section.tp-filing-strip .tp-filing-card-links a:hover,
-#main.tax-prep-page section.tp-filing-strip .tp-filing-card-links a:focus-visible {
+#main.tax-prep-page section.tp-filing-strip .tp-filing-help-line a {
   background:#d6b783!important;
-  border-color:#d6b783!important;
   color:#0b192e!important;
 }
-#main.tax-prep-page section.tp-filing-strip .tp-filing-help-line {margin:0!important;}
-#main.tax-prep-page section.tp-filing-strip .tp-filing-help-line a {
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  padding:8px 0!important;
-  color:#d6b783!important;
-  font-size:13px!important;
-  font-weight:600!important;
-  text-decoration:underline!important;
-  text-underline-offset:4px;
-}
 #main.tax-prep-page section.tp-filing-strip a:focus-visible {outline:2px solid #f4f0e9!important;outline-offset:3px;}
-@media(max-width:900px) {
-  #main.tax-prep-page section.tp-filing-strip .tp-filing-inner {grid-template-columns:1fr; gap:12px;}
-  #main.tax-prep-page section.tp-filing-strip .tp-filing-title {text-align:center;}
-  #main.tax-prep-page section.tp-filing-strip .tp-filing-help-line {text-align:center;}
+@media(max-width:960px) {
+  #main.tax-prep-page section.tp-filing-strip .tp-filing-inner {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #main.tax-prep-page section.tp-filing-strip .tp-filing-title {grid-column:1/-1;text-align:center;}
+  #main.tax-prep-page section.tp-filing-strip .tp-filing-choices {display:contents!important;}
 }
-@media(max-width:560px) {
-  #main.tax-prep-page section.tp-filing-strip {padding:20px 18px!important;}
-  #main.tax-prep-page section.tp-filing-strip .tp-filing-choices {grid-template-columns:1fr;gap:8px;}
+@media(max-width:470px) {
+  #main.tax-prep-page section.tp-filing-strip .tp-filing-inner {grid-template-columns:1fr;}
+  #main.tax-prep-page section.tp-filing-strip {padding:14px 16px!important;}
 }
