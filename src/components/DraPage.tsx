@@ -415,7 +415,23 @@ const motionStyles = `
 `;
 
 export function DraPage({ name }: { name: string }) {
-  const pageRef = useRef<HTMLDivElement>(null); const [checkoutPackage, setCheckoutPackage] = useState<string | null>(null); useEffect(() => { if (name !== "credit-checkout") return; const plan = new URLSearchParams(window.location.search).get("plan") || new URLSearchParams(window.location.search).get("package"); setCheckoutPackage(plan === "prestige" ? "prestige" : (plan === "legacy-elite" || plan === "legacy") ? "legacy" : (plan === "alliance-partner" || plan === "alliance") ? "alliance" : null); }, [name]);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const [checkoutPackage, setCheckoutPackage] = useState<string | null>(null);
+  useEffect(() => {
+    if (name !== "credit-checkout") return;
+    const plan =
+      new URLSearchParams(window.location.search).get("plan") ||
+      new URLSearchParams(window.location.search).get("package");
+    setCheckoutPackage(
+      plan === "prestige"
+        ? "prestige"
+        : plan === "legacy-elite" || plan === "legacy"
+          ? "legacy"
+          : plan === "alliance-partner" || plan === "alliance"
+            ? "alliance"
+            : null,
+    );
+  }, [name]);
   useEffect(() => {
     if (name !== "full-service-credit-repair" && name !== "credit-repair") return;
     const root = pageRef.current;
@@ -957,10 +973,25 @@ export function DraPage({ name }: { name: string }) {
       <style>{motionStyles}</style>
       {name !== "credit-checkout" && <DraHeader key={name} name={name} />}
       <style>{footerStyles}</style>
-      <style>{drStyle}</style>{name!=="contact"&&<style>{"a[href^='tel:']{display:none!important}section::before,section div:has(h1),.cinematic-hero .hero-content,.cinematic-hero .hero-inner{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}.credit-hero .hero-text,.cinematic-hero .hero-text{background:transparent!important;box-shadow:none!important;border:0!important}.cinematic-hero h1,.cinematic-hero .hero-text p{color:#0b1f35!important;text-shadow:0 1px 0 rgba(255,255,255,.65),0 2px 14px rgba(255,255,255,.45)}.credit-hero .eyebrow{color:#8a6a1f!important}@media(max-width:760px){.credit-hero .hero-text,.cinematic-hero .hero-text{background:transparent!important;padding:20px 4px!important}.credit-hero h1{font-size:2.15rem!important}}"}</style>}
+      <style>{drStyle}</style>
+      {name !== "contact" && (
+        <style>
+          {
+            "a[href^='tel:']{display:none!important}section::before,section div:has(h1),.cinematic-hero .hero-content,.cinematic-hero .hero-inner{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}.credit-hero .hero-text,.cinematic-hero .hero-text{background:transparent!important;box-shadow:none!important;border:0!important}.cinematic-hero h1,.cinematic-hero .hero-text p{color:#0b1f35!important;text-shadow:0 1px 0 rgba(255,255,255,.65),0 2px 14px rgba(255,255,255,.45)}.credit-hero .eyebrow{color:#8a6a1f!important}@media(max-width:760px){.credit-hero .hero-text,.cinematic-hero .hero-text{background:transparent!important;padding:20px 4px!important}.credit-hero h1{font-size:2.15rem!important}}"
+          }
+        </style>
+      )}
       <div
         dangerouslySetInnerHTML={{
-          __html: (name === "index" ? homePresentation(pages[name]!.html) : pages[name]!.html).replace('src="https://funnel.downrightausomewealth.com/payment-page"', checkoutPackage && name === "credit-checkout" ? 'src="https://funnel.downrightausomewealth.com/payment-page?package=' + checkoutPackage + '"' : 'src="https://funnel.downrightausomewealth.com/payment-page"')
+          __html: (name === "index" ? homePresentation(pages[name]!.html) : pages[name]!.html)
+            .replace(
+              'src="https://funnel.downrightausomewealth.com/payment-page"',
+              checkoutPackage && name === "credit-checkout"
+                ? 'src="https://funnel.downrightausomewealth.com/payment-page?package=' +
+                    checkoutPackage +
+                    '"'
+                : 'src="https://funnel.downrightausomewealth.com/payment-page"',
+            )
             .replace(new RegExp('<header class="dra-header">.*?</header>', "is"), "")
             .replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, ""),
         }}

@@ -170,7 +170,13 @@ const SHARE_IMAGES: Record<string, ShareImage> = {
     width: 1920,
     height: 1080,
   },
-"credit-onboarding": { file: "audience-credit.webp", alt: "DRA credit onboarding welcome", type: "image/webp", width: 900, height: 600 },
+  "credit-onboarding": {
+    file: "audience-credit.webp",
+    alt: "DRA credit onboarding welcome",
+    type: "image/webp",
+    width: 900,
+    height: 600,
+  },
 };
 
 /** Share image for a page name, falling back to the home hero. */
