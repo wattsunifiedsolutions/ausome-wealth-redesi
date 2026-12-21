@@ -986,7 +986,7 @@ export function DraPage({ name }: { name: string }) {
       {name !== "contact" && (
         <style>
           {
-            "a[href^='tel:']{display:none!important}section::before,section div:has(h1),.cinematic-hero .hero-content,.cinematic-hero .hero-inner{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}.credit-hero .hero-text,.cinematic-hero .hero-text{background:transparent!important;box-shadow:none!important;border:0!important}.cinematic-hero h1,.cinematic-hero .hero-text p{color:#0b1f35!important;text-shadow:0 1px 0 rgba(255,255,255,.65),0 2px 14px rgba(255,255,255,.45)}.credit-hero .eyebrow{color:#8a6a1f!important}@media(max-width:760px){.credit-hero .hero-text,.cinematic-hero .hero-text{background:transparent!important;padding:20px 4px!important}.credit-hero h1{font-size:2.15rem!important}}"
+            "section::before,section div:has(h1),.cinematic-hero .hero-content,.cinematic-hero .hero-inner{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}.credit-hero .hero-text,.cinematic-hero .hero-text{background:transparent!important;box-shadow:none!important;border:0!important}.cinematic-hero h1,.cinematic-hero .hero-text p{color:#0b1f35!important;text-shadow:0 1px 0 rgba(255,255,255,.65),0 2px 14px rgba(255,255,255,.45)}.credit-hero .eyebrow{color:#8a6a1f!important}@media(max-width:760px){.credit-hero .hero-text,.cinematic-hero .hero-text{background:transparent!important;padding:20px 4px!important}.credit-hero h1{font-size:2.15rem!important}}"
           }
         </style>
       )}
@@ -1002,7 +1002,8 @@ export function DraPage({ name }: { name: string }) {
                 : 'src="https://funnel.downrightausomewealth.com/payment-page"',
             )
             .replace(new RegExp('<header class="dra-header">.*?</header>', "is"), "")
-            .replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, ""),
+            .replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, "")
+            .trim(),
         }}
       />
       {name !== "credit-checkout" && <DraFooter />}
