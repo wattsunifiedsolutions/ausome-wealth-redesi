@@ -6,12 +6,11 @@ const serviceItems: Array<[string, string, string]> = [
   ["tax-preparation", "Tax Preparation", "tax-services"],
   ["credit-repair", "Credit Repair", "credit-repair"],
   ["diy-credit-repair", "Guided Credit Repair", "diy-credit-repair"],
-  ["tax-mentorship", "Tax Mentorship", "tax-mentorship"],
 ];
 
 /**
- * Pages that light up the Services tab itself. Tax Mentorship is listed in the
- * dropdown but owns a separate top-level tab, so it must NOT activate Services.
+ * Pages that light up the Services tab itself. Tax Mentorship owns a separate
+ * top-level tab and is not part of this dropdown, so it never activates Services.
  */
 const servicesTabKeys = new Set(["services", "tax-services", "credit-repair", "diy-credit-repair"]);
 
