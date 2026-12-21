@@ -5,6 +5,7 @@ import { pageHead } from "../lib/page-head";
 import { pages } from "../content/dra-pages";
 import { installTaxRequestTracking } from "../lib/tax-request-tracking";
 import { installCreditCheckout } from "../lib/credit-checkout";
+import { installTaxMentorshipAnim } from "../lib/tax-mentorship-anim";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
@@ -53,6 +54,7 @@ function Page() {
   useEffect(() => {
     if (name === "tax-request") installTaxRequestTracking();
     if (name === "credit-checkout") installCreditCheckout();
+    return name === "tax-mentorship" ? installTaxMentorshipAnim() : undefined;
   }, [name]);
 
   // Scroll to an in-page anchor after mount (e.g. /about#results).
