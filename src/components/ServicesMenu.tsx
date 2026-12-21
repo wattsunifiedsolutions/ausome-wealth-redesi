@@ -10,6 +10,12 @@ const serviceItems: Array<[string, string, string]> = [
 ];
 
 /**
+ * Pages that light up the Services tab itself. Tax Mentorship is listed in the
+ * dropdown but owns a separate top-level tab, so it must NOT activate Services.
+ */
+const servicesTabKeys = new Set(["services", "tax-services", "credit-repair", "diy-credit-repair"]);
+
+/**
  * Premium Services disclosure for the shared site navigation.
  * `wide` renders the desktop hover/focus dropdown, `small` the mobile accordion.
  * Native <details>/<summary> keeps it usable before hydration.
@@ -22,7 +28,7 @@ export function ServicesMenu({ name, variant }: { name: string; variant: "wide" 
     canHover.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   }, []);
 
-  const active = serviceItems.some(([, , key]) => key === name);
+  const active = servicesTabKeys.has(name);
 
   return (
     <details
@@ -45,7 +51,7 @@ export function ServicesMenu({ name, variant }: { name: string; variant: "wide" 
       <summary
         aria-expanded={open}
         aria-haspopup="true"
-        className={active ? "selected" : undefined}
+        className={active ? "dr-active" : undefined}
       >
         Services
       </summary>

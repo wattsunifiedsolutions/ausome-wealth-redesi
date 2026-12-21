@@ -195,8 +195,16 @@ footer.dra-site-footer .dra-site-footer-right > p {
   gap: 6px;
   transition: color 0.18s ease;
 }
-#dr-top .dr-services > summary:is(:hover, :focus-visible),
-#dr-top .dr-services[open] > summary { color: #edca87; }
+/* Hover is a fine-pointer affordance only: on touch a tap must never leave the
+   Services tab gold. Persistent active state comes from .dr-active. */
+@media (hover: hover) and (pointer: fine) {
+  #dr-top :is(a, summary):hover { color: #edca87; }
+}
+#dr-top .dr-services > summary:focus-visible {
+  outline: 2px solid #edca87;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
 
 @media (min-width: 1051px) {
   #dr-top .dr-wide > .dr-services {
