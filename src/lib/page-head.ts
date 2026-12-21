@@ -31,7 +31,11 @@ export function pageHead(name: string) {
       "Tax Mentorship",
       "Explore one on one mentorship, professional tax software and launch support for aspiring tax professionals.",
     ],
-    "book-tax-consultation": ["Book a Tax Consultation", "Schedule a tax consultation with Deneshia Renee in Buford, GA and choose a date and time that works for you."], "book-a-consultation": [
+    "book-tax-consultation": [
+      "Book a Tax Consultation",
+      "Schedule a tax consultation with Deneshia Renee in Buford, GA and choose a date and time that works for you.",
+    ],
+    "book-a-consultation": [
       "Book a Consultation",
       "Schedule a 30 minute consultation to discuss tax preparation, credit questions and your next financial step.",
     ],
