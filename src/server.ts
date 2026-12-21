@@ -59,7 +59,15 @@ const SITEMAP_PATHS = [
   "/privacy-policy",
   "/terms-of-service",
   "/disclaimer",
-  "/payment", "/services", "/promotions", "/credit-services", "/testimonials", "/credit-checkout", "/credit-onboarding", "/tax-mentorship-enroll", "/tax-request",
+  "/payment",
+  "/services",
+  "/promotions",
+  "/credit-services",
+  "/testimonials",
+  "/credit-checkout",
+  "/credit-onboarding",
+  "/tax-mentorship-enroll",
+  "/tax-request",
 ];
 const SITEMAP_XML = [
   '<?xml version="1.0" encoding="UTF-8"?>',
