@@ -204,18 +204,28 @@ footer.dra-site-footer .dra-site-footer-right > p {
     display: flex;
     align-items: center;
   }
-  #dr-top .dr-services .dr-services-panel {
-    display: block;
+  /* Vertical column panel. !important + high specificity so a page-level
+     bare `nav{display:flex}` rule can never turn this into a horizontal row
+     with links spilling outside the navy panel. */
+  #dr-top .dr-wide .dr-services .dr-services-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
     position: absolute;
     top: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    min-width: 240px;
+    left: 0;
+    right: auto;
+    transform: none;
+    width: 270px !important;
+    min-width: 270px !important;
+    max-width: 270px !important;
+    height: auto !important;
     margin: 0;
     padding: 10px;
-    gap: 0;
-    white-space: normal;
+    gap: 2px !important;
+    white-space: normal !important;
     background: linear-gradient(180deg, #0c2138, #08182b);
     border: 1px solid #bb995e;
     border-radius: 10px;
@@ -240,12 +250,16 @@ footer.dra-site-footer .dra-site-footer-right > p {
     background: linear-gradient(90deg, transparent, #d8b574, transparent);
     opacity: 0.6;
   }
-  #dr-top .dr-services .dr-services-panel a {
-    display: flex;
+  #dr-top .dr-wide .dr-services .dr-services-panel a {
+    display: flex !important;
+    flex: 0 0 auto !important;
     align-items: center;
     justify-content: flex-start;
+    width: 100% !important;
+    box-sizing: border-box;
     min-height: 44px;
     padding: 10px 14px;
+    margin: 0;
     border: 0;
     border-radius: 6px;
     font-family: Manrope, Arial, sans-serif;
@@ -253,7 +267,7 @@ footer.dra-site-footer .dra-site-footer-right > p {
     font-weight: 600;
     color: #f2ece1;
     text-decoration: none;
-    white-space: nowrap;
+    white-space: normal !important;
     transition: background 0.18s ease, color 0.18s ease;
   }
   #dr-top .dr-services .dr-services-panel a + a { margin-top: 2px; }
@@ -287,7 +301,10 @@ footer.dra-site-footer .dra-site-footer-right > p {
     padding: 7px 0;
   }
   #dr-top .dr-services.dr-services-mobile .dr-services-panel {
-    display: block;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
     position: static;
     left: auto;
     transform: none;
