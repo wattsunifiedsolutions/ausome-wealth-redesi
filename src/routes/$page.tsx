@@ -6,6 +6,7 @@ import { pages } from "../content/dra-pages";
 import { installTaxRequestTracking } from "../lib/tax-request-tracking";
 import { installCreditCheckout } from "../lib/credit-checkout";
 import { installTaxMentorshipAnim } from "../lib/tax-mentorship-anim";
+import { installContactReasonPreselect } from "../lib/contact-reason";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
@@ -55,6 +56,7 @@ function Page() {
   useEffect(() => {
     if (name === "tax-request") installTaxRequestTracking();
     if (name === "credit-checkout") installCreditCheckout();
+    if (name === "contact") installContactReasonPreselect();
     return name === "tax-mentorship" ? installTaxMentorshipAnim() : undefined;
   }, [name]);
 
