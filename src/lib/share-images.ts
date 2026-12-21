@@ -137,7 +137,7 @@ const SHARE_IMAGES: Record<string, ShareImage> = {
   },
   "diy-credit-repair": {
     file: "diy-hero-approved.webp",
-    alt: "DRA DIY credit repair program",
+    alt: "DRA Assisted Credit Repair Program",
     type: "image/webp",
     width: 1500,
     height: 844,

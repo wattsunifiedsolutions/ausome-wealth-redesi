@@ -930,7 +930,7 @@ export function DraPage({ name }: { name: string }) {
                   cbStatus.textContent =
                     formIdAttr === "consultation-contact" || formIdAttr === "general-contact"
                       ? "Thank you. Your contact request was sent. DRA will follow up with you. If you do not hear back, please call 470-516-1141."
-                      : "Thank you! Your callback request has been received. We\u2019ll contact you about your DIY Credit Repair Kit.";
+                      : "Thank you! Your callback request has been received. We\u2019ll contact you about the Assisted Credit Repair Program.";
                   cbStatus.className = "diy-cb-status diy-cb-success";
                 }
                 form.reset();

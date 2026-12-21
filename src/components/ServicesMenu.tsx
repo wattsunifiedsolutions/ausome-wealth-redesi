@@ -5,7 +5,7 @@ const serviceItems: Array<[string, string, string]> = [
   ["services", "Services", "services"],
   ["tax-preparation", "Tax Preparation", "tax-services"],
   ["credit-repair", "Credit Repair", "credit-repair"],
-  ["diy-credit-repair", "DIY Credit Repair", "diy-credit-repair"],
+  ["diy-credit-repair", "Assisted Credit Repair Program", "diy-credit-repair"],
   ["tax-mentorship", "Tax Mentorship", "tax-mentorship"],
 ];
 
