@@ -22,6 +22,7 @@ export const Route = createFileRoute("/$page")({
       "home-page": "/",
       testimonials: "/about#results",
       "testimonials.html": "/about#results",
+      "book-tax-consultation": "/tax-preparation#book-tax",
     };
     if (redirects[params.page])
       throw redirect({ href: redirects[params.page] + location.searchStr, statusCode: 301 });

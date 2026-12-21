@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { pages } from "../content/dra-pages";
 import { ServicesMenu } from "./ServicesMenu";
+import { installTaxBookScroll } from "../lib/tax-book-scroll";
 // Shared site navigation. Native disclosures work before hydration.
 function DraHeader({ name }: { name: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -454,6 +455,14 @@ export function DraPage({ name }: { name: string }) {
     };
     root.addEventListener("change", scrollToCalendar);
     return () => root.removeEventListener("change", scrollToCalendar);
+  }, [name]);
+
+  // Tax page: booking CTAs scroll smoothly to the in-page calendar (#book-tax).
+  useEffect(() => {
+    if (name !== "tax-services") return;
+    const root = pageRef.current;
+    if (!root) return;
+    return installTaxBookScroll(root);
   }, [name]);
 
   useEffect(() => {
