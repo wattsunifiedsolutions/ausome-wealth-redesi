@@ -33,7 +33,7 @@ export function pageHead(name: string) {
     ],
     "book-a-consultation": [
       "Book a Consultation",
-      "Schedule a 30 minute Financial Blueprint Review to discuss tax preparation, credit questions and your next financial step.",
+      "Schedule a 30 minute consultation to discuss tax preparation, credit questions and your next financial step.",
     ],
     about: [
       "About Deneshia Renee",
