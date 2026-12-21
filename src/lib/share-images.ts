@@ -122,11 +122,11 @@ const SHARE_IMAGES: Record<string, ShareImage> = {
     height: 941,
   },
   "tax-mentorship": {
-    file: "mentorship-hero-banner.webp",
-    alt: "DRA tax mentorship program banner",
+    file: "tax-deneshia-seated.webp",
+    alt: "Deneshia Renee in the premium gold arch portrait for DRA Tax Mentorship",
     type: "image/webp",
-    width: 1753,
-    height: 897,
+    width: 814,
+    height: 1450,
   },
   "interior-review": {
     file: "meet-deneshia-scene.webp",
