@@ -1,0 +1,10 @@
+import fs from "node:fs";
+const p = "src/content/dra-pages.ts";
+let s = fs.readFileSync(p, "utf8");
+const block = '<div class="dfy-monitor"><h3>Required Credit Monitoring</h3><p>Credit monitoring is required and billed separately. Enroll on our Resources page.</p><a class="dfy-btn" href="/resources">Get Credit Monitoring on Resources</a></div>';
+const n = s.split(block).length - 1;
+console.log("occurrences:", n);
+if (n !== 1) process.exit(1);
+s = s.replace(block, "");
+fs.writeFileSync(p, s);
+console.log("removed");
