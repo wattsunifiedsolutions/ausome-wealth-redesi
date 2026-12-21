@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { pages } from "../content/dra-pages";
-
+import { ServicesMenu } from "./ServicesMenu";
 // Shared site navigation. Native disclosures work before hydration.
 function DraHeader({ name }: { name: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -22,10 +22,10 @@ function DraHeader({ name }: { name: string }) {
       {label}
     </a>
   );
-  const links = (
+  const links = (services: ReactNode) => (
     <>
       {link("", "Home", "index")}
-      {link("services", "Services")}
+      {services}
       {link("tax-mentorship", "Mentorship")}
       {link("promotions", "Promotions")}
       {link("resources", "Resources")}
@@ -52,12 +52,12 @@ function DraHeader({ name }: { name: string }) {
           <img src="/assets/dra-nav-logo.webp" alt="DRA Tax & Financial Solutions home" />
         </a>
         <nav className="dr-wide" aria-label="Main navigation">
-          {links}
+          {links(<ServicesMenu name={name} variant="wide" />)}
         </nav>
         <details className="dr-small">
           <summary aria-label="Navigation menu">☰</summary>
           <nav className="dr-panel" aria-label="Mobile navigation">
-            {links}
+            {links(<ServicesMenu name={name} variant="small" />)}
           </nav>
         </details>
       </div>
