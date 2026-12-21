@@ -293,16 +293,23 @@ html body main#main.dra-credit-funnel .dcf-hero.dcf-hero-poster {
   background: #0D223A !important; overflow: hidden !important; text-align: center !important;
   border: 0 !important; box-shadow: none !important;
 }
+/* The poster artwork has a navy action bar baked into its bottom 220px (gold
+   hairline + BOOK YOUR CONSULTATION / COMPARE PLANS + trust line). That baked
+   bar duplicated the real, clickable bar underneath, so the media frame shows
+   only the artwork above it (2720 x 1310 of the 2720 x 1530 file). The image
+   file itself is untouched; nothing is stretched, and the crop is exact. */
 html body main#main.dra-credit-funnel .dcf-hero.dcf-hero-poster .dcf-hero-poster-media {
   display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important;
   line-height: 0 !important; font-size: 0 !important; background: #0D223A !important;
   border: 0 !important; box-shadow: none !important;
+  aspect-ratio: 2720 / 1310 !important; overflow: hidden !important;
 }
 html body main#main.dra-credit-funnel .dcf-hero.dcf-hero-poster .dcf-hero-poster-media img {
   display: block !important; position: static !important; width: 100% !important; max-width: 100% !important;
-  height: auto !important; margin: 0 !important; padding: 0 !important;
+  height: 100% !important; margin: 0 !important; padding: 0 !important;
   border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
-  opacity: 1 !important; filter: none !important; object-fit: contain !important;
+  opacity: 1 !important; filter: none !important;
+  object-fit: cover !important; object-position: top center !important;
   background: transparent !important;
 }
 html body main#main.dra-credit-funnel .dcf-hero.dcf-hero-poster .dcf-hero-bar {
