@@ -86,7 +86,7 @@ html body header#dr-top{background:#08182b!important;color:#f8f5ee;position:stic
 #dr-top .dr-small{display:none}
 body #main .hero-actions a.dr-alt{display:inline-flex;align-items:center;justify-content:center;border:1px solid #f8f2e7!important;background:#f8f2e7!important;color:#08182b!important;text-decoration:none;border-radius:3px;font-weight:700;padding:10px 14px}
 body #main .hero-actions .dr-alt:hover{background:#fff!important;color:#08182b!important}
-body #main .hero-actions{display:flex;flex-wrap:wrap;gap:12px;max-width:468px}body #main .hero-actions a:is(.dr-alt,.dr-primary){box-sizing:border-box;flex:1 1 0;min-width:0;height:46px;padding:10px 14px;border-radius:3px;font-size:14px;letter-spacing:.03em;line-height:1.15;text-align:center}
+body #main .hero-actions{display:flex;flex-wrap:wrap;gap:12px;max-width:492px}body #main .hero-actions a:is(.dr-alt,.dr-primary){box-sizing:border-box;flex:1 1 0;min-width:0;height:46px;padding:10px 12px;border-radius:3px;font-size:13px;letter-spacing:.01em;line-height:1.15;text-align:center;white-space:nowrap}
 body #main section.value-strip{position:relative!important;z-index:3;background:#f8f2e7!important;border:0!important;overflow:visible!important;box-shadow:none!important;padding:15px 0 22px!important}
 body #main section.value-strip:before,body #main section.value-strip:after{display:none!important}
 #main .value-strip .dr-wave{position:absolute;bottom:calc(100% - 1px);width:100%;height:clamp(38px,5vw,85px);left:0;display:block;pointer-events:none}
