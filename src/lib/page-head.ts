@@ -31,6 +31,10 @@ export function pageHead(name: string) {
       "Tax Mentorship",
       "Explore one on one mentorship, professional tax software and launch support for aspiring tax professionals.",
     ],
+    "tax-mentorship-enroll": [
+      "Tax Business Mentorship",
+      "Book your Tier 1 mentorship call and get professional tax software, training, and business setup support to prepare your first client returns.",
+    ],
     "book-tax-consultation": [
       "Book a Tax Consultation",
       "Schedule a tax consultation with Deneshia Renee in Buford, GA and choose a date and time that works for you.",
@@ -74,9 +78,18 @@ export function pageHead(name: string) {
         : label
           ? label + " | " + brand
           : brand;
-  const description = topic
-    ? brand + ". " + topic[1]
-    : brand + " | " + label + ". View details and contact our team with questions.";
+  // Pages whose meta description should stand alone (no brand prefix) so the
+  // whole snippet stays inside the recommended length.
+  const descriptionOverride: Record<string, string> = {
+    "tax-mentorship-enroll": topic
+      ? topic[1]
+      : "Book your Tier 1 mentorship call and get professional tax software, training, and business setup support to prepare your first client returns.",
+  };
+  const description =
+    descriptionOverride[name] ??
+    (topic
+      ? brand + ". " + topic[1]
+      : brand + " | " + label + ". View details and contact our team with questions.");
   const canonical =
     "https://downrightausomewealth.com/" +
     (name === "index"

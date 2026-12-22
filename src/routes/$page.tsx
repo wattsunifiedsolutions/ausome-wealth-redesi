@@ -7,6 +7,7 @@ import { installTaxRequestTracking } from "../lib/tax-request-tracking";
 import { installCreditCheckout } from "../lib/credit-checkout";
 import { installTaxMentorshipAnim } from "../lib/tax-mentorship-anim";
 import { installContactReasonPreselect } from "../lib/contact-reason";
+import { installMentorshipEnrollEmbed } from "../lib/mentorship-enroll-embed";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
@@ -57,6 +58,7 @@ function Page() {
     if (name === "tax-request") installTaxRequestTracking();
     if (name === "credit-checkout") installCreditCheckout();
     if (name === "contact") installContactReasonPreselect();
+    if (name === "tax-mentorship-enroll") installMentorshipEnrollEmbed();
     return name === "tax-mentorship" ? installTaxMentorshipAnim() : undefined;
   }, [name]);
 
