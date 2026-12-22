@@ -632,7 +632,9 @@ export function DraPage({ name }: { name: string }) {
       }}
     >
       <style>{motionStyles}</style>
-      {name !== "credit-checkout" && <DraHeader key={name} name={name} />}
+      {name !== "credit-checkout" && name !== "credit-onboarding" && (
+        <DraHeader key={name} name={name} />
+      )}
       <style>{footerStyles}</style>
       <style>{drStyle}</style>
       {name !== "contact" && (
@@ -662,7 +664,7 @@ export function DraPage({ name }: { name: string }) {
             .trim(),
         }}
       />
-      {name !== "credit-checkout" && <DraFooter />}
+      {name !== "credit-checkout" && name !== "credit-onboarding" && <DraFooter />}
     </div>
   );
 }
