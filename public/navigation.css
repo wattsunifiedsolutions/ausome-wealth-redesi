@@ -346,3 +346,46 @@ footer.dra-site-footer .dra-site-footer-right > p {
     border-bottom: 0;
   }
 }
+
+/* Funnel-focused header for /tax-mentorship-enroll */
+#dr-top .dr-funnel-nav {
+  display: flex;
+  align-items: center;
+}
+#dr-top .dr-funnel-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  color: #edca87;
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  background: rgba(11, 25, 44, 0.4);
+  border: 1px solid rgba(216, 181, 116, 0.45);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+#dr-top .dr-funnel-back:hover,
+#dr-top .dr-funnel-back:focus-visible {
+  color: #08182b;
+  background: linear-gradient(180deg, #f0d49a, #c99a5c);
+  border-color: #f6e3b5;
+  box-shadow: 0 4px 14px rgba(201, 154, 92, 0.25);
+}
+@media (max-width: 1050px) {
+  #dr-top:has(.dr-funnel-back) .dr-row {
+    justify-content: space-between !important;
+  }
+}
+@media (max-width: 640px) {
+  #dr-top .dr-funnel-back {
+    padding: 6px 12px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+}
