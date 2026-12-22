@@ -1549,3 +1549,68 @@ html body main .ab-v3-facts li {
     padding: 0 4px;
   }
 }
+
+/* ===== Home hero CTAs — compact premium pair on desktop + tablet =====
+   Same short, equal-width, one-line uppercase pair as the phone treatment
+   (which stays scoped to <=640px below/above). Applies from 641px up so the
+   buttons never stack at any width: two compact columns, 12px gap, 46px tall,
+   left-aligned under the subline. First = solid metallic gold gradient with
+   navy text; second = ivory fill with a 1.5px navy outline and navy text.
+   Labels, hrefs and the existing corner style are unchanged. */
+@media (min-width: 641px) {
+  body #main section.hero .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: start;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 25px 0 0;
+  }
+  body #main section.hero .hero-actions > a:is(.dr-primary, .dr-alt) {
+    min-width: 0;
+    min-height: 46px;
+    height: 46px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    border-radius: 3px;
+    font-family: "Raleway", Montserrat, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+    text-decoration: none;
+  }
+  body #main section.hero .hero-actions > a.dr-primary {
+    background: linear-gradient(180deg, #f0d49a, #c99a5c) !important;
+    color: #0b2340 !important;
+    border: 1px solid #c99a5c !important;
+    box-shadow: 0 8px 18px rgba(11, 35, 64, 0.20);
+    transition: filter 0.18s ease, box-shadow 0.18s ease;
+  }
+  body #main section.hero .hero-actions > a.dr-primary:is(:hover, :focus-visible) {
+    filter: brightness(1.05);
+    box-shadow: 0 10px 22px rgba(11, 35, 64, 0.26);
+  }
+  body #main section.hero .hero-actions > a.dr-alt {
+    background: #fdfcf8 !important;
+    color: #0b2340 !important;
+    border: 1.5px solid #0b2340 !important;
+    box-shadow: none;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  body #main section.hero .hero-actions > a.dr-alt:is(:hover, :focus-visible) {
+    background: #0b2340 !important;
+    color: #f4f0e9 !important;
+  }
+}
