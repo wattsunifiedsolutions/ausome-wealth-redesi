@@ -316,7 +316,6 @@
    - Two-column editorial layout (headline/intro left, 3 service pathways right)
    - Vertical gold divider between columns
    - Thin gold dividing lines between services
-   - Gold directional arrows
    - Entire service rows clickable with accessible focus and smooth hover
 */
 .services{
@@ -509,24 +508,6 @@
   max-width:460px;
 }
 
-/* Gold directional arrow */
-.services .service-arrow{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#C6A25F;
-  font-family:"Raleway",Arial,sans-serif;
-  font-size:clamp(22px,2vw,28px);
-  line-height:1;
-  font-weight:400;
-  transition:transform .2s ease, color .2s ease;
-  user-select:none;
-}
-.services .service-row:hover .service-arrow{
-  transform:translateX(6px);
-  color:#A98443;
-}
-
 /* Tablet responsiveness (max-width: 960px) */
 @media(max-width:960px){
   .services .services-grid{
@@ -601,14 +582,10 @@
     font-size:12px;
     line-height:1.45;
   }
-  .services .service-arrow{
-    font-size:20px;
-  }
 }
 
 @media(prefers-reduced-motion:reduce){
   .services .service-visual-crop,
-  .services .service-arrow,
   .services .service-row{
     transition:none;
   }
@@ -659,7 +636,6 @@
   font-size:12.5px;
   line-height:1.45;
 }
-.services .service-arrow{font-size:21px}
 
 /* Section 4: preserve existing layout, copy and portrait asset.
    Match the charcoal photographic background; no photo effects or overlays. */
@@ -744,7 +720,6 @@
   .services .service-visual{width:42px;height:38px}
   .services .service-row h3{font-size:18px}
   .services .service-content p{font-size:11px;line-height:1.4;margin-left:0}
-  .services .service-arrow{font-size:18px}
   .story-inner{grid-template-columns:1fr;min-height:0}
   .story-copy{padding:36px 0 22px}
   .story-copy h2{font-size:36px}

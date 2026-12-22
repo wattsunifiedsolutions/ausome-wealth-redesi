@@ -755,8 +755,8 @@ export function DraPage({ name }: { name: string }) {
           // Use mode:"no-cors" so the request is delivered fire-and-forget
           // and the response RESOLVES (opaque, status 0) rather than
           // rejecting. Then:
-          //   resolved  → request was sent → show neutral confirmation
-          //   rejected  → true network failure (offline/DNS) → show error
+          //   resolved  -> request was sent -> show neutral confirmation
+          //   rejected  -> true network failure (offline/DNS) -> show error
           return fetch("https://backend.leadconnectorhq.com/external-tracking/events", {
             method: "POST",
             mode: "no-cors",
