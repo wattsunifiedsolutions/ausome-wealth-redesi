@@ -659,6 +659,17 @@ export function DraPage({ name }: { name: string }) {
                     '"'
                 : 'src="https://funnel.downrightausomewealth.com/payment-page"',
             )
+            // The "Continue to Secure Checkout" button must carry the same
+            // package preselect as the embedded frame, so a visitor who takes
+            // the button path lands on the right plan.
+            .replace(
+              'id="cc-continue" href="https://funnel.downrightausomewealth.com/payment-page"',
+              'id="cc-continue" href="https://funnel.downrightausomewealth.com/payment-page' +
+                (checkoutPackage && name === "credit-checkout"
+                  ? "?package=" + checkoutPackage
+                  : "") +
+                '"',
+            )
             .replace(new RegExp('<header class="dra-header">.*?</header>', "is"), "")
             .replace(/<footer\b[^>]*>(?:(?!<footer\b)[\s\S])*?<\/footer>(?![\s\S]*<footer\b)/i, "")
             .trim(),

@@ -26,6 +26,10 @@ export const Route = createFileRoute("/$page")({
       testimonials: "/about#results",
       "testimonials.html": "/about#results",
       "book-tax-consultation": "/tax-preparation#book-tax",
+      // Orphaned build artifacts: the design-review mock and the superseded
+      // full-service credit page both duplicate live content under a second URL.
+      "interior-review": "/",
+      "full-service-credit-repair": "/credit-repair",
     };
     if (redirects[params.page])
       throw redirect({ href: redirects[params.page] + location.searchStr, statusCode: 301 });

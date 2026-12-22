@@ -8,19 +8,21 @@ function isPackage(value: string | null | undefined): value is PackageKey {
 }
 
 /**
- * /credit-checkout is a single full-page embed of the funnel payment page.
- * The funnel owns the header, packages, included list, details form, summary
- * and payment fields, so the only thing this page does is forward an optional
- * ?package= preselect into the embedded document.
+ * /credit-checkout leads with the DRA branding and a "Continue to Secure
+ * Checkout" button, then embeds the funnel payment page below it.
+ *
+ * The funnel sets `X-Frame-Options: sameorigin` (and sits behind a bot
+ * challenge), so the embed can be refused by the browser. The button is the
+ * guaranteed path to checkout — it opens the same funnel URL in a new tab —
+ * so the page never dead-ends on a blank frame.
+ *
+ * Both the button and the iframe receive the optional `?package=` preselect.
  */
 export function installCreditCheckout() {
   const root = document.getElementById("main");
   if (!root || !root.classList.contains("cc-page")) return;
   if (root.dataset["ccWired"] === "1") return;
   root.dataset["ccWired"] = "1";
-
-  const frame = root.querySelector<HTMLIFrameElement>("#cc-checkout");
-  if (!frame) return;
 
   let requested: string | null = null;
   try {
@@ -30,5 +32,10 @@ export function installCreditCheckout() {
   }
 
   const nextSrc = isPackage(requested) ? FUNNEL_BASE + "?package=" + requested : FUNNEL_BASE;
-  if (frame.getAttribute("src") !== nextSrc) frame.setAttribute("src", nextSrc);
+
+  const frame = root.querySelector<HTMLIFrameElement>("#cc-checkout");
+  if (frame && frame.getAttribute("src") !== nextSrc) frame.setAttribute("src", nextSrc);
+
+  const button = root.querySelector<HTMLAnchorElement>("#cc-continue");
+  if (button && button.getAttribute("href") !== nextSrc) button.setAttribute("href", nextSrc);
 }
