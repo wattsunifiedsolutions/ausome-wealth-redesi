@@ -616,52 +616,6 @@
 
 
 
-/* Premium three-part value strip — same DRA navy/gold identity, no numbered steps. */
-.value-strip {
-  position: relative;
-  z-index: 2;
-  background: #f4f0e9;
-  color: #0b192e;
-  border-block: 1px solid #d6b783;
-  padding: 0;
-}
-.value-strip-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
-}
-.value-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(7px, 1vw, 14px);
-  padding: 6px clamp(4px, 1.1vw, 16px);
-  text-align: center;
-}
-.value-item + .value-item { border-inline-start: 1px solid #d6b783; }
-.value-icon {
-  flex: none;
-  font: 22px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-}
-.value-item h2 {
-  margin: 0;
-  color: inherit;
-  font: 600 clamp(15px, 1.6vw, 21px)/1.18 "Noto Serif Display", Georgia, serif;
-}
-.value-label-short { display: none; }
-
-@media (max-width: 680px) {
-  .value-strip .value-strip-grid {
-    width: 100%;
-    max-width: none;
-  }
-  .value-item { flex-direction: column; gap: 2px; padding-block: 4px; }
-  .value-icon { font-size: 19px; }
-  .value-item h2 { font-size: 13px; }
-  .value-label-full { display: none; }
-  .value-label-short { display: inline; }
-}
-
 /* Focused homepage refinements: compact Section 3 and align Section 4
    with Deneshia's existing charcoal portrait artwork. */
 .services{
@@ -1157,10 +1111,6 @@ main .story + .training.tm-navy > .training-grid {
   }
 }
 
-/* Keep the homepage benefits strip to one label per icon. */
-main .value-strip .value-rule,
-main .value-strip .value-copy > p { display: none; }
-main .value-strip .value-copy h2 { margin-block: 0 !important; text-wrap: balance; }
 
 @media (min-width: 700px) and (max-width: 1100px) {
   main section.hero {
