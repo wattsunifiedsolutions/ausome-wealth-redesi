@@ -1,5 +1,6 @@
 /**
- * Tax Mentorship Enroll page: load the booking widget's resize helper.
+ * Tax Mentorship Enroll page: load the booking widget's resize helper and
+ * wire the hero CTA to the embedded calendar.
  *
  * The scheduler iframe is server-rendered inside the page markup, but a
  * `<script>` injected through `dangerouslySetInnerHTML` never executes in
@@ -25,6 +26,11 @@ const LOAD_DELAY_MS = 1200;
 const FRAME_ID = "Eo6P4A5bLSnnPldXZ38e";
 const REVEAL_CHECKS_MS = [1600, 3000, 5000, 8000];
 
+/** Hero CTA that jumps to the scheduler section. */
+const HERO_ANCHOR = 'a[href="#schedule"]';
+/** Breathing room between the sticky header and the calendar card. */
+const HEADER_GAP_PX = 16;
+
 function revealFrame() {
   const frame = document.getElementById(FRAME_ID);
   if (!(frame instanceof HTMLIFrameElement)) return;
@@ -44,6 +50,36 @@ function revealFrame() {
   style.pointerEvents = "auto";
   style.display = "block";
   if (collapsed) style.height = "700px";
+}
+
+/**
+ * The scheduler section opens with its eyebrow, heading, trust strip and the
+ * three "what happens next" steps, so anchoring to the section top leaves the
+ * calendar itself below the fold (completely off-screen on a phone). Scroll to
+ * the calendar card instead, offset by the measured sticky-header height so
+ * the dates are visible the moment the CTA is used.
+ *
+ * The URL hash is deliberately left alone: `history.replaceState` with a new
+ * fragment makes Chromium cancel the running smooth scroll and snap to the
+ * section anchor, which is exactly the position this handler avoids.
+ */
+function scrollToCalendar(event: MouseEvent) {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  const anchor = target.closest(HERO_ANCHOR);
+  if (!(anchor instanceof HTMLAnchorElement)) return;
+  const panel =
+    document.querySelector<HTMLElement>(".tme2-cal-panel") ?? document.getElementById("schedule");
+  if (!panel) return;
+
+  event.preventDefault();
+  const header = document.querySelector<HTMLElement>("header");
+  const offset = (header?.getBoundingClientRect().height ?? 0) + HEADER_GAP_PX;
+  const top = Math.max(0, panel.getBoundingClientRect().top + window.scrollY - offset);
+  window.scrollTo({
+    top,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  });
 }
 
 export function installMentorshipEnrollEmbed(): () => void {
@@ -67,7 +103,12 @@ export function installMentorshipEnrollEmbed(): () => void {
     timers.push(window.setTimeout(revealFrame, delay));
   });
 
+  document.addEventListener("click", scrollToCalendar);
+
   // The helper stays loaded for the life of the page so the widget keeps
   // resizing on viewport changes; only the pending timers are cancelled.
-  return () => timers.forEach((timer) => window.clearTimeout(timer));
+  return () => {
+    timers.forEach((timer) => window.clearTimeout(timer));
+    document.removeEventListener("click", scrollToCalendar);
+  };
 }
