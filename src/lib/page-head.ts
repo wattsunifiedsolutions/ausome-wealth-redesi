@@ -33,7 +33,7 @@ export function pageHead(name: string) {
     ],
     "tax-mentorship-enroll": [
       "Tax Business Mentorship",
-      "Book your Tier 1 mentorship call and get professional tax software, training, and business setup support to prepare your first client returns.",
+      "Book your Tier 1 mentorship call and get tax business mentorship, professional tax software, training, and setup support to prepare your first client returns.",
     ],
     "book-tax-consultation": [
       "Book a Tax Consultation",
@@ -83,7 +83,7 @@ export function pageHead(name: string) {
   const descriptionOverride: Record<string, string> = {
     "tax-mentorship-enroll": topic
       ? topic[1]
-      : "Book your Tier 1 mentorship call and get professional tax software, training, and business setup support to prepare your first client returns.",
+      : "Book your Tier 1 mentorship call and get tax business mentorship, professional tax software, training, and setup support to prepare your first client returns.",
   };
   const description =
     descriptionOverride[name] ??

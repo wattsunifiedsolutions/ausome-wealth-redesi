@@ -991,6 +991,10 @@ export function DraPage({ name }: { name: string }) {
         </style>
       )}
       <div
+        // The mentorship-enroll page embeds a third-party booking widget whose
+        // helper script rewrites the iframe attributes in the live DOM. React
+        // would otherwise report that as a hydration mismatch for this block.
+        suppressHydrationWarning={name === "tax-mentorship-enroll"}
         dangerouslySetInnerHTML={{
           __html: (name === "index" ? homePresentation(pages[name]!.html) : pages[name]!.html)
             .replace(
