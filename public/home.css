@@ -1476,3 +1476,76 @@ html body main .ab-v3-facts li {
   min-width: 0;
   overflow-wrap: break-word;
 }
+
+/* ===== Home hero CTAs — phone widths only (<=640px) =====
+   "Book a Consultation" (solid metallic gold) and "Explore Our Services"
+   (ivory fill + 1.5px navy outline) sit side by side in ONE row: short,
+   equal-width, equal-height compact buttons with uppercase letter-spaced
+   labels that never wrap at 320/360/390px. Desktop and tablet are untouched
+   (this block is scoped to max-width: 640px). The #main id in the selector
+   outranks the page's own inline hero rules. */
+@media (max-width: 640px) {
+  body #main section.hero .hero-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+    margin: 14px auto 0;
+    padding-bottom: 16px;
+  }
+  body #main section.hero .hero-actions > a:is(.dr-primary, .dr-alt) {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    min-height: 48px;
+    height: 48px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-family: "Raleway", Montserrat, Arial, sans-serif;
+    font-size: clamp(9px, 2.9vw, 11.5px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+    text-decoration: none;
+  }
+  body #main section.hero .hero-actions > a.dr-primary {
+    background: linear-gradient(180deg, #f0d49a, #c99a5c) !important;
+    color: #0b2340 !important;
+    border: 1px solid #c99a5c !important;
+    box-shadow: 0 6px 14px rgba(11, 35, 64, 0.18);
+    transition: filter 0.18s ease, box-shadow 0.18s ease;
+  }
+  body #main section.hero .hero-actions > a.dr-primary:is(:hover, :focus-visible) {
+    filter: brightness(1.05);
+    box-shadow: 0 8px 18px rgba(11, 35, 64, 0.24);
+  }
+  body #main section.hero .hero-actions > a.dr-alt {
+    background: #fdfcf8 !important;
+    color: #0b2340 !important;
+    border: 1.5px solid #0b2340 !important;
+    box-shadow: none;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  body #main section.hero .hero-actions > a.dr-alt:is(:hover, :focus-visible) {
+    background: #0b2340 !important;
+    color: #f4f0e9 !important;
+  }
+}
+@media (max-width: 360px) {
+  body #main section.hero .hero-actions > a:is(.dr-primary, .dr-alt) {
+    padding: 0 4px;
+  }
+}
