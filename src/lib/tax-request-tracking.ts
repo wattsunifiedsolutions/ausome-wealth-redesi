@@ -101,6 +101,21 @@ const handleSubmit = async (event: Event) => {
   const notes = text("notes");
   const incomeTypes = data.getAll("income").map(String);
 
+  // Never send an empty tax request: the CRM needs a reachable contact, and a
+  // silent no-op would lose the lead. The inputs also carry `required`, so the
+  // browser blocks this first; this guard covers programmatic submits.
+  if (!first_name || !email || !phone) {
+    if (status) {
+      status.hidden = false;
+      status.className = "diy-cb-status diy-cb-error";
+      status.textContent =
+        "Please add your full name, email, and phone number so we can reach you about your tax request.";
+    }
+    form.dataset["trSubmitting"] = "";
+    if (submit) submit.disabled = false;
+    return;
+  }
+
   const trackingPayload = {
     type: "external_form_submission",
     timestamp: Date.now(),
