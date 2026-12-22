@@ -76,8 +76,8 @@ html body header#dr-top{background:#08182b!important;color:#f8f5ee;position:stic
 #dr-top details{position:relative;margin:0;padding:0;background:none;border:0;box-shadow:none}
 #dr-top summary::-webkit-details-marker{display:none}
 #dr-top summary::before,#dr-top a::after{display:none}
-#dr-top .dr-services>summary::after{content:"";display:block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 10px;position:static}
-#dr-top .dr-services[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+#dr-top .dr-services>summary::after{content:none;display:none;border:0;width:0;height:0;margin:0;transform:none}
+#dr-top .dr-services[open]>summary::after{content:none;display:none;transform:none;margin:0}
 #dr-top :is(a,summary):is([aria-current],.selected,.dr-active){color:#edca87}
 #dr-top .dr-wide>:is(a[aria-current],details:has(>summary.dr-active)){box-shadow:0 2px #edca87;padding:7px 0}
 #dr-top a.dr-book,body #main .hero-actions a.dr-primary{background:#e6bf7e!important;color:#08182b!important;border:1px solid #e6bf7e!important;border-radius:7px;padding:12px 18px;text-decoration:none;font-weight:700}

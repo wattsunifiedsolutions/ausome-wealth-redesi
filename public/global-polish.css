@@ -46,3 +46,20 @@ html body main .ab-v3-facts li {
   min-width: 0 !important;
   overflow-wrap: break-word !important;
 }
+
+/* ===== No arrow affordances anywhere =====
+   Native <details>/<summary> disclosure triangles are carets, so they are
+   removed site-wide. Every accordion and dropdown still opens and closes by
+   clicking or tapping its summary; nothing about the behaviour changes. */
+html body main summary,
+html body summary {
+  list-style: none !important;
+}
+html body main summary::-webkit-details-marker,
+html body summary::-webkit-details-marker {
+  display: none !important;
+}
+html body main summary::marker,
+html body summary::marker {
+  content: "" !important;
+}

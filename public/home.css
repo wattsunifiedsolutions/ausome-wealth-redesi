@@ -1614,3 +1614,79 @@ html body main .ab-v3-facts li {
     color: #f4f0e9 !important;
   }
 }
+
+/* ===== Home hero: readable phone copy + premium pill CTAs =====
+   A site-wide "ivory hero text" rule paints any h1 on a page that contains a
+   Deneshia photo pale ivory. On phones the home hero copy sits on the cream
+   block, so it is re-inked deep navy here and the italic accent becomes a rich
+   readable gold. Copy is unchanged. Both CTAs become fully rounded premium
+   pills at every width: solid metallic gold with navy text, and ivory with a
+   1.5px navy outline and navy text. */
+@media (max-width: 640px) {
+  body #main section.hero .hero-copy {
+    padding: 26px clamp(16px, 4.6vw, 24px) 26px;
+  }
+  body #main section.hero .hero-copy h1,
+  body #main section.hero .hero-copy h1 span {
+    color: #0b2340 !important;
+    -webkit-text-fill-color: #0b2340 !important;
+    text-shadow: none !important;
+  }
+  body #main section.hero .hero-copy h1 em {
+    color: #8a6a26 !important;
+    -webkit-text-fill-color: #8a6a26 !important;
+    text-shadow: none !important;
+  }
+  body #main section.hero .hero-copy p {
+    color: #2f3d4f !important;
+    -webkit-text-fill-color: #2f3d4f !important;
+    text-shadow: none !important;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 14px;
+  }
+  body #main section.hero .hero-actions {
+    margin-top: 22px;
+  }
+}
+
+body #main section.hero .hero-actions > a:is(.dr-primary, .dr-alt) {
+  border-radius: 999px !important;
+  font-family: "Raleway", Montserrat, Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  text-decoration: none;
+  transition:
+    filter 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+body #main section.hero .hero-actions > a.dr-primary {
+  background: linear-gradient(180deg, #f0d49a, #c99a5c) !important;
+  color: #0b2340 !important;
+  border: 1px solid #c99a5c !important;
+  box-shadow: 0 10px 24px rgba(11, 35, 64, 0.22) !important;
+}
+body #main section.hero .hero-actions > a.dr-primary:is(:hover, :focus-visible) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(11, 35, 64, 0.28) !important;
+}
+body #main section.hero .hero-actions > a.dr-alt {
+  background: #fdfcf8 !important;
+  color: #0b2340 !important;
+  border: 1.5px solid #0b2340 !important;
+  box-shadow: 0 8px 20px rgba(11, 35, 64, 0.14) !important;
+}
+body #main section.hero .hero-actions > a.dr-alt:is(:hover, :focus-visible) {
+  background: #0b2340 !important;
+  color: #f4f0e9 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(11, 35, 64, 0.22) !important;
+}
