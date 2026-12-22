@@ -1,17 +1,11 @@
 import re
 
-with open("src/content/dra-pages.ts") as f:
+with open("/tmp/resources_entry.txt", "r", encoding="utf-8") as f:
     text = f.read()
 
-start = text.find("  resources: {")
-end = text.find('  "credit-repair": {', start)
-entry = text[start:end]
-
-styles = re.findall(r'<style>(.*?)</style>', entry, re.DOTALL)
-print(f"Number of style tags in resources: {len(styles)}")
-for i, st in enumerate(styles):
-    matches = [line for line in st.split(';') if 'rd2-hero' in line or 'flyer-pair' in line]
-    if matches:
-        print(f"\n--- Style block {i} (matches: {len(matches)}) ---")
-        for m in matches[:10]:
-            print("  ", m.strip())
+styles = re.findall(r'<style>(.*?)</style>', text, re.DOTALL)
+print(f"Found {len(styles)} style tags in resources")
+for i, s in enumerate(styles):
+    if "rd2-hero" in s or "rd2-paths" in s or "rd2-product" in s or "Pure Luxury" in s:
+        print(f"\n--- Style block {i} (len {len(s)}) ---")
+        print(s[:2000])

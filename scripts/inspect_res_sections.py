@@ -1,20 +1,22 @@
 import re
 
-with open("src/content/dra-pages.ts") as f:
+with open("/tmp/resources_entry.txt", "r", encoding="utf-8") as f:
     text = f.read()
 
-start = text.find("  resources: {")
-end = text.find('  "credit-repair": {', start)
-entry = text[start:end]
+# Find rd2-hero
+m_hero = re.search(r'(<section class="rd2-hero".*?</section>)', text, re.DOTALL)
+if m_hero:
+    print("=== HERO MARKUP ===")
+    print(m_hero.group(1))
 
-print("Length of resources entry:", len(entry))
-print("digital-products count in resources:", entry.count("digital-products"))
+# Find rd2-products
+m_prod = re.search(r'(<section class="rd2-products".*?</section>)', text, re.DOTALL)
+if m_prod:
+    print("\n=== PRODUCTS MARKUP ===")
+    print(m_prod.group(1))
 
-ids = re.findall(r'id=["\']([^"\']+)["\']', entry)
-print("IDs found in resources:", ids)
-
-# Print the section after rd2-hero
-hero_end = entry.find("</section>")
-if hero_end > 0:
-    print("Next 500 chars after hero:")
-    print(entry[hero_end:hero_end+500])
+# Find rd2-paths or bottom band
+m_paths = re.search(r'(<section class="[^"]*rd2-paths[^"]*".*?</section>)', text, re.DOTALL)
+if m_paths:
+    print("\n=== PATHS / CTA BAND MARKUP ===")
+    print(m_paths.group(1))
