@@ -8,6 +8,7 @@ import { installCreditCheckout } from "../lib/credit-checkout";
 import { installTaxMentorshipAnim } from "../lib/tax-mentorship-anim";
 import { installContactReasonPreselect } from "../lib/contact-reason";
 import { installMentorshipEnrollEmbed } from "../lib/mentorship-enroll-embed";
+import { installOnboardingEmbed } from "../lib/onboarding-embed";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
@@ -59,6 +60,7 @@ function Page() {
     if (name === "credit-checkout") installCreditCheckout();
     if (name === "contact") installContactReasonPreselect();
     if (name === "tax-mentorship-enroll") installMentorshipEnrollEmbed();
+    if (name === "credit-onboarding") return installOnboardingEmbed();
     return name === "tax-mentorship" ? installTaxMentorshipAnim() : undefined;
   }, [name]);
 
