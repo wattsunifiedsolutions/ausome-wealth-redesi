@@ -41,6 +41,14 @@ body #main section.value-strip:before,body #main section.value-strip:after{displ
  body #main .value-strip .value-item{border-top:0!important}
  body #main section.value-strip{padding:9px 0 15px!important}
 }
+/* Services dropdown: keep the pointer inside the menu while it travels from the
+   trigger down to the panel. The panel is offset below the <details> box, so an
+   invisible bridge spans that gap (no margin-top, no dead hover area). */
+@media(min-width:1051px){
+ #dr-top .dr-wide .dr-services{position:relative}
+ #dr-top .dr-wide .dr-services>.dr-services-panel{top:calc(100% + 10px)!important}
+ #dr-top .dr-wide .dr-services>.dr-services-panel::before{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:-14px!important;height:14px!important;background:transparent!important;pointer-events:auto!important}
+}
 `;
 
 export const footerStyles = `/* Isolate the shared phone menu from interior-page details styles. */ @media (max-width:760px) { header.dra-header details.dra-mobile-nav { background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important; margin:0!important; padding:0!important; } header.dra-header details.dra-mobile-nav > summary.dra-mobile-menu { background:transparent!important; color:#d6b783!important; -webkit-tap-highlight-color:transparent; } header.dra-header details.dra-mobile-nav > .dra-mobile-nav-links { background:#001b3d!important; } header.dra-header .dra-mobile-nav-links > a { color:#fbf9f5!important; background-color:transparent!important; } header.dra-header .dra-mobile-nav-links > a[aria-current="page"] { color:#d6b783!important; border-bottom-color:#D6C08F!important; } }
