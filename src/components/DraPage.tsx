@@ -563,7 +563,7 @@ export function DraPage({ name }: { name: string }) {
             // REJECTED result means a true network-level failure. We never
             // have a CRM-rejection signal here, so show an honest neutral
             // confirmation on resolve and a real error on reject.
-            const studioCaptured =
+            await new Promise((resolve) => setTimeout(resolve, 1500)); const studioCaptured =
               (formIdAttr === "consultation-contact" || formIdAttr === "general-contact") &&
               Boolean(first_name && email) &&
               !String(new FormData(form).get("first_name") || "").trim() &&
