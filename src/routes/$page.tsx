@@ -9,7 +9,6 @@ import { installTaxMentorshipAnim } from "../lib/tax-mentorship-anim";
 import { installContactReasonPreselect } from "../lib/contact-reason";
 import { installMentorshipEnrollEmbed } from "../lib/mentorship-enroll-embed";
 import { installOnboardingEmbed } from "../lib/onboarding-embed";
-import { installTaxBookEmbed } from "../lib/tax-book-embed";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
@@ -26,7 +25,7 @@ export const Route = createFileRoute("/$page")({
       "home-page": "/",
       testimonials: "/about#results",
       "testimonials.html": "/about#results",
-      "book-tax-consultation": "/tax-preparation#book-tax",
+      "book-tax-consultation": "/book-a-consultation",
       // Orphaned build artifacts: the design-review mock and the superseded
       // full-service credit page both duplicate live content under a second URL.
       "interior-review": "/",
@@ -69,12 +68,6 @@ function Page() {
     return name === "tax-mentorship" ? installTaxMentorshipAnim() : undefined;
   }, [name]);
 
-  // Tax Preparation: load the booking widget helper so the embedded calendar
-  // auto-resizes to its content instead of clipping dates.
-  useEffect(() => {
-    if (name !== "tax-services") return;
-    return installTaxBookEmbed();
-  }, [name]);
 
   // Scroll to an in-page anchor after mount (e.g. /about#results).
   useEffect(() => {
