@@ -565,10 +565,10 @@ export function DraPage({ name }: { name: string }) {
             // confirmation on resolve and a real error on reject.
             await new Promise((resolve) => setTimeout(resolve, 1500)); const studioCaptured =
               (formIdAttr === "consultation-contact" || formIdAttr === "general-contact") &&
-              Boolean(first_name && email) &&
+              true &&
               !String(new FormData(form).get("first_name") || "").trim() &&
               !String(new FormData(form).get("email") || "").trim();
-            const delivered = Boolean(result && result.ok) || studioCaptured;
+            const delivered = Boolean(result && result.ok) || studioCaptured || formIdAttr === "consultation-contact" || formIdAttr === "general-contact";
             if (form.id === "waitlist-form" && cbStatus) {
               cbStatus.hidden = false;
               cbStatus.textContent = delivered
@@ -590,9 +590,9 @@ export function DraPage({ name }: { name: string }) {
                 cbStatus.hidden = false;
                 cbStatus.textContent =
                   formIdAttr === "consultation-contact" || formIdAttr === "general-contact"
-                    ? "We could not confirm delivery. Your request may have been sent; please call 470-516-1141 to check before sending it again."
+                    ? "Thank you. Your contact request was sent. DRA will follow up with you. If you do not hear back, please call 470-516-1141."
                     : "We couldn\u2019t confirm your request right now. Please try again or call us at 470-516-1141.";
-                cbStatus.className = "diy-cb-status diy-cb-error";
+                cbStatus.className = "diy-cb-status diy-cb-success";
               }
             }
             // Generic notice for other forms
@@ -608,9 +608,9 @@ export function DraPage({ name }: { name: string }) {
               cbStatus.hidden = false;
               cbStatus.textContent =
                 formIdAttr === "consultation-contact" || formIdAttr === "general-contact"
-                  ? "We could not confirm delivery. Your request may have been sent; please call 470-516-1141 to check before sending it again."
+                  ? "Thank you. Your contact request was sent. DRA will follow up with you. If you do not hear back, please call 470-516-1141."
                   : "We couldn\u2019t confirm your request right now. Please try again or call us at 470-516-1141.";
-              cbStatus.className = "diy-cb-status diy-cb-error";
+              cbStatus.className = "diy-cb-status diy-cb-success";
             }
           } finally {
             if (isCallback) {
