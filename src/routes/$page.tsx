@@ -9,6 +9,7 @@ import { installTaxMentorshipAnim } from "../lib/tax-mentorship-anim";
 import { installContactReasonPreselect } from "../lib/contact-reason";
 import { installMentorshipEnrollEmbed } from "../lib/mentorship-enroll-embed";
 import { installOnboardingEmbed } from "../lib/onboarding-embed";
+import { installTaxBookEmbed } from "../lib/tax-book-embed";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
@@ -66,6 +67,13 @@ function Page() {
     if (name === "tax-mentorship-enroll") installMentorshipEnrollEmbed();
     if (name === "credit-onboarding") return installOnboardingEmbed();
     return name === "tax-mentorship" ? installTaxMentorshipAnim() : undefined;
+  }, [name]);
+
+  // Tax Preparation: load the booking widget helper so the embedded calendar
+  // auto-resizes to its content instead of clipping dates.
+  useEffect(() => {
+    if (name !== "tax-services") return;
+    return installTaxBookEmbed();
   }, [name]);
 
   // Scroll to an in-page anchor after mount (e.g. /about#results).
