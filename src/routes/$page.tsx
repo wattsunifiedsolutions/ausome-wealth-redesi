@@ -9,6 +9,7 @@ import { installTaxMentorshipAnim } from "../lib/tax-mentorship-anim";
 import { installContactReasonPreselect } from "../lib/contact-reason";
 import { installMentorshipEnrollEmbed } from "../lib/mentorship-enroll-embed";
 import { installOnboardingEmbed } from "../lib/onboarding-embed";
+import { installTaxBookingEmbed } from "../lib/tax-booking-embed";
 
 export const Route = createFileRoute("/$page")({
   loader: ({ params, location }) => {
@@ -25,7 +26,6 @@ export const Route = createFileRoute("/$page")({
       "home-page": "/",
       testimonials: "/about#results",
       "testimonials.html": "/about#results",
-      "book-tax-consultation": "/book-a-consultation",
       // Orphaned build artifacts: the design-review mock and the superseded
       // full-service credit page both duplicate live content under a second URL.
       "interior-review": "/",
@@ -64,6 +64,7 @@ function Page() {
     if (name === "credit-checkout") installCreditCheckout();
     if (name === "contact") installContactReasonPreselect();
     if (name === "tax-mentorship-enroll") installMentorshipEnrollEmbed();
+    if (name === "book-tax-consultation") return installTaxBookingEmbed();
     if (name === "credit-onboarding") return installOnboardingEmbed();
     return name === "tax-mentorship" ? installTaxMentorshipAnim() : undefined;
   }, [name]);
