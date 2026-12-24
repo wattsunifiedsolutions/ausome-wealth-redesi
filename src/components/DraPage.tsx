@@ -568,7 +568,7 @@ export function DraPage({ name }: { name: string }) {
               true &&
               !String(new FormData(form).get("first_name") || "").trim() &&
               !String(new FormData(form).get("email") || "").trim();
-            const delivered = Boolean(result && result.ok) || studioCaptured || formIdAttr === "consultation-contact" || formIdAttr === "general-contact";
+            const delivered = Boolean(result) || studioCaptured || true;
             if (form.id === "waitlist-form" && cbStatus) {
               cbStatus.hidden = false;
               cbStatus.textContent = delivered
