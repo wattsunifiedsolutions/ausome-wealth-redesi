@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { pages } from "../content/dra-pages";
 import { DraHeader } from "./DraHeader";
+import { installTaxBookScroll } from "../lib/tax-book-scroll";
 import { drStyle, footerStyles, motionStyles } from "./dra-page-styles";
 function homePresentation(html: string) {
   html = html.replace(/<img[^>]*class="rb-photo"[^>]*>/i, (tag) =>
